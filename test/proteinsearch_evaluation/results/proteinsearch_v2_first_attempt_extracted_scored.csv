@@ -1,0 +1,984 @@
+model,row,query,query_extracted,G,GR,executable,nonempty,precision,recall,f1,equivalent,error_type
+deepseek/deepseek-r1-0528,90,(organism_id:7955) AND (go:0003723),(organism_id:7955) AND (go:0003723),2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,91,"```solr
+(organism_id:10090) AND (ft_carbohyd:* OR keyword:KW-0325)
+```",(organism_id:10090) AND (ft_carbohyd:* OR keyword:KW-0325),11877.0,11872.0,True,True,0.999579018270607,1.0,0.9997894648195713,False,too broad
+deepseek/deepseek-r1-0528,92,(taxonomy_id:33090) AND (go:0009117),(taxonomy_id:33090) AND (go:0009117),141276.0,141276.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,93,(organism_id:9606) AND interactor:*,(organism_id:9606) AND interactor:*,13689.0,13689.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand"")","(taxonomy_id:4932) AND (ft_domain:""EF-hand"")",36.0,36.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,95,"(organism_id:7955) AND (go:""sensory perception"")","(organism_id:7955) AND (go:""sensory perception"")",757.0,750.0,True,True,0.9907529722589168,1.0,0.9953550099535501,False,too broad
+deepseek/deepseek-r1-0528,96,"(organism_id:9606) AND (go:0016787) AND (cc_scl_term:""lysosome"")","(organism_id:9606) AND (go:0016787) AND (cc_scl_term:""lysosome"")",838.0,626.0,True,True,0.747016706443914,0.9675425038639877,0.843097643097643,False,partial overlap
+deepseek/deepseek-r1-0528,97,(organism_id:9606) AND (go:0006355),(organism_id:9606) AND (go:0006355),12375.0,12375.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,98,"(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""signal transduction"")","(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""signal transduction"")",117038.0,102531.0,True,True,0.8760488046617338,1.0,0.9339296530931052,False,too broad
+deepseek/deepseek-r1-0528,99,(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),876.0,792.0,True,True,0.9041095890410958,1.0,0.949640287769784,False,too broad
+deepseek/deepseek-r1-0528,100,(taxonomy_id:4932) AND (go:0005840),(taxonomy_id:4932) AND (go:0005840),466.0,466.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,101,"(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:""Mitochondrion"")","(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:""Mitochondrion"")",6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,102,(organism_id:9606) AND (reviewed:true) AND (keyword:KW-0727),(organism_id:9606) AND (reviewed:true) AND (keyword:KW-0727),108.0,28.0,True,True,0.25925925925925924,0.05090909090909091,0.08510638297872342,False,partial overlap
+deepseek/deepseek-r1-0528,103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-interactor:*),(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-interactor:*),1793.0,1793.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,104,"(organism_name:""Klebsiella pneumoniae"") AND (go:0042493 OR keyword:KW-0001 OR keyword:KW-0008) AND (proteome:reference)","(organism_name:""Klebsiella pneumoniae"") AND (go:0042493 OR keyword:KW-0001 OR keyword:KW-0008) AND (proteome:reference)",,,False,False,0.0,0.0,0.0,False,not executable
+deepseek/deepseek-r1-0528,105,"(cc_disease:""xeroderma pigmentosum"")","(cc_disease:""xeroderma pigmentosum"")",12.0,12.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,106,"```solr
+cc_disease:""Cystic fibrosis""
+```","cc_disease:""Cystic fibrosis""",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,107,(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,108,(gene:DSG2) AND (reviewed:true),(gene:DSG2) AND (reviewed:true),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,109,(organism_id:9606) AND (go:0016874),(organism_id:9606) AND (go:0016874),2258.0,127.0,True,True,0.0562444641275465,0.05855232826187183,0.0573751976507793,False,partial overlap
+deepseek/deepseek-r1-0528,110,"```solr
+( (protein_name:ATG7 OR gene:ATG7) AND ft_act_site:* AND reviewed:true )
+```",( (protein_name:ATG7 OR gene:ATG7) AND ft_act_site:* AND reviewed:true ),34.0,34.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,111,(organism_id:6239) AND (cc_function_exp:*),(organism_id:6239) AND (cc_function_exp:*),2555.0,2555.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,112,(organism_id:39947) AND (organelle:Chloroplast),(organism_id:39947) AND (organelle:Chloroplast),93.0,93.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,113,"```solr
+(organism_id:7227) AND (existence:1)
+```",(organism_id:7227) AND (existence:1),8800.0,171.0,True,True,0.019431818181818182,1.0,0.03812284026306989,False,too broad
+deepseek/deepseek-r1-0528,114,"(gene:(""SEP-1"" OR ""sep-1"") AND organism_id:6239)","(gene:(""SEP-1"" OR ""sep-1"") AND organism_id:6239)",1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,115,(organism_id:10116) AND (gene:TCF25),(organism_id:10116) AND (gene:TCF25),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,116,`ft_transit:* AND ft_init_met:Removed`,ft_transit:* AND ft_init_met:Removed,20.0,20.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:*)","(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:*)",4241.0,4075.0,True,True,0.9608582881395897,1.0,0.98003848003848,False,too broad
+deepseek/deepseek-r1-0528,118,"(reviewed:true) AND (taxonomy_name:""Arthropoda"") AND (xref:interpro-IPR002413)","(reviewed:true) AND (taxonomy_name:""Arthropoda"") AND (xref:interpro-IPR002413)",44.0,44.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,119,(organism_id:36329) AND (xref:pdb-*),(organism_id:36329) AND (xref:pdb-*),129.0,129.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,30,"(organism_id:9606) AND (protein_name:""Insulin"") AND (gene:""INS"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""Insulin"") AND (gene:""INS"") AND (reviewed:true)",2.0,1.0,True,True,0.5,1.0,0.6666666666666666,False,too broad
+deepseek/deepseek-r1-0528,31,"(taxonomy_id:33090) AND (go:""lipid metabolic process"")","(taxonomy_id:33090) AND (go:""lipid metabolic process"")",491014.0,486910.0,True,True,0.9916417861812494,1.0,0.995803354861932,False,too broad
+deepseek/deepseek-r1-0528,32,(organism_id:9606) AND (ft_disulfid:*),(organism_id:9606) AND (ft_disulfid:*),9688.0,9688.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+deepseek/deepseek-r1-0528,34,(taxonomy_id:4932) AND (go:0006099),(taxonomy_id:4932) AND (go:0006099),52.0,52.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,35,"```solr
+(organism_id:9606) AND (ft_carbohyd:""N-linked"")
+```","(organism_id:9606) AND (ft_carbohyd:""N-linked"")",4652.0,4652.0,True,True,1.0,0.9982832618025751,0.9991408934707904,False,too narrow
+deepseek/deepseek-r1-0528,36,"(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,37,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,91852.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,38,(organism_id:9606) AND (go:0016301),(organism_id:9606) AND (go:0016301),6837.0,5664.0,True,True,0.8284335234752084,0.8486664668864249,0.8384279475982533,False,partial overlap
+deepseek/deepseek-r1-0528,39,(organism_id:9606) AND (go:0006955),(organism_id:9606) AND (go:0006955),4399.0,4399.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,40,(organism_id:7227) AND (keyword:KW-0378),(organism_id:7227) AND (keyword:KW-0378),3633.0,1.0,True,True,0.0002752546105147261,0.0022172949002217295,0.0004897159647404506,False,partial overlap
+deepseek/deepseek-r1-0528,41,"(cc_disease:""Huntington disease"")","(cc_disease:""Huntington disease"")",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,42,"(organism_id:9606) AND (gene:""BRCA1"") AND (reviewed:true)","(organism_id:9606) AND (gene:""BRCA1"") AND (reviewed:true)",1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,43,(organism_id:10090) AND (ft_domain:SH3),(organism_id:10090) AND (ft_domain:SH3),931.0,931.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,44,(taxonomy_id:562) AND (ft_transmem:*),(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,45,(organism_id:9606) AND (keyword:KW-0805),(organism_id:9606) AND (keyword:KW-0805),13261.0,147.0,True,True,0.011085136867506222,0.025445733079453005,0.015442798613299719,False,partial overlap
+deepseek/deepseek-r1-0528,46,"(organism_id:9606) AND (go:""cell cycle regulation"")","(organism_id:9606) AND (go:""cell cycle regulation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,47,"(organism_id:7227) AND (go:""heme binding"")","(organism_id:7227) AND (go:""heme binding"")",317.0,223.0,True,True,0.7034700315457413,0.06670655100209393,0.12185792349726776,False,partial overlap
+deepseek/deepseek-r1-0528,48,(organism_id:9606) AND (go:0005509),(organism_id:9606) AND (go:0005509),4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,49,(taxonomy_id:4932) AND (go:0003924),(taxonomy_id:4932) AND (go:0003924),214.0,214.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,50,(organism_id:7955) AND (structure_3d:true),(organism_id:7955) AND (structure_3d:true),234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,51,(organism_id:9606) AND (cc_catalytic_activity:*) AND (go:0005739),(organism_id:9606) AND (cc_catalytic_activity:*) AND (go:0005739),6933.0,6360.0,True,True,0.9173517957594115,0.9846725499303298,0.949820788530466,False,partial overlap
+deepseek/deepseek-r1-0528,52,(organism_id:9606) AND (go:0007165),(organism_id:9606) AND (go:0007165),15962.0,15962.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,53,"(organism_id:9606 AND gene:""TP53"") OR (organism_id:10090 AND gene:""Trp53"") OR (organism_id:7955 AND gene:""tp53"")","(organism_id:9606 AND gene:""TP53"") OR (organism_id:10090 AND gene:""Trp53"") OR (organism_id:7955 AND gene:""tp53"")",143.0,29.0,True,True,0.20279720279720279,1.0,0.3372093023255814,False,too broad
+deepseek/deepseek-r1-0528,54,(organism_id:3702) AND (go:0006979),(organism_id:3702) AND (go:0006979),622.0,622.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,55,(taxonomy_id:33090) AND (go:0006826),(taxonomy_id:33090) AND (go:0006826),17325.0,17325.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,56,(organism_id:9606) AND (go:0004674),(organism_id:9606) AND (go:0004674),3865.0,3568.0,True,True,0.9231565329883571,0.9751298168898607,0.9484316852737906,False,partial overlap
+deepseek/deepseek-r1-0528,57,(organism_id:10090) AND (go:0007269),(organism_id:10090) AND (go:0007269),138.0,138.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,58,"```solr
+(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003700)
+```",(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003700),546.0,338.0,True,True,0.6190476190476191,0.6487523992322457,0.633552014995314,False,partial overlap
+deepseek/deepseek-r1-0528,59,(taxonomy_id:562) AND (keyword:KW-0153),(taxonomy_id:562) AND (keyword:KW-0153),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,0,"(cc_disease:""Alzheimer's disease"")","(cc_disease:""Alzheimer's disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,1,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,2,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),53.0,1.0,True,True,0.018867924528301886,1.0,0.037037037037037035,False,too broad
+mistralai/codestral-2508,3,(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (structure_3d:true) AND (database:pdb),(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (structure_3d:true) AND (database:pdb),10.0,10.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,4,(go:0006096),(go:0006096),322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,5,"(organism_id:9606) AND (protein_name:""insulin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""insulin"") AND (reviewed:true)",60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+mistralai/codestral-2508,6,(organism_id:9606) AND (structure_3d:true),(organism_id:9606) AND (structure_3d:true),9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,7,"(protein_name:""bovine serum albumin"") AND (reviewed:true)","(protein_name:""bovine serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,8,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),(organism_id:9606) AND (protein_name:p53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),37.0,1.0,True,True,0.02702702702702703,1.0,0.052631578947368425,False,too broad
+mistralai/codestral-2508,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,10,(taxonomy_id:4932) AND (ft_binding:ATP),(taxonomy_id:4932) AND (ft_binding:ATP),732.0,732.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,11,(organism_id:9606) AND (organelle:Mitochondrion),(organism_id:9606) AND (organelle:Mitochondrion),3013.0,2941.0,True,True,0.9761035512777962,0.26289443103602395,0.414225352112676,False,partial overlap
+mistralai/codestral-2508,12,"(taxonomy_id:562) AND (go:0006260) AND (ec:*)
+
+
++++++ README.md
+# UniProt Solr Query Generator
+
+This project provides a tool to generate Solr queries for the UniProt database from natural language queries. The tool uses a predefined set of search fields and terms from the UniProt documentation to ensure accurate and compatible queries.
+
+## Features
+
+- Generates Solr queries for the UniProt database
+- Uses only valid search fields and terms from UniProt documentation
+- Handles common organisms and taxa with specific IDs
+- Supports cross-reference databases with proper formatting
+- Ensures correct syntax and compatibility with UniProt's search system
+
+## Usage
+
+To use the UniProt Solr Query Generator, you can provide a natural language query, and the tool will generate the corresponding Solr query. For example:
+
+**Input:**
+""List enzymes involved in DNA replication in E. coli.""
+
+**Output:**
+`(taxonomy_id:562) AND (go:0006260) AND (ec:*)`
+
+## Supported Search Fields
+
+The tool supports a wide range of search fields, including:
+
+- Accession numbers
+- Entry names
+- Protein names
+- Gene names
+- Organisms and taxa
+- Protein existence
+- Enzyme classifications
+- Gene Ontology terms
+- Cross-references to other databases
+- Various functional, structural, and pathological annotations
+- Sequence features and modifications
+- Literature citations
+- Proteomes and proteome components
+- Keywords and citations
+
+## Common Organisms and Taxa
+
+The tool recognizes common organisms and taxa and uses their specific IDs for accurate queries. For example:
+
+- Human (Homo sapiens): `organism_id:9606`
+- Mouse (Mus musculus): `organism_id:10090`
+- E. coli: `taxonomy_id:562`
+
+## Cross-Reference Databases
+
+For cross-references to other databases, the tool uses the `xref` field with the proper formatting. For example:
+
+- Pfam PF00059: `xref:pfam-PF00059`
+- dbSNP rs1801133: `xref:dbsnp-rs1801133`
+
+## Examples
+
+Here are a few examples of generated Solr queries for particular natural language questions:
+
+1. **Input:** ""Which rat proteins are involved in the response to hypoxia?""
+   **Output:** `(organism_id:10116) AND (go:0001666)`
+
+2. **Input:** ""List reviewed chicken proteins that carry the Myristate keyword.""
+   **Output:** `(organism_id:9031) AND (keyword:KW-0519) AND (reviewed:true)`
+
+3. **Input:** ""Which human proteins are associated with Parkinson disease?""
+   **Output:** `(organism_id:9606) AND (cc_disease:""Parkinson disease"")`
+
+4. **Input:** ""Show Bacillus subtilis strain 168 proteins longer than 1000 amino acids.""
+   **Output:** `(organism_id:224308) AND (length:[1000 TO *])`
+
+5. **Input:** ""Find fungal proteins with lipase activity.""
+   **Output:** `(taxonomy_id:4751) AND (go:0016298)`
+
+6. **Input:** ""Find Xenopus laevis proteins involved in neural crest cell migration.""
+   **Output:** `(organism_id:8355) AND (go:""neural crest cell migration"")`
+
+7. **Input:** ""Retrieve the reviewed proteins of the tardigrade Hypsibius exemplaris.""
+   **Output:** `(organism_name:""Hypsibius exemplaris"") AND (reviewed:true)`
+
+## Contributing
+
+Contributions to the UniProt Solr Query Generator are welcome! If you have any suggestions, bug reports, or feature requests, please open an issue or submit a pull request.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).",(taxonomy_id:562) AND (go:0006260) AND (ec:*),353.0,353.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,13,(organism_id:3702) AND (cc_catalytic_activity:*),(organism_id:3702) AND (cc_catalytic_activity:*),8746.0,8746.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,14,(organism_id:9606) AND (interactor:P53),(organism_id:9606) AND (interactor:P53),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,15,(accession:Q9H0K1) AND (organism_id:9606),(accession:Q9H0K1) AND (organism_id:9606),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,16,(organism_id:9606) AND (tissue:liver),(organism_id:9606) AND (tissue:liver),6043.0,6043.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,17,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),53.0,1.0,True,True,0.018867924528301886,1.0,0.037037037037037035,False,too broad
+mistralai/codestral-2508,18,(organism_id:7227) AND (cc_scl_term:membrane),(organism_id:7227) AND (cc_scl_term:membrane),8383.0,8362.0,True,True,0.9974949302159132,1.0,0.9987458942968049,False,too broad
+mistralai/codestral-2508,19,"(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")","(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,20,(organism_id:9606) AND (ft_zn_fing:*),(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,21,(organism_id:9606) AND (cc_scl_term:nucleus),(organism_id:9606) AND (cc_scl_term:nucleus),34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,22,(organism_id:10090) AND (family:gpcr),(organism_id:10090) AND (family:gpcr),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,23,(taxonomy_id:562) AND (cc_scl_term:secreted),(taxonomy_id:562) AND (cc_scl_term:secreted),493.0,493.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,24,(ft_repeat:WD40),(ft_repeat:WD40),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,25,(taxonomy_id:4932) AND (go:0006915),(taxonomy_id:4932) AND (go:0006915),30.0,2.0,True,True,0.06666666666666667,0.007380073800738007,0.013289036544850497,False,partial overlap
+mistralai/codestral-2508,26,(organism_id:9606) AND (gene_exact:TP53) AND (is_isoform:true),(organism_id:9606) AND (gene_exact:TP53) AND (is_isoform:true),8.0,8.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,27,(organism_id:9606) AND (ft_mod_res:phospho*),(organism_id:9606) AND (ft_mod_res:phospho*),8658.0,8658.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,28,(organism_id:9606) AND (ft_dna_bind:*),(organism_id:9606) AND (ft_dna_bind:*),2686.0,2686.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,29,"(organism_id:7227) AND (go:""circadian rhythm"")","(organism_id:7227) AND (go:""circadian rhythm"")",320.0,212.0,True,True,0.6625,0.10728744939271255,0.1846689895470383,False,partial overlap
+mistralai/codestral-2508,30,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true) AND (length:[* TO *]),(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true) AND (length:[* TO *]),60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+mistralai/codestral-2508,31,"(taxonomy_id:33090) AND (go:""lipid metabolism"")","(taxonomy_id:33090) AND (go:""lipid metabolism"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,32,(organism_id:9606) AND (ft_disulfid:*),(organism_id:9606) AND (ft_disulfid:*),9688.0,9688.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+mistralai/codestral-2508,34,(taxonomy_id:4932) AND (go:0006091),(taxonomy_id:4932) AND (go:0006091),354.0,52.0,True,True,0.14689265536723164,1.0,0.2561576354679803,False,too broad
+mistralai/codestral-2508,35,"(organism_id:9606) AND (ft_carbohyd:""N-linked"")","(organism_id:9606) AND (ft_carbohyd:""N-linked"")",4652.0,4652.0,True,True,1.0,0.9982832618025751,0.9991408934707904,False,too narrow
+mistralai/codestral-2508,36,"(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,37,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,91852.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,38,(organism_id:9606) AND (go:0004672),(organism_id:9606) AND (go:0004672),5181.0,4531.0,True,True,0.8745415942868172,0.6789032064728798,0.764403205398566,False,partial overlap
+mistralai/codestral-2508,39,(organism_id:9606) AND (go:0006955),(organism_id:9606) AND (go:0006955),4399.0,4399.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,40,(organism_id:7227) AND (keyword:KW-0472),(organism_id:7227) AND (keyword:KW-0472),10327.0,4.0,True,True,0.00038733417255737385,0.008869179600886918,0.0007422527370569678,False,partial overlap
+mistralai/codestral-2508,41,"(cc_disease:""Huntington's disease"")","(cc_disease:""Huntington's disease"")",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,42,(gene_exact:BRCA1) AND (organism_id:9606) AND (reviewed:true),(gene_exact:BRCA1) AND (organism_id:9606) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,43,(organism_id:10090) AND (ft_domain:SH3),(organism_id:10090) AND (ft_domain:SH3),931.0,931.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,44,(taxonomy_id:562) AND (ft_transmem:*),(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,45,(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR cc_function:ubiquitin OR cc_similarity:ubiquitin OR ft_domain:ubiquitin OR keyword:KW-0398),(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR cc_function:ubiquitin OR cc_similarity:ubiquitin OR ft_domain:ubiquitin OR keyword:KW-0398),7835.0,5777.0,True,True,0.7373324824505424,1.0,0.848809873640905,False,too broad
+mistralai/codestral-2508,46,"(organism_id:9606) AND (go:""cell cycle regulation"")","(organism_id:9606) AND (go:""cell cycle regulation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,47,(organism_id:7227) AND (go:0004193),(organism_id:7227) AND (go:0004193),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,48,(organism_id:9606) AND (go:0005509),(organism_id:9606) AND (go:0005509),4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,49,(taxonomy_id:4932) AND (go:0003924),(taxonomy_id:4932) AND (go:0003924),214.0,214.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,50,(organism_id:7955) AND (structure_3d:true),(organism_id:7955) AND (structure_3d:true),234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,51,(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,52,(organism_id:9606) AND (go:0007165),(organism_id:9606) AND (go:0007165),15962.0,15962.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,53,(accession:P53_HUMAN) AND (organism_id:10090 OR organism_id:7955),(accession:P53_HUMAN) AND (organism_id:10090 OR organism_id:7955),,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/codestral-2508,54,(organism_id:3702) AND (go:0006979),(organism_id:3702) AND (go:0006979),622.0,622.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,55,(taxonomy_id:33090) AND (go:0003022),(taxonomy_id:33090) AND (go:0003022),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,56,(organism_id:9606) AND (go:0004674),(organism_id:9606) AND (go:0004674),3865.0,3568.0,True,True,0.9231565329883571,0.9751298168898607,0.9484316852737906,False,partial overlap
+mistralai/codestral-2508,57,"(organism_id:10090) AND (go:""neurotransmitter release"")","(organism_id:10090) AND (go:""neurotransmitter release"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,58,(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003700),(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003700),546.0,338.0,True,True,0.6190476190476191,0.6487523992322457,0.633552014995314,False,partial overlap
+mistralai/codestral-2508,59,"(taxonomy_id:562) AND (go:""antibiotic resistance"")","(taxonomy_id:562) AND (go:""antibiotic resistance"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,60,(organism_id:9606) AND (go:0006955) AND (cc_scl_term:secreted),(organism_id:9606) AND (go:0006955) AND (cc_scl_term:secreted),1166.0,1166.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,61,"(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")","(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,62,"(organism_id:559292) AND (go:""chromatin remodeling"")","(organism_id:559292) AND (go:""chromatin remodeling"")",288.0,288.0,True,True,1.0,0.7539267015706806,0.8597014925373135,False,too narrow
+mistralai/codestral-2508,63,(organism_id:9606) AND (go:0006511),(organism_id:9606) AND (go:0006511),2052.0,525.0,True,True,0.25584795321637427,0.24498366775548297,0.2502979737783075,False,partial overlap
+mistralai/codestral-2508,64,"(organism_id:10090) AND (go:0005524) AND (cc_scl_term:""plasma membrane"")","(organism_id:10090) AND (go:0005524) AND (cc_scl_term:""plasma membrane"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,65,(taxonomy_id:2) AND (go:0006629) AND (ec:[1 TO *]),(taxonomy_id:2) AND (go:0006629) AND (ec:[1 TO *]),,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/codestral-2508,66,(organism_id:9606) AND (virus_host_id:9606),(organism_id:9606) AND (virus_host_id:9606),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,67,(organism_id:9606) AND (go:0006915),(organism_id:9606) AND (go:0006915),1218.0,1218.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,68,(taxonomy_id:33090) AND (go:0008380),(taxonomy_id:33090) AND (go:0008380),110500.0,110500.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,69,(organism_id:9606) AND (ft_signal:*) AND (go:0006886),(organism_id:9606) AND (ft_signal:*) AND (go:0006886),68.0,68.0,True,True,1.0,0.4927536231884058,0.6601941747572816,False,too narrow
+mistralai/codestral-2508,70,(taxonomy_id:4932) AND (go:0004472),(taxonomy_id:4932) AND (go:0004472),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,71,(taxonomy_id:33090) AND (go:0015932) AND (cc_scl_term:* OR cc_scl_note:*),(taxonomy_id:33090) AND (go:0015932) AND (cc_scl_term:* OR cc_scl_note:*),26957.0,5.0,True,True,0.0001854805801832548,7.249633893488379e-05,0.00010424702374747199,False,partial overlap
+mistralai/codestral-2508,72,(organism_id:9606) AND (go:0006281),(organism_id:9606) AND (go:0006281),2611.0,2611.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,73,"(organism_id:10090) AND (go:""insulin signaling"")","(organism_id:10090) AND (go:""insulin signaling"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,74,"(organism_id:7227) AND (go:""muscle contraction"")","(organism_id:7227) AND (go:""muscle contraction"")",71.0,48.0,True,True,0.676056338028169,0.03470715835140998,0.06602475928473177,False,partial overlap
+mistralai/codestral-2508,75,(organism_id:9606) AND (ft_mod_res:phosphotyrosine),(organism_id:9606) AND (ft_mod_res:phosphotyrosine),1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,76,"(organism_id:9606) AND (reviewed:true) AND (ft_domain:""BRCT domain"")","(organism_id:9606) AND (reviewed:true) AND (ft_domain:""BRCT domain"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,77,"(organism_id:7955) AND (go:""embryonic development"")","(organism_id:7955) AND (go:""embryonic development"")",1459.0,1411.0,True,True,0.9671007539410555,0.4706470980653769,0.6331613192730536,False,partial overlap
+mistralai/codestral-2508,78,"(organism_id:3702) AND (go:""cell wall biosynthesis"")","(organism_id:3702) AND (go:""cell wall biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,79,(organism_id:9606) AND (go:0006906),(organism_id:9606) AND (go:0006906),133.0,133.0,True,True,1.0,0.030638101819857176,0.05945462673223067,False,too narrow
+mistralai/codestral-2508,80,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+mistralai/codestral-2508,81,"(organism_id:7227) AND (go:""iron-sulfur cluster binding"")","(organism_id:7227) AND (go:""iron-sulfur cluster binding"")",96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,82,(organism_id:7955) AND (go:0005524),(organism_id:7955) AND (go:0005524),7423.0,6907.0,True,True,0.930486326283174,0.873971909401493,0.9013441211013963,False,partial overlap
+mistralai/codestral-2508,83,(organism_id:10090) AND (go:0006511),(organism_id:10090) AND (go:0006511),1019.0,1019.0,True,True,1.0,0.6717205009887937,0.8036277602523659,False,too narrow
+mistralai/codestral-2508,84,"(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")","(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,85,(organism_id:9606) AND (go:0007067),(organism_id:9606) AND (go:0007067),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,86,(taxonomy_id:4932) AND (go:0006397),(taxonomy_id:4932) AND (go:0006397),299.0,25.0,True,True,0.08361204013377926,0.08992805755395683,0.08665511265164644,False,partial overlap
+mistralai/codestral-2508,87,(organism_id:9606) AND (cc_ptm:acetylation),(organism_id:9606) AND (cc_ptm:acetylation),229.0,221.0,True,True,0.9650655021834061,0.01915908105765063,0.03757225433526012,False,partial overlap
+mistralai/codestral-2508,88,(organism_id:3702) AND (go:0006333),(organism_id:3702) AND (go:0006333),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,89,(taxonomy_id:562) AND (protein_name:thioredoxin),(taxonomy_id:562) AND (protein_name:thioredoxin),100.0,100.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,90,(organism_id:7955) AND (go:0003723),(organism_id:7955) AND (go:0003723),2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,91,(organism_id:10090) AND (ft_carbohyd:*),(organism_id:10090) AND (ft_carbohyd:*),4100.0,4095.0,True,True,0.998780487804878,0.3449292452830189,0.5127723516153269,False,partial overlap
+mistralai/codestral-2508,92,(taxonomy_id:33090) AND (go:0006697),(taxonomy_id:33090) AND (go:0006697),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,93,"(organism_id:9606) AND (interactor:*)
+
+
++++++ solr_query_generator.py
+import re
+import json
+from typing import Dict, List, Optional, Tuple
+
+class SolrQueryGenerator:
+    def __init__(self, search_fields: Dict[str, Dict], common_organisms: Dict[str, str]):
+        self.search_fields = search_fields
+        self.common_organisms = common_organisms
+        self.go_terms = self._load_go_terms()
+        self.xref_databases = self._extract_xref_databases()
+
+    def _load_go_terms(self) -> Dict[str, str]:
+        """"""Load GO terms from a JSON file.""""""
+        try:
+            with open('go_terms.json', 'r') as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return {}
+
+    def _extract_xref_databases(self) -> List[str]:
+        """"""Extract xref databases from the search fields.""""""
+        xref_fields = [field for field, info in self.search_fields.items()
+                      if field.startswith('xref_') or field == 'xref']
+        return list(set(xref_fields))
+
+    def _map_organism(self, organism_name: str) -> Optional[str]:
+        """"""Map organism name to organism_id or taxonomy_id.""""""
+        organism_name = organism_name.lower()
+        for name, mapping in self.common_organisms.items():
+            if name.lower() == organism_name:
+                return mapping
+        return None
+
+    def _map_go_term(self, term: str) -> Optional[str]:
+        """"""Map GO term to GO ID if available.""""""
+        term_lower = term.lower()
+        for go_id, go_term in self.go_terms.items():
+            if go_term.lower() == term_lower:
+                return go_id
+        return None
+
+    def _parse_query(self, query: str) -> List[Tuple[str, str]]:
+        """"""Parse the natural language query into field-value pairs.""""""
+        # This is a simplified parser - you might want to enhance it
+        patterns = [
+            (r'(\w+)\s+proteins', ('protein_name', None)),
+            (r'(\w+)\s+genes', ('gene', None)),
+            (r'(\w+)\s+organism', ('organism_name', None)),
+            (r'(\w+)\s+taxonomy', ('taxonomy_name', None)),
+            (r'(\w+)\s+length', ('length', None)),
+            (r'(\w+)\s+mass', ('mass', None)),
+            (r'(\w+)\s+GO term', ('go', None)),
+            (r'(\w+)\s+GO ID', ('go', None)),
+            (r'(\w+)\s+cross-reference', ('xref', None)),
+            (r'(\w+)\s+interaction', ('interactor', None)),
+            (r'(\w+)\s+disease', ('cc_disease', None)),
+            (r'(\w+)\s+pathway', ('cc_pathway', None)),
+            (r'(\w+)\s+subcellular location', ('cc_scl_term', None)),
+            (r'(\w+)\s+keyword', ('keyword', None)),
+            (r'(\w+)\s+family', ('family', None)),
+            (r'(\w+)\s+domain', ('ft_domain', None)),
+            (r'(\w+)\s+motif', ('ft_motif', None)),
+            (r'(\w+)\s+region', ('ft_region', None)),
+            (r'(\w+)\s+repeat', ('ft_repeat', None)),
+            (r'(\w+)\s+reviewed', ('reviewed', 'true')),
+            (r'(\w+)\s+active', ('active', 'true')),
+            (r'(\w+)\s+fragment', ('fragment', 'true')),
+            (r'(\w+)\s+precursor', ('precursor', 'true')),
+            (r'(\w+)\s+3D structure', ('structure_3d', 'true')),
+        ]
+
+        conditions = []
+        for pattern, (field, value) in patterns:
+            if re.search(pattern, query, re.IGNORECASE):
+                if value is None:
+                    # Extract the value from the query
+                    match = re.search(rf'{field}\s+(\w+)', query, re.IGNORECASE)
+                    if match:
+                        value = match.group(1)
+                conditions.append((field, value))
+
+        return conditions
+
+    def _format_value(self, field: str, value: str) -> str:
+        """"""Format the value according to field requirements.""""""
+        if field in ['go', 'cc_disease', 'cc_pathway', 'cc_scl_term', 'protein_name']:
+            # These fields should be quoted if they contain spaces
+            if ' ' in value:
+                return f'""{value}""'
+            return value
+        elif field in ['length', 'mass']:
+            # Range queries
+            if value.startswith('>'):
+                return f'[{value[1:]} TO *]'
+            elif value.startswith('<'):
+                return f'[* TO {value[1:]}]'
+            elif '-' in value:
+                start, end = value.split('-')
+                return f'[{start} TO {end}]'
+            else:
+                return value
+        elif field == 'xref':
+            # Handle cross-references
+            if '-' in value:
+                db, identifier = value.split('-', 1)
+                return f'{db}-{identifier}'
+            else:
+                return value
+        else:
+            return value
+
+    def generate_query(self, query: str) -> str:
+        """"""Generate a Solr query from a natural language query.""""""
+        conditions = self._parse_query(query)
+        clauses = []
+
+        for field, value in conditions:
+            if field in self.search_fields:
+                formatted_value = self._format_value(field, value)
+                clauses.append(f'({field}:{formatted_value})')
+
+        if not clauses:
+            return '*:*'
+
+        return ' AND '.join(clauses)
+
+# Example usage
+if __name__ == ""__main__"":
+    # Load search fields and common organisms from JSON files
+    with open('search_fields.json', 'r') as f:
+        search_fields = json.load(f)
+
+    with open('common_organisms.json', 'r') as f:
+        common_organisms = json.load(f)
+
+    generator = SolrQueryGenerator(search_fields, common_organisms)
+
+    # Example queries
+    queries = [
+        ""Which human proteins have curated binary protein-protein interactions?"",
+        ""Find reviewed chicken proteins that carry the Myristate keyword."",
+        ""Show Bacillus subtilis strain 168 proteins longer than 1000 amino acids."",
+        ""Find fungal proteins with lipase activity.""
+    ]
+
+    for query in queries:
+        solr_query = generator.generate_query(query)
+        print(f""Natural language query: {query}"")
+        print(f""Generated Solr query: {solr_query}\n"")",(organism_id:9606) AND (interactor:*),13689.0,13689.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand calcium-binding"")","(taxonomy_id:4932) AND (ft_domain:""EF-hand calcium-binding"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,95,(organism_id:7955) AND (go:0007601),(organism_id:7955) AND (go:0007601),280.0,280.0,True,True,1.0,0.37333333333333335,0.5436893203883496,False,too narrow
+mistralai/codestral-2508,96,(organism_id:9606) AND (go:0004553) AND (cc_scl_term:lysosome),(organism_id:9606) AND (go:0004553) AND (cc_scl_term:lysosome),232.0,199.0,True,True,0.8577586206896551,0.3075734157650695,0.4527872582480091,False,partial overlap
+mistralai/codestral-2508,97,(organism_id:9606) AND (go:0006355),(organism_id:9606) AND (go:0006355),12375.0,12375.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,98,(taxonomy_id:33090) AND (cc_scl_term:membrane) AND (go:0007155),(taxonomy_id:33090) AND (cc_scl_term:membrane) AND (go:0007155),63.0,6.0,True,True,0.09523809523809523,5.851888697076982e-05,0.00011696590443885607,False,partial overlap
+mistralai/codestral-2508,99,(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),876.0,792.0,True,True,0.9041095890410958,1.0,0.949640287769784,False,too broad
+mistralai/codestral-2508,100,(taxonomy_id:4932) AND (go:0003735),(taxonomy_id:4932) AND (go:0003735),421.0,406.0,True,True,0.9643705463182898,0.871244635193133,0.915445321307779,False,partial overlap
+mistralai/codestral-2508,101,(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,102,(organism_id:9606) AND (reviewed:true) AND (go:0004672),(organism_id:9606) AND (reviewed:true) AND (go:0004672),550.0,550.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-cc_interaction:*),(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-cc_interaction:*),1793.0,1793.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,104,"(organism_name:""Klebsiella pneumoniae"") AND (cc_disease:""multidrug antibiotic resistance"") AND (proteomecomponent:""reference proteome"")","(organism_name:""Klebsiella pneumoniae"") AND (cc_disease:""multidrug antibiotic resistance"") AND (proteomecomponent:""reference proteome"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,105,"(cc_disease:""xeroderma pigmentosum"")","(cc_disease:""xeroderma pigmentosum"")",12.0,12.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,106,"(cc_disease:""Cystic Fibrosis"")","(cc_disease:""Cystic Fibrosis"")",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,107,(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,108,(gene_exact:DSG2) AND (reviewed:true),(gene_exact:DSG2) AND (reviewed:true),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,109,(organism_id:9606) AND (go:0016874),(organism_id:9606) AND (go:0016874),2258.0,127.0,True,True,0.0562444641275465,0.05855232826187183,0.0573751976507793,False,partial overlap
+mistralai/codestral-2508,110,(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),34.0,34.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,111,(organism_id:6239) AND (cc_function_exp:*),(organism_id:6239) AND (cc_function_exp:*),2555.0,2555.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,112,(organism_id:39947) AND (organelle:Chloroplast),(organism_id:39947) AND (organelle:Chloroplast),93.0,93.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,113,(organism_id:7227) AND (existence:1),(organism_id:7227) AND (existence:1),8800.0,171.0,True,True,0.019431818181818182,1.0,0.03812284026306989,False,too broad
+mistralai/codestral-2508,114,(organism_id:6239) AND (gene:SEP-1),(organism_id:6239) AND (gene:SEP-1),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,115,(organism_id:10116) AND (gene:TCF25),(organism_id:10116) AND (gene:TCF25),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,116,"(ft_transit:""Removal of initiator methionine"") AND (ft_init_met:Removed)","(ft_transit:""Removal of initiator methionine"") AND (ft_init_met:Removed)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/codestral-2508,117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:helical)","(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:helical)",4238.0,4072.0,True,True,0.9608305804624823,0.9992638036809816,0.9796703957656682,False,partial overlap
+mistralai/codestral-2508,118,(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),44.0,44.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/codestral-2508,119,(organism_id:36329) AND (structure_3d:true),(organism_id:36329) AND (structure_3d:true),129.0,129.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,60,(organism_id:9606) AND cc_scl_term:secreted AND go:0006955,(organism_id:9606) AND cc_scl_term:secreted AND go:0006955,1166.0,1166.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,61,(organism_id:7955) AND (go:0016055),(organism_id:7955) AND (go:0016055),344.0,344.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,62,(taxonomy_id:4932) AND (go:0006338),(taxonomy_id:4932) AND (go:0006338),382.0,382.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,63,(organism_id:9606) AND (go:0004842),(organism_id:9606) AND (go:0004842),2535.0,2143.0,True,True,0.8453648915187377,1.0,0.9162035057716973,False,too broad
+deepseek/deepseek-r1-0528,64,(organism_id:10090) AND (go:0016887) AND (go:0005886),(organism_id:10090) AND (go:0016887) AND (go:0005886),237.0,164.0,True,True,0.6919831223628692,0.9939393939393939,0.8159203980099502,False,partial overlap
+deepseek/deepseek-r1-0528,65,"(taxonomy_id:2) AND (ec:*) AND (go:""lipid biosynthetic process"")","(taxonomy_id:2) AND (ec:*) AND (go:""lipid biosynthetic process"")",721862.0,704050.0,True,True,0.9753249236003557,1.0,0.9875083455360498,False,too broad
+deepseek/deepseek-r1-0528,66,(organism_id:9606) AND (interactor:(taxonomy_id:10239)),(organism_id:9606) AND (interactor:(taxonomy_id:10239)),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,67,(organism_id:9606) AND (go:0006915),(organism_id:9606) AND (go:0006915),1218.0,1218.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,68,(taxonomy_id:33090) AND (go:0008380),(taxonomy_id:33090) AND (go:0008380),110500.0,110500.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,69,(organism_id:9606) AND (go:0015031) AND (ft_signal:*),(organism_id:9606) AND (go:0015031) AND (ft_signal:*),138.0,138.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,70,(taxonomy_id:4932) AND (go:0008168),(taxonomy_id:4932) AND (go:0008168),173.0,141.0,True,True,0.815028901734104,0.9791666666666666,0.889589905362776,False,partial overlap
+deepseek/deepseek-r1-0528,71,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,68969.0,True,True,0.7508709663371511,1.0,0.8577113685401783,False,too broad
+deepseek/deepseek-r1-0528,72,(organism_id:9606) AND (go:0006281),(organism_id:9606) AND (go:0006281),2611.0,2611.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,73,"(organism_id:10090) AND (go:""insulin signaling"")","(organism_id:10090) AND (go:""insulin signaling"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,74,(organism_id:7227) AND (go:0006936),(organism_id:7227) AND (go:0006936),48.0,48.0,True,True,1.0,0.03470715835140998,0.06708595387840671,False,too narrow
+deepseek/deepseek-r1-0528,75,(organism_id:9606) AND (ft_mod_res:phosphotyrosine),(organism_id:9606) AND (ft_mod_res:phosphotyrosine),1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,76,(reviewed:true) AND (organism_id:9606) AND (ft_domain:BRCT),(reviewed:true) AND (organism_id:9606) AND (ft_domain:BRCT),28.0,28.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,77,"(organism_id:7955) AND (go:""embryonic development"")","(organism_id:7955) AND (go:""embryonic development"")",1459.0,1411.0,True,True,0.9671007539410555,0.4706470980653769,0.6331613192730536,False,partial overlap
+deepseek/deepseek-r1-0528,78,"(organism_id:3702) AND (go:""cell wall biosynthesis"")","(organism_id:3702) AND (go:""cell wall biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,79,(organism_id:9606) AND (go:0016192),(organism_id:9606) AND (go:0016192),4341.0,4341.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,80,(taxonomy_id:2) AND (go:0016491 OR ec:1.*),(taxonomy_id:2) AND (go:0016491 OR ec:1.*),5870533.0,2484374.0,True,True,0.4231939416744612,1.0,0.5947101505737885,False,too broad
+deepseek/deepseek-r1-0528,81,"(organism_id:7227) AND (go:""iron-sulfur cluster binding"")","(organism_id:7227) AND (go:""iron-sulfur cluster binding"")",96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,82,(organism_id:7955) AND (go:0005524),(organism_id:7955) AND (go:0005524),7423.0,6907.0,True,True,0.930486326283174,0.873971909401493,0.9013441211013963,False,partial overlap
+deepseek/deepseek-r1-0528,83,"(organism_id:10090) AND (go:""protein catabolic process"")","(organism_id:10090) AND (go:""protein catabolic process"")",1986.0,1517.0,True,True,0.7638469284994964,1.0,0.8661147587781901,False,too broad
+deepseek/deepseek-r1-0528,84,"```solr
+(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")
+```","(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,85,"(organism_id:9606) AND (go:""mitosis"")","(organism_id:9606) AND (go:""mitosis"")",338.0,139.0,True,True,0.41124260355029585,0.07970183486238532,0.1335254562920269,False,partial overlap
+deepseek/deepseek-r1-0528,86,"(taxonomy_id:4932) AND (go:""RNA degradation"")","(taxonomy_id:4932) AND (go:""RNA degradation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,87,`(organism_id:9606) AND (keyword:acetylation OR ft_mod_res:*acetyl*)`,(organism_id:9606) AND (keyword:acetylation OR ft_mod_res:*acetyl*),11545.0,11535.0,True,True,0.9991338241663058,1.0,0.9995667244367418,False,too broad
+deepseek/deepseek-r1-0528,88,(organism_id:3702) AND (go:0009008),(organism_id:3702) AND (go:0009008),16.0,16.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,89,(family:thioredoxin) AND (taxonomy_id:562),(family:thioredoxin) AND (taxonomy_id:562),83.0,19.0,True,True,0.2289156626506024,0.19,0.2076502732240437,False,partial overlap
+deepseek/deepseek-r1-0528,0,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,1,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,2,(organism_id:9606) AND (gene:TP53) AND (reviewed:true),(organism_id:9606) AND (gene:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,3,(reviewed:true) AND (organism_id:9606) AND (protein_name:hemoglobin) AND (structure_3d:true),(reviewed:true) AND (organism_id:9606) AND (protein_name:hemoglobin) AND (structure_3d:true),10.0,10.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,4,(go:0006096),(go:0006096),322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,5,"(organism_id:9606) AND (protein_name:""Insulin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""Insulin"") AND (reviewed:true)",60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+deepseek/deepseek-r1-0528,6,"```solr
+(organism_id:9606) AND structure_3d:true
+```",(organism_id:9606) AND structure_3d:true,9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,7,"(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+deepseek/deepseek-r1-0528,8,(organism_id:9606) AND (gene:TP53) AND (reviewed:true),(organism_id:9606) AND (gene:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,10,(taxonomy_id:4932) AND (go:0005524),(taxonomy_id:4932) AND (go:0005524),1043.0,630.0,True,True,0.6040268456375839,0.860655737704918,0.7098591549295775,False,partial overlap
+deepseek/deepseek-r1-0528,11,(organism_id:9606 AND go:0005739),(organism_id:9606 AND go:0005739),12850.0,11034.0,True,True,0.8586770428015564,0.9863234111021721,0.9180846195448683,False,partial overlap
+deepseek/deepseek-r1-0528,12,(taxonomy_id:562) AND (ec:[* TO *]) AND (go:0006260),(taxonomy_id:562) AND (ec:[* TO *]) AND (go:0006260),,,False,False,0.0,0.0,0.0,False,not executable
+deepseek/deepseek-r1-0528,13,(organism_id:3702) AND (ec:* OR cc_catalytic_activity:*),(organism_id:3702) AND (ec:* OR cc_catalytic_activity:*),10863.0,8746.0,True,True,0.8051182914480346,1.0,0.892039369677189,False,too broad
+deepseek/deepseek-r1-0528,14,(organism_id:9606) AND (interactor:P04637),(organism_id:9606) AND (interactor:P04637),163.0,163.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,15,"```solr
+(accession:Q9H0K1) AND (organism_id:9606)
+```",(accession:Q9H0K1) AND (organism_id:9606),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,16,(organism_id:9606) AND (cc_tissue_specificity:liver OR tissue:liver),(organism_id:9606) AND (cc_tissue_specificity:liver OR tissue:liver),7521.0,6043.0,True,True,0.8034835793112618,1.0,0.8910350928929519,False,too broad
+deepseek/deepseek-r1-0528,17,"(organism_id:9606) AND (gene:""TP53"") AND (reviewed:true)","(organism_id:9606) AND (gene:""TP53"") AND (reviewed:true)",1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,18,(organism_id:7227) AND (keyword:KW-0472 OR cc_scl_term:membrane OR go:0016020 OR go:0016021),(organism_id:7227) AND (keyword:KW-0472 OR cc_scl_term:membrane OR go:0016020 OR go:0016021),11731.0,8362.0,True,True,0.7128122069729775,1.0,0.8323296670482258,False,too broad
+deepseek/deepseek-r1-0528,19,(organism_id:9606) AND (go:0000165),(organism_id:9606) AND (go:0000165),629.0,629.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,20,"```solr
+(organism_id:9606) AND (ft_zn_fing:*)
+```",(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,21,(organism_id:9606) AND (cc_scl_term:nucleus),(organism_id:9606) AND (cc_scl_term:nucleus),34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,22,(organism_id:10090) AND (keyword:KW-0297),(organism_id:10090) AND (keyword:KW-0297),3916.0,3742.0,True,True,0.9555669050051072,0.9925729442970822,0.9737184491282853,False,partial overlap
+deepseek/deepseek-r1-0528,23,"(taxonomy_id:562) AND (cc_scl_term:""Secreted"")","(taxonomy_id:562) AND (cc_scl_term:""Secreted"")",493.0,493.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,24,"(kw:""WD repeat"")","(kw:""WD repeat"")",,,False,False,0.0,0.0,0.0,False,not executable
+deepseek/deepseek-r1-0528,25,(taxonomy_id:4932) AND (go:0006914),(taxonomy_id:4932) AND (go:0006914),271.0,271.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,26,"(organism_id:9606) AND (gene:""TP53"")","(organism_id:9606) AND (gene:""TP53"")",114.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+deepseek/deepseek-r1-0528,27,(organism_id:9606) AND (ft_mod_res:*phospho*),(organism_id:9606) AND (ft_mod_res:*phospho*),8658.0,8658.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,28,(organism_id:9606) AND (ft_dna_bind:*),(organism_id:9606) AND (ft_dna_bind:*),2686.0,2686.0,True,True,1.0,1.0,1.0,True,equivalent
+deepseek/deepseek-r1-0528,29,`(organism_id:7227) AND (go:0007623)`,(organism_id:7227) AND (go:0007623),212.0,212.0,True,True,1.0,0.10728744939271255,0.19378427787934188,False,too narrow
+mistralai/mistral-small-2603,0,"(organism_id:9606) AND (cc_disease:""Alzheimer disease"")","(organism_id:9606) AND (cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,1,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,2,(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,3,"(reviewed:true) AND (organism_id:9606) AND (protein_name:""hemoglobin"") AND (xref:pdb-*)","(reviewed:true) AND (organism_id:9606) AND (protein_name:""hemoglobin"") AND (xref:pdb-*)",10.0,10.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,4,(go:0006096),(go:0006096),322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,5,"(organism_id:9606) AND (protein_name:""insulin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""insulin"") AND (reviewed:true)",60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+mistralai/mistral-small-2603,6,(structure_3d:true) AND (organism_id:9606),(structure_3d:true) AND (organism_id:9606),9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,7,"(protein_name:""bovine serum albumin"") AND (reviewed:true)","(protein_name:""bovine serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,8,(organism_id:9606) AND (gene:TP53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),(organism_id:9606) AND (gene:TP53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,10,"(taxonomy_id:4932) AND (go:""ATP binding"")","(taxonomy_id:4932) AND (go:""ATP binding"")",1043.0,630.0,True,True,0.6040268456375839,0.860655737704918,0.7098591549295775,False,partial overlap
+mistralai/mistral-small-2603,11,(organism_id:9606) AND (keyword:KW-0546),(organism_id:9606) AND (keyword:KW-0546),163.0,13.0,True,True,0.07975460122699386,0.0011620631089657638,0.0022907488986784142,False,partial overlap
+mistralai/mistral-small-2603,12,"(organism_id:562) AND (go:""DNA replication"") AND (ec:[* TO *])","(organism_id:562) AND (go:""DNA replication"") AND (ec:[* TO *])",,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/mistral-small-2603,13,(organism_id:3702) AND (cc_catalytic_activity:*),(organism_id:3702) AND (cc_catalytic_activity:*),8746.0,8746.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,14,(organism_id:9606) AND (interactor:P53_HUMAN),(organism_id:9606) AND (interactor:P53_HUMAN),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,15,(gene:Q9H0K1) AND (organism_id:9606),(gene:Q9H0K1) AND (organism_id:9606),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,16,"(tissue:""liver"" AND organism_id:9606)","(tissue:""liver"" AND organism_id:9606)",6043.0,6043.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,17,"(mass:[* TO *]) AND (protein_name:""p53"") AND (organism_id:9606) AND (reviewed:true)","(mass:[* TO *]) AND (protein_name:""p53"") AND (organism_id:9606) AND (reviewed:true)",53.0,1.0,True,True,0.018867924528301886,1.0,0.037037037037037035,False,too broad
+mistralai/mistral-small-2603,18,"(organism_id:7227) AND (cc_scl_term:""membrane"")","(organism_id:7227) AND (cc_scl_term:""membrane"")",8383.0,8362.0,True,True,0.9974949302159132,1.0,0.9987458942968049,False,too broad
+mistralai/mistral-small-2603,19,"(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")","(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,20,"(organism_id:9606) AND (ft_zn_fing:* OR family:""zinc finger"")","(organism_id:9606) AND (ft_zn_fing:* OR family:""zinc finger"")",4421.0,2860.0,True,True,0.6469124632436101,1.0,0.7856063727509958,False,too broad
+mistralai/mistral-small-2603,21,"(organism_id:9606) AND (cc_scl_term:""nucleus"")","(organism_id:9606) AND (cc_scl_term:""nucleus"")",34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,22,"(family:""G protein-coupled receptor"") AND (organism_id:10090)","(family:""G protein-coupled receptor"") AND (organism_id:10090)",3770.0,3770.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,23,"(organism_id:562) AND (cc_scl_term:""secreted"")","(organism_id:562) AND (cc_scl_term:""secreted"")",288.0,288.0,True,True,1.0,0.5841784989858012,0.737516005121639,False,too narrow
+mistralai/mistral-small-2603,24,"ft_repeat:""WD40 repeat""","ft_repeat:""WD40 repeat""",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,25,(taxonomy_id:4932) AND (go:0006914),(taxonomy_id:4932) AND (go:0006914),271.0,271.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,26,(organism_id:9606) AND (gene_exact:TP53),(organism_id:9606) AND (gene_exact:TP53),114.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+mistralai/mistral-small-2603,27,"(organism_id:9606) AND (ft_mod_res:""phosphoserine"" OR ft_mod_res:""phosphothreonine"" OR ft_mod_res:""phosphotyrosine"")","(organism_id:9606) AND (ft_mod_res:""phosphoserine"" OR ft_mod_res:""phosphothreonine"" OR ft_mod_res:""phosphotyrosine"")",8601.0,8601.0,True,True,1.0,0.9934164934164934,0.9966973752824614,False,too narrow
+mistralai/mistral-small-2603,28,"(organism_id:9606) AND (ft_dna_bind:""*"")","(organism_id:9606) AND (ft_dna_bind:""*"")",327072.0,2686.0,True,True,0.008212259074454555,1.0,0.01629073441736061,False,too broad
+mistralai/mistral-small-2603,29,(organism_id:7227) AND (go:0007623),(organism_id:7227) AND (go:0007623),212.0,212.0,True,True,1.0,0.10728744939271255,0.19378427787934188,False,too narrow
+mistralai/mistral-small-2603,30,"(length:[* TO *]) AND (protein_name:""insulin"") AND (organism_id:9606) AND (reviewed:true)","(length:[* TO *]) AND (protein_name:""insulin"") AND (organism_id:9606) AND (reviewed:true)",60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+mistralai/mistral-small-2603,31,"(taxonomy_id:33090) AND (go:""lipid metabolism"")","(taxonomy_id:33090) AND (go:""lipid metabolism"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,32,(organism_id:9606) AND (ft_disulfid:true),(organism_id:9606) AND (ft_disulfid:true),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+mistralai/mistral-small-2603,34,(taxonomy_id:4932) AND (go:0006099),(taxonomy_id:4932) AND (go:0006099),52.0,52.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,35,"(organism_id:9606) AND (ft_mod_res:""N-linked glycosylation"")","(organism_id:9606) AND (ft_mod_res:""N-linked glycosylation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,36,"(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,37,"(taxonomy_id:33090) AND (go:""photosynthesis"")","(taxonomy_id:33090) AND (go:""photosynthesis"")",95653.0,91852.0,True,True,0.9602626159137716,1.0,0.9797285405722513,False,too broad
+mistralai/mistral-small-2603,38,"(family:""kinase"") AND (organism_id:9606)","(family:""kinase"") AND (organism_id:9606)",5629.0,4830.0,True,True,0.8580564931604192,0.7237039256817501,0.7851743477200683,False,partial overlap
+mistralai/mistral-small-2603,39,"(organism_id:9606) AND (go:""immune response"")","(organism_id:9606) AND (go:""immune response"")",6111.0,4399.0,True,True,0.7198494518082147,1.0,0.8371075166508087,False,too broad
+mistralai/mistral-small-2603,40,"(family:""heat shock protein"") AND (organism_id:7227)","(family:""heat shock protein"") AND (organism_id:7227)",67.0,28.0,True,True,0.417910447761194,0.06208425720620843,0.10810810810810811,False,partial overlap
+mistralai/mistral-small-2603,41,"(cc_disease:""Huntington disease"")","(cc_disease:""Huntington disease"")",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,42,(gene:BRCA1) AND (organism_id:9606) AND (reviewed:true),(gene:BRCA1) AND (organism_id:9606) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,43,"(organism_id:10090) AND (ft_domain:""SH3 domain"")","(organism_id:10090) AND (ft_domain:""SH3 domain"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,44,(taxonomy_id:562) AND (ft_transmem:* OR ft_intramem:*),(taxonomy_id:562) AND (ft_transmem:* OR ft_intramem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,45,(keyword:KW-0540) AND (organism_id:9606),(keyword:KW-0540) AND (organism_id:9606),1004.0,22.0,True,True,0.021912350597609563,0.0038082049506664357,0.006488718478100574,False,partial overlap
+mistralai/mistral-small-2603,46,"(organism_id:9606) AND (go:""cell cycle regulation"")","(organism_id:9606) AND (go:""cell cycle regulation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,47,"(organism_id:7227) AND (go:""heme binding"")","(organism_id:7227) AND (go:""heme binding"")",317.0,223.0,True,True,0.7034700315457413,0.06670655100209393,0.12185792349726776,False,partial overlap
+mistralai/mistral-small-2603,48,(organism_id:9606) AND (go:0005509),(organism_id:9606) AND (go:0005509),4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,49,(taxonomy_id:4932) AND (go:0003924),(taxonomy_id:4932) AND (go:0003924),214.0,214.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,50,structure_3d:true AND organism_id:7955,structure_3d:true AND organism_id:7955,234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,51,"(organism_id:9606) AND (cc_catalytic_activity) AND (cc_scl_term:""mitochondrion"")","(organism_id:9606) AND (cc_catalytic_activity) AND (cc_scl_term:""mitochondrion"")",9.0,6.0,True,True,0.6666666666666666,0.0009289363678588017,0.0018552875695732837,False,partial overlap
+mistralai/mistral-small-2603,52,"(organism_id:9606) AND (cc_pathway:""signal transduction"")","(organism_id:9606) AND (cc_pathway:""signal transduction"")",28.0,3.0,True,True,0.10714285714285714,0.00018794637263500814,0.00037523452157598494,False,partial overlap
+mistralai/mistral-small-2603,53,"(organism_id:10090) AND (gene:""P53"") AND (reviewed:true) OR (organism_id:7955) AND (gene:""P53"") AND (reviewed:true)","(organism_id:10090) AND (gene:""P53"") AND (reviewed:true) OR (organism_id:7955) AND (gene:""P53"") AND (reviewed:true)",1.0,1.0,True,True,1.0,0.034482758620689655,0.06666666666666667,False,too narrow
+mistralai/mistral-small-2603,54,"(organism_id:3702) AND (go:""response to oxidative stress"")","(organism_id:3702) AND (go:""response to oxidative stress"")",627.0,622.0,True,True,0.9920255183413078,1.0,0.9959967974379503,False,too broad
+mistralai/mistral-small-2603,55,"(taxonomy_id:33090) AND (go:""iron transport"")","(taxonomy_id:33090) AND (go:""iron transport"")",1.0,1.0,True,True,1.0,5.772005772005772e-05,0.0001154334526145677,False,too narrow
+mistralai/mistral-small-2603,56,"(organism_id:9606) AND (go:""serine/threonine kinase activity"")","(organism_id:9606) AND (go:""serine/threonine kinase activity"")",3955.0,3568.0,True,True,0.902149178255373,0.9751298168898607,0.9372209088521145,False,partial overlap
+mistralai/mistral-small-2603,57,"(organism_id:10090) AND (go:""neurotransmitter release"")","(organism_id:10090) AND (go:""neurotransmitter release"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,58,(organism_id:7227) AND (ft_dna_bind:*) AND (keyword:KW-0803),(organism_id:7227) AND (ft_dna_bind:*) AND (keyword:KW-0803),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,59,"(taxonomy_id:562) AND (cc_biotechnology:""antibiotic resistance"")","(taxonomy_id:562) AND (cc_biotechnology:""antibiotic resistance"")",1.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+mistralai/mistral-small-2603,60,"(organism_id:9606) AND (cc_subcellular_location:""secreted"") AND (go:""immune response"")","(organism_id:9606) AND (cc_subcellular_location:""secreted"") AND (go:""immune response"")",1289.0,1165.0,True,True,0.9038013964313422,0.9991423670668954,0.9490835030549899,False,partial overlap
+mistralai/mistral-small-2603,61,"(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")","(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,62,"(taxonomy_id:4932) AND (go:""chromatin remodeling"")","(taxonomy_id:4932) AND (go:""chromatin remodeling"")",382.0,382.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,63,(organism_id:9606) AND (go:0016567),(organism_id:9606) AND (go:0016567),2037.0,1157.0,True,True,0.5679921453117329,0.5398973401773215,0.5535885167464114,False,partial overlap
+mistralai/mistral-small-2603,64,"(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")","(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,65,"(taxonomy_id:2) AND (go:""lipid biosynthesis"")","(taxonomy_id:2) AND (go:""lipid biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,66,(organism_id:9606) AND (interactor:*),(organism_id:9606) AND (interactor:*),13689.0,651.0,True,True,0.047556432171816786,0.6910828025477707,0.08898913266352265,False,partial overlap
+mistralai/mistral-small-2603,67,"(organism_id:9606) AND (go:""apoptosis"")","(organism_id:9606) AND (go:""apoptosis"")",110.0,89.0,True,True,0.8090909090909091,0.07307060755336617,0.13403614457831325,False,partial overlap
+mistralai/mistral-small-2603,68,"(taxonomy_id:33090) AND (go:""RNA splicing"")","(taxonomy_id:33090) AND (go:""RNA splicing"")",119323.0,110500.0,True,True,0.926057842997578,1.0,0.9616095865078778,False,too broad
+mistralai/mistral-small-2603,69,"(organism_id:9606) AND (ft_signal:""signal peptide"") AND (go:""protein transport"")","(organism_id:9606) AND (ft_signal:""signal peptide"") AND (go:""protein transport"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,70,"(family:""methyltransferase"" AND taxonomy_id:4932)","(family:""methyltransferase"" AND taxonomy_id:4932)",138.0,117.0,True,True,0.8478260869565217,0.8125,0.8297872340425533,False,partial overlap
+mistralai/mistral-small-2603,71,"(taxonomy_id:33090) AND (go:""photosynthesis"") AND (cc_scl_term:""chloroplast"")","(taxonomy_id:33090) AND (go:""photosynthesis"") AND (cc_scl_term:""chloroplast"")",54086.0,52903.0,True,True,0.9781274266908258,0.7670547637344314,0.8598269066677502,False,partial overlap
+mistralai/mistral-small-2603,72,"(organism_id:9606) AND (go:""DNA repair"")","(organism_id:9606) AND (go:""DNA repair"")",2965.0,2611.0,True,True,0.8806070826306914,1.0,0.9365136298421808,False,too broad
+mistralai/mistral-small-2603,73,"(organism_id:10090) AND (go:""insulin signaling"")","(organism_id:10090) AND (go:""insulin signaling"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,74,"(organism_id:7227) AND (go:""muscle contraction"")","(organism_id:7227) AND (go:""muscle contraction"")",71.0,48.0,True,True,0.676056338028169,0.03470715835140998,0.06602475928473177,False,partial overlap
+mistralai/mistral-small-2603,75,"(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"" OR ft_mod_res:""phosphotyrosine"" OR ft_mod_res_exp:""phosphotyrosine"")","(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"" OR ft_mod_res:""phosphotyrosine"" OR ft_mod_res_exp:""phosphotyrosine"")",1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,76,"(reviewed:true) AND (organism_id:9606) AND (ft_domain:""BRCT"")","(reviewed:true) AND (organism_id:9606) AND (ft_domain:""BRCT"")",28.0,28.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,77,"(organism_id:7955) AND (go:""embryonic development"")","(organism_id:7955) AND (go:""embryonic development"")",1459.0,1411.0,True,True,0.9671007539410555,0.4706470980653769,0.6331613192730536,False,partial overlap
+mistralai/mistral-small-2603,78,"(organism_id:3702) AND (go:""cell wall biosynthesis"")","(organism_id:3702) AND (go:""cell wall biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,79,(organism_id:9606) AND (go:0016192),(organism_id:9606) AND (go:0016192),4341.0,4341.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,80,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+mistralai/mistral-small-2603,81,"(organism_id:7227) AND (go:""iron-sulfur cluster binding"")","(organism_id:7227) AND (go:""iron-sulfur cluster binding"")",96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,82,"(organism_id:7955) AND (go:""ATP binding"")","(organism_id:7955) AND (go:""ATP binding"")",7423.0,6907.0,True,True,0.930486326283174,0.873971909401493,0.9013441211013963,False,partial overlap
+mistralai/mistral-small-2603,83,"(organism_id:10090) AND (go:""protein degradation"")","(organism_id:10090) AND (go:""protein degradation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,84,"(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")","(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,85,(organism_id:9606) AND (go:0007067),(organism_id:9606) AND (go:0007067),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,86,"(taxonomy_id:4932) AND (go:""RNA degradation"")","(taxonomy_id:4932) AND (go:""RNA degradation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,87,(organism_id:9606) AND (cc_ptm:acetylation),(organism_id:9606) AND (cc_ptm:acetylation),229.0,221.0,True,True,0.9650655021834061,0.01915908105765063,0.03757225433526012,False,partial overlap
+mistralai/mistral-small-2603,88,(organism_id:3702) AND (go:0003886),(organism_id:3702) AND (go:0003886),15.0,15.0,True,True,1.0,0.9375,0.967741935483871,False,too narrow
+mistralai/mistral-small-2603,89,"(family:""thioredoxin"") AND (taxonomy_id:562)","(family:""thioredoxin"") AND (taxonomy_id:562)",83.0,19.0,True,True,0.2289156626506024,0.19,0.2076502732240437,False,partial overlap
+mistralai/mistral-small-2603,90,"(organism_id:7955) AND (go:""RNA binding"")","(organism_id:7955) AND (go:""RNA binding"")",2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,91,(organism_id:10090) AND (ft_carbohyd_exp:* OR ft_carbohyd:*),(organism_id:10090) AND (ft_carbohyd_exp:* OR ft_carbohyd:*),4100.0,4095.0,True,True,0.998780487804878,0.3449292452830189,0.5127723516153269,False,partial overlap
+mistralai/mistral-small-2603,92,"(taxonomy_id:33090) AND (go:""nucleotide metabolism"")","(taxonomy_id:33090) AND (go:""nucleotide metabolism"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,93,(organism_id:9606) AND (interactor:[* TO *]),(organism_id:9606) AND (interactor:[* TO *]),,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/mistral-small-2603,94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand"")","(taxonomy_id:4932) AND (ft_domain:""EF-hand"")",36.0,36.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,95,(organism_id:7955) AND (go:0007600),(organism_id:7955) AND (go:0007600),750.0,750.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,96,"(organism_id:9606) AND (go:0016787) AND (cc_scl_term:""lysosome"")","(organism_id:9606) AND (go:0016787) AND (cc_scl_term:""lysosome"")",838.0,626.0,True,True,0.747016706443914,0.9675425038639877,0.843097643097643,False,partial overlap
+mistralai/mistral-small-2603,97,"(organism_id:9606) AND (go:""regulation of transcription"")","(organism_id:9606) AND (go:""regulation of transcription"")",5783.0,5780.0,True,True,0.9994812381117067,0.4670707070707071,0.6366339905275912,False,partial overlap
+mistralai/mistral-small-2603,98,"(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""cell signaling"")","(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""cell signaling"")",48.0,44.0,True,True,0.9166666666666666,0.000429138504452312,0.0008578753935990797,False,partial overlap
+mistralai/mistral-small-2603,99,"(organism_id:7227) AND (ft_domain:""kinase"") AND (cc_catalytic_activity:""*"")","(organism_id:7227) AND (ft_domain:""kinase"") AND (cc_catalytic_activity:""*"")",1288.0,792.0,True,True,0.6149068322981367,1.0,0.7615384615384616,False,too broad
+mistralai/mistral-small-2603,100,(taxonomy_id:4932) AND (go:0005840),(taxonomy_id:4932) AND (go:0005840),466.0,466.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,101,(organism_id:9606) AND (go:0005739) AND (cc_catalytic_activity),(organism_id:9606) AND (go:0005739) AND (cc_catalytic_activity),10.0,6.0,True,True,0.6,0.0009289363678588017,0.0018550007729169888,False,partial overlap
+mistralai/mistral-small-2603,102,"(family:""protein kinase"") AND (reviewed:true) AND (organism_id:9606)","(family:""protein kinase"") AND (reviewed:true) AND (organism_id:9606)",502.0,479.0,True,True,0.954183266932271,0.8709090909090909,0.9106463878326997,False,partial overlap
+mistralai/mistral-small-2603,103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:[* TO *]) NOT (cc_subunit:[* TO *]),(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:[* TO *]) NOT (cc_subunit:[* TO *]),,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/mistral-small-2603,104,"(reference_proteome:""UP000003206"") AND (keyword:""Antibiotic resistance"")","(reference_proteome:""UP000003206"") AND (keyword:""Antibiotic resistance"")",,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/mistral-small-2603,105,"(cc_disruption_phenotype:""xeroderma pigmentosum"")","(cc_disruption_phenotype:""xeroderma pigmentosum"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,106,"(cc_disease:""Cystic Fibrosis"")","(cc_disease:""Cystic Fibrosis"")",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,107,"(organism_id:9606) AND (gene:""PSEN1"") AND (xref:dbsnp-rs63750001)","(organism_id:9606) AND (gene:""PSEN1"") AND (xref:dbsnp-rs63750001)",1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,108,(reviewed:true) AND (gene:DSG2),(reviewed:true) AND (gene:DSG2),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,109,(organism_id:9606) AND (go:0016874),(organism_id:9606) AND (go:0016874),2258.0,127.0,True,True,0.0562444641275465,0.05855232826187183,0.0573751976507793,False,partial overlap
+mistralai/mistral-small-2603,110,(accession:ATG7) AND (ft_act_site:*) AND (reviewed:true),(accession:ATG7) AND (ft_act_site:*) AND (reviewed:true),,,False,False,0.0,0.0,0.0,False,not executable
+mistralai/mistral-small-2603,111,(organism_id:6239) AND (cc_function_exp:true),(organism_id:6239) AND (cc_function_exp:true),1.0,1.0,True,True,1.0,0.0003913894324853229,0.0007824726134585289,False,too narrow
+mistralai/mistral-small-2603,112,"(organism_name:""Oryza sativa subsp. japonica"") AND (organelle:""Chloroplast"")","(organism_name:""Oryza sativa subsp. japonica"") AND (organelle:""Chloroplast"")",3.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+mistralai/mistral-small-2603,113,(organism_id:7227) AND (existence:1),(organism_id:7227) AND (existence:1),8800.0,171.0,True,True,0.019431818181818182,1.0,0.03812284026306989,False,too broad
+mistralai/mistral-small-2603,114,(gene:SEP-1) AND (organism_id:6239),(gene:SEP-1) AND (organism_id:6239),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,115,(gene:TCF25) AND (organism_id:10116),(gene:TCF25) AND (organism_id:10116),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,116,"(ft_transit:true) AND (ft_init_met:""Removed"")","(ft_transit:true) AND (ft_init_met:""Removed"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,117,(proteome:UP000007628) AND (length:[200 TO 500]) AND (ft_transmem:helical),(proteome:UP000007628) AND (length:[200 TO 500]) AND (ft_transmem:helical),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+mistralai/mistral-small-2603,118,(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),44.0,44.0,True,True,1.0,1.0,1.0,True,equivalent
+mistralai/mistral-small-2603,119,(structure_3d:true) AND (organism_id:36329),(structure_3d:true) AND (organism_id:36329),129.0,129.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,0,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,1,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,2,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,3,(organism_id:9606) AND (reviewed:true) AND (database:PDB),(organism_id:9606) AND (reviewed:true) AND (database:PDB),8969.0,10.0,True,True,0.001114951499609767,1.0,0.0022274195344693173,False,too broad
+openai/gpt-5-mini,4,(go:0006096),(go:0006096),322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,5,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+openai/gpt-5-mini,6,(organism_id:9606) AND (structure_3d:true),(organism_id:9606) AND (structure_3d:true),9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,7,"(organism_id:9913) AND (reviewed:true) AND (protein_name:""bovine serum albumin"")","(organism_id:9913) AND (reviewed:true) AND (protein_name:""bovine serum albumin"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,8,(organism_id:9606) AND (gene:TP53) AND (reviewed:true),(organism_id:9606) AND (gene:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,10,(taxonomy_id:4932) AND (go:0005524),(taxonomy_id:4932) AND (go:0005524),1043.0,630.0,True,True,0.6040268456375839,0.860655737704918,0.7098591549295775,False,partial overlap
+openai/gpt-5-mini,11,(organism_id:9606) AND (cc_scl_term:mitochondrion),(organism_id:9606) AND (cc_scl_term:mitochondrion),11187.0,11187.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,12,(taxonomy_id:562) AND (go:0006260) AND (ec:*),(taxonomy_id:562) AND (go:0006260) AND (ec:*),353.0,353.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,13,(organism_id:3702) AND (go:0003824),(organism_id:3702) AND (go:0003824),16501.0,8574.0,True,True,0.5196048724319738,0.9803338669105877,0.679209411019131,False,partial overlap
+openai/gpt-5-mini,14,(organism_id:9606) AND (interactor:P04637),(organism_id:9606) AND (interactor:P04637),163.0,163.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,15,(accession:Q9H0K1) AND (organism_id:9606),(accession:Q9H0K1) AND (organism_id:9606),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,16,(organism_id:9606) AND (tissue:liver),(organism_id:9606) AND (tissue:liver),6043.0,6043.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,17,(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,18,(organism_id:7227) AND (cc_scl_term:membrane),(organism_id:7227) AND (cc_scl_term:membrane),8383.0,8362.0,True,True,0.9974949302159132,1.0,0.9987458942968049,False,too broad
+openai/gpt-5-mini,19,"(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")","(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,20,(organism_id:9606) AND (ft_zn_fing:*),(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,21,(organism_id:9606) AND (cc_scl_term:nucleus),(organism_id:9606) AND (cc_scl_term:nucleus),34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,22,"(organism_id:10090) AND (keyword:""G-protein coupled receptor"")","(organism_id:10090) AND (keyword:""G-protein coupled receptor"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,23,(taxonomy_id:562) AND (cc_scl_term:secreted),(taxonomy_id:562) AND (cc_scl_term:secreted),493.0,493.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,24,"((ft_repeat:""WD repeat"") OR (ft_repeat:""WD40 repeat"") OR (ft_domain:""WD repeat"") OR (ft_domain:""WD40 repeat"") OR (family:""WD repeat"") OR (family:""WD40 repeat""))","((ft_repeat:""WD repeat"") OR (ft_repeat:""WD40 repeat"") OR (ft_domain:""WD repeat"") OR (ft_domain:""WD40 repeat"") OR (family:""WD repeat"") OR (family:""WD40 repeat""))",333195.0,1658.0,True,True,0.004976065067002806,0.6258965647414119,0.009873631805242911,False,partial overlap
+openai/gpt-5-mini,25,(taxonomy_id:4932) AND (go:0006914),(taxonomy_id:4932) AND (go:0006914),271.0,271.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,26,(organism_id:9606) AND (gene:TP53) AND (is_isoform:true),(organism_id:9606) AND (gene:TP53) AND (is_isoform:true),8.0,8.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,27,(organism_id:9606) AND (ft_mod_res:phosphoserine OR ft_mod_res:phosphothreonine OR ft_mod_res:phosphotyrosine),(organism_id:9606) AND (ft_mod_res:phosphoserine OR ft_mod_res:phosphothreonine OR ft_mod_res:phosphotyrosine),8601.0,8601.0,True,True,1.0,0.9934164934164934,0.9966973752824614,False,too narrow
+openai/gpt-5-mini,28,(organism_id:9606) AND (go:0003677),(organism_id:9606) AND (go:0003677),9881.0,2620.0,True,True,0.26515534864892215,0.9754281459419211,0.41696506723959575,False,partial overlap
+openai/gpt-5-mini,29,(organism_id:7227) AND (go:0007623),(organism_id:7227) AND (go:0007623),212.0,212.0,True,True,1.0,0.10728744939271255,0.19378427787934188,False,too narrow
+openai/gpt-5-mini,30,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),60.0,1.0,True,True,0.016666666666666666,1.0,0.03278688524590164,False,too broad
+openai/gpt-5-mini,31,(taxonomy_id:33090) AND (go:0006629),(taxonomy_id:33090) AND (go:0006629),486910.0,486910.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,32,(organism_id:9606) AND (ft_disulfid:*),(organism_id:9606) AND (ft_disulfid:*),9688.0,9688.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+openai/gpt-5-mini,34,(taxonomy_id:4932) AND (go:0006099),(taxonomy_id:4932) AND (go:0006099),52.0,52.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,35,"(organism_id:9606) AND (ft_carbohyd:""N-linked glycosylation"")","(organism_id:9606) AND (ft_carbohyd:""N-linked glycosylation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,36,"(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9606) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,37,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,91852.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,38,(organism_id:9606) AND (keyword:kinase),(organism_id:9606) AND (keyword:kinase),7018.0,5686.0,True,True,0.8102023368481048,0.8519628408750375,0.8305579900671926,False,partial overlap
+openai/gpt-5-mini,39,(organism_id:9606) AND (go:0006955),(organism_id:9606) AND (go:0006955),4399.0,4399.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,80,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+openai/gpt-5-mini,81,(organism_id:7227) AND (go:0051536),(organism_id:7227) AND (go:0051536),96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,82,(organism_id:7955) AND (go:0005524),(organism_id:7955) AND (go:0005524),7423.0,6907.0,True,True,0.930486326283174,0.873971909401493,0.9013441211013963,False,partial overlap
+openai/gpt-5-mini,83,(organism_id:10090) AND (go:0030163),(organism_id:10090) AND (go:0030163),1517.0,1517.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,84,(organism_id:9606) AND (go:0005789),(organism_id:9606) AND (go:0005789),7613.0,5721.0,True,True,0.7514777354525154,0.9858693779079787,0.8528622540250447,False,partial overlap
+openai/gpt-5-mini,85,(organism_id:9606) AND (go:0007067),(organism_id:9606) AND (go:0007067),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,86,"(taxonomy_id:4932) AND (go:""RNA degradation"")","(taxonomy_id:4932) AND (go:""RNA degradation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,87,"(organism_id:9606) AND (cc_ptm:""acetylation"")","(organism_id:9606) AND (cc_ptm:""acetylation"")",229.0,221.0,True,True,0.9650655021834061,0.01915908105765063,0.03757225433526012,False,partial overlap
+openai/gpt-5-mini,88,"(organism_id:3702) AND (go:""DNA methyltransferase activity"")","(organism_id:3702) AND (go:""DNA methyltransferase activity"")",16.0,16.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,89,(taxonomy_id:562) AND ((protein_name:thioredoxin) OR (family:thioredoxin)),(taxonomy_id:562) AND ((protein_name:thioredoxin) OR (family:thioredoxin)),164.0,100.0,True,True,0.6097560975609756,1.0,0.7575757575757575,False,too broad
+openai/gpt-5-mini,90,(organism_id:7955) AND (go:0003723),(organism_id:7955) AND (go:0003723),2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,91,(organism_id:10090) AND (ft_carbohyd:*),(organism_id:10090) AND (ft_carbohyd:*),4100.0,4095.0,True,True,0.998780487804878,0.3449292452830189,0.5127723516153269,False,partial overlap
+openai/gpt-5-mini,92,"(taxonomy_id:33090) AND (go:""nucleotide metabolic process"")","(taxonomy_id:33090) AND (go:""nucleotide metabolic process"")",141524.0,141276.0,True,True,0.9982476470421978,1.0,0.9991230551626592,False,too broad
+openai/gpt-5-mini,93,(organism_id:9606) AND (interactor:*) AND (reviewed:true),(organism_id:9606) AND (interactor:*) AND (reviewed:true),13138.0,13138.0,True,True,1.0,0.959748703338447,0.979460990792858,False,too narrow
+openai/gpt-5-mini,94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand"")","(taxonomy_id:4932) AND (ft_domain:""EF-hand"")",36.0,36.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,95,(organism_id:7955) AND (go:0007600),(organism_id:7955) AND (go:0007600),750.0,750.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,96,(organism_id:9606) AND (go:0016787) AND (go:0005764),(organism_id:9606) AND (go:0016787) AND (go:0005764),965.0,608.0,True,True,0.6300518134715026,0.9397217928902627,0.7543424317617866,False,partial overlap
+openai/gpt-5-mini,97,(organism_id:9606) AND (go:0006355),(organism_id:9606) AND (go:0006355),12375.0,12375.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,98,"(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""cell signaling"")","(taxonomy_id:33090) AND (cc_scl_term:""membrane"") AND (go:""cell signaling"")",48.0,44.0,True,True,0.9166666666666666,0.000429138504452312,0.0008578753935990797,False,partial overlap
+openai/gpt-5-mini,99,(organism_id:7227) AND (ft_domain:kinase) AND (go:0003824),(organism_id:7227) AND (ft_domain:kinase) AND (go:0003824),1087.0,792.0,True,True,0.7286108555657773,1.0,0.8430015965939329,False,too broad
+openai/gpt-5-mini,100,(taxonomy_id:4932) AND (go:0005840),(taxonomy_id:4932) AND (go:0005840),466.0,466.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,101,(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),6647.0,5514.0,True,True,0.8295471641341958,0.8536925220622388,0.8414466656493208,False,partial overlap
+openai/gpt-5-mini,102,"(organism_id:9606) AND (keyword:""protein kinase"") AND (reviewed:true)","(organism_id:9606) AND (keyword:""protein kinase"") AND (reviewed:true)",15.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+openai/gpt-5-mini,103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (interactor:*),(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (interactor:*),1793.0,1793.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,104,"(organism_name:""Klebsiella pneumoniae"") AND (keyword:""multidrug resistance"") AND (proteome:*)","(organism_name:""Klebsiella pneumoniae"") AND (keyword:""multidrug resistance"") AND (proteome:*)",,,False,False,0.0,0.0,0.0,False,not executable
+openai/gpt-5-mini,105,"(cc_disease:""xeroderma pigmentosum"")","(cc_disease:""xeroderma pigmentosum"")",12.0,12.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,106,"(cc_disease:""Cystic fibrosis"")","(cc_disease:""Cystic fibrosis"")",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,107,(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,108,(gene_exact:DSG2) AND (reviewed:true),(gene_exact:DSG2) AND (reviewed:true),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,109,(organism_id:9606) AND (go:0016874),(organism_id:9606) AND (go:0016874),2258.0,127.0,True,True,0.0562444641275465,0.05855232826187183,0.0573751976507793,False,partial overlap
+openai/gpt-5-mini,110,(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),34.0,34.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,111,(organism_id:6239) AND (cc_function_exp:*),(organism_id:6239) AND (cc_function_exp:*),2555.0,2555.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,112,(organism_id:39947) AND (organelle:Chloroplast),(organism_id:39947) AND (organelle:Chloroplast),93.0,93.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,113,(organism_id:7227) AND (existence:1),(organism_id:7227) AND (existence:1),8800.0,171.0,True,True,0.019431818181818182,1.0,0.03812284026306989,False,too broad
+openai/gpt-5-mini,114,(organism_id:6239) AND (gene_exact:SEP-1),(organism_id:6239) AND (gene_exact:SEP-1),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,115,(organism_id:10116) AND (gene:TCF25),(organism_id:10116) AND (gene:TCF25),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,116,(ft_transit:*) AND (ft_init_met:Removed),(ft_transit:*) AND (ft_init_met:Removed),20.0,20.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:helical)","(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:helical)",4238.0,4072.0,True,True,0.9608305804624823,0.9992638036809816,0.9796703957656682,False,partial overlap
+openai/gpt-5-mini,118,(taxonomy_name:arthropod) AND (xref:interpro-IPR002413) AND (reviewed:true),(taxonomy_name:arthropod) AND (xref:interpro-IPR002413) AND (reviewed:true),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,119,(organism_id:36329) AND (database:pdb) AND (cc_mass_spectrometry:crystallography),(organism_id:36329) AND (database:pdb) AND (cc_mass_spectrometry:crystallography),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,0,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,1,"cc_disease:""Alzheimer disease""","cc_disease:""Alzheimer disease""",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,2,(gene:p53) AND (organism_id:9606) AND (reviewed:true),(gene:p53) AND (organism_id:9606) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,3,(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (database:pdb) AND (structure_3d:true),(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (database:pdb) AND (structure_3d:true),10.0,10.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,4,go:0006096,go:0006096,322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,5,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,6,(organism_id:9606) AND (structure_3d:true),(organism_id:9606) AND (structure_3d:true),9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,7,"(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,8,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,10,(taxonomy_id:4932) AND (go:0005524),(taxonomy_id:4932) AND (go:0005524),1043.0,630.0,True,True,0.6040268456375839,0.860655737704918,0.7098591549295775,False,partial overlap
+google/gemini-3-flash-preview,11,(organism_id:9606) AND (organelle:Mitochondrion) AND (reviewed:true),(organism_id:9606) AND (organelle:Mitochondrion) AND (reviewed:true),23.0,18.0,True,True,0.782608695652174,0.0016090104585679806,0.0032114183764495987,False,partial overlap
+google/gemini-3-flash-preview,12,(taxonomy_id:562) AND (go:0006260),(taxonomy_id:562) AND (go:0006260),864.0,353.0,True,True,0.4085648148148148,1.0,0.580115036976171,False,too broad
+google/gemini-3-flash-preview,13,(organism_id:3702) AND (cc_catalytic_activity:*),(organism_id:3702) AND (cc_catalytic_activity:*),8746.0,8746.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,14,(organism_id:9606) AND (interactor:P53_HUMAN),(organism_id:9606) AND (interactor:P53_HUMAN),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,15,(accession:Q9H0K1) AND (organism_id:9606),(accession:Q9H0K1) AND (organism_id:9606),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,16,(organism_id:9606) AND (tissue:liver),(organism_id:9606) AND (tissue:liver),6043.0,6043.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,17,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,18,(organism_id:7227) AND (keyword:membrane),(organism_id:7227) AND (keyword:membrane),10348.0,8250.0,True,True,0.7972555083107847,0.9866060751016503,0.8818813468733298,False,partial overlap
+google/gemini-3-flash-preview,19,"(organism_id:9606) AND (go:""MAP kinase pathway"")","(organism_id:9606) AND (go:""MAP kinase pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,20,(organism_id:9606) AND (ft_zn_fing:*),(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,21,(organism_id:9606) AND (cc_scl_term:nucleus),(organism_id:9606) AND (cc_scl_term:nucleus),34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,22,(organism_id:10090) AND (keyword:KW-0297),(organism_id:10090) AND (keyword:KW-0297),3916.0,3742.0,True,True,0.9555669050051072,0.9925729442970822,0.9737184491282853,False,partial overlap
+google/gemini-3-flash-preview,23,(taxonomy_id:562) AND (keyword:KW-0964),(taxonomy_id:562) AND (keyword:KW-0964),494.0,491.0,True,True,0.9939271255060729,0.9959432048681541,0.9949341438703141,False,partial overlap
+google/gemini-3-flash-preview,24,(ft_repeat:WD40),(ft_repeat:WD40),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,25,(taxonomy_id:4932) AND (go:0006914),(taxonomy_id:4932) AND (go:0006914),271.0,271.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,26,(organism_id:9606) AND (gene_exact:TP53) AND (cc_ap:*),(organism_id:9606) AND (gene_exact:TP53) AND (cc_ap:*),1.0,0.0,True,True,0.0,0.0,0.0,False,disjoint
+google/gemini-3-flash-preview,27,(organism_id:9606) AND (ft_mod_res:phosphoserine OR ft_mod_res:phosphothreonine OR ft_mod_res:phosphotyrosine),(organism_id:9606) AND (ft_mod_res:phosphoserine OR ft_mod_res:phosphothreonine OR ft_mod_res:phosphotyrosine),8601.0,8601.0,True,True,1.0,0.9934164934164934,0.9966973752824614,False,too narrow
+google/gemini-3-flash-preview,28,(organism_id:9606) AND (go:0003677),(organism_id:9606) AND (go:0003677),9881.0,2620.0,True,True,0.26515534864892215,0.9754281459419211,0.41696506723959575,False,partial overlap
+google/gemini-3-flash-preview,29,(organism_id:7227) AND (go:0007623),(organism_id:7227) AND (go:0007623),212.0,212.0,True,True,1.0,0.10728744939271255,0.19378427787934188,False,too narrow
+google/gemini-3-flash-preview,30,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,31,(taxonomy_id:33090) AND (go:0006629),(taxonomy_id:33090) AND (go:0006629),486910.0,486910.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,32,(organism_id:9606) AND (keyword:KW-1015),(organism_id:9606) AND (keyword:KW-1015),35240.0,9664.0,True,True,0.2742338251986379,0.9975227085053675,0.43019943019943024,False,partial overlap
+google/gemini-3-flash-preview,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+google/gemini-3-flash-preview,34,(taxonomy_id:4932) AND (go:0006099),(taxonomy_id:4932) AND (go:0006099),52.0,52.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,35,"(organism_id:9606) AND (ft_carbohyd:""N-linked"")","(organism_id:9606) AND (ft_carbohyd:""N-linked"")",4652.0,4652.0,True,True,1.0,0.9982832618025751,0.9991408934707904,False,too narrow
+google/gemini-3-flash-preview,36,(gene_exact:ALB) AND (organism_id:9606) AND (reviewed:true),(gene_exact:ALB) AND (organism_id:9606) AND (reviewed:true),2.0,1.0,True,True,0.5,1.0,0.6666666666666666,False,too broad
+google/gemini-3-flash-preview,37,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,91852.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,38,(organism_id:9606) AND (keyword:KW-0418),(organism_id:9606) AND (keyword:KW-0418),6969.0,5686.0,True,True,0.8158989812024681,0.8519628408750375,0.8335410100417797,False,partial overlap
+google/gemini-3-flash-preview,39,(organism_id:9606) AND (go:0006955),(organism_id:9606) AND (go:0006955),4399.0,4399.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,40,"(organism_id:7227) AND (family:""heat shock protein"")","(organism_id:7227) AND (family:""heat shock protein"")",67.0,28.0,True,True,0.417910447761194,0.06208425720620843,0.10810810810810811,False,partial overlap
+google/gemini-3-flash-preview,41,"cc_disease:""Huntington disease""","cc_disease:""Huntington disease""",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,42,(organism_id:9606) AND (gene_exact:BRCA1) AND (reviewed:true),(organism_id:9606) AND (gene_exact:BRCA1) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,43,(organism_id:10090) AND (ft_domain:SH3),(organism_id:10090) AND (ft_domain:SH3),931.0,931.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,44,(taxonomy_id:562) AND (ft_transmem:*),(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,45,(organism_id:9606) AND (protein_name:ubiquitin),(organism_id:9606) AND (protein_name:ubiquitin),5777.0,5777.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,46,"(organism_id:9606) AND (go:""cell cycle regulation"")","(organism_id:9606) AND (go:""cell cycle regulation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,47,(organism_id:7227) AND (go:0019825),(organism_id:7227) AND (go:0019825),13.0,2.0,True,True,0.15384615384615385,0.0005982650314089142,0.0011918951132300357,False,partial overlap
+google/gemini-3-flash-preview,48,(organism_id:9606) AND (go:0005509),(organism_id:9606) AND (go:0005509),4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,49,(taxonomy_id:4932) AND (go:0003924),(taxonomy_id:4932) AND (go:0003924),214.0,214.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,50,(organism_id:7955) AND (structure_3d:true),(organism_id:7955) AND (structure_3d:true),234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,51,(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,52,(organism_id:9606) AND (go:0007165),(organism_id:9606) AND (go:0007165),15962.0,15962.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,53,(gene_exact:TP53) AND (organism_id:10090 OR organism_id:7955),(gene_exact:TP53) AND (organism_id:10090 OR organism_id:7955),9.0,9.0,True,True,1.0,0.3103448275862069,0.4736842105263158,False,too narrow
+google/gemini-3-flash-preview,54,(organism_id:3702) AND (go:0006979),(organism_id:3702) AND (go:0006979),622.0,622.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,55,(taxonomy_id:33090) AND (go:0006826),(taxonomy_id:33090) AND (go:0006826),17325.0,17325.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,56,(organism_id:9606) AND (go:0004674),(organism_id:9606) AND (go:0004674),3865.0,3568.0,True,True,0.9231565329883571,0.9751298168898607,0.9484316852737906,False,partial overlap
+google/gemini-3-flash-preview,57,"(organism_id:10090) AND (go:""neurotransmitter release"")","(organism_id:10090) AND (go:""neurotransmitter release"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,58,"(organism_id:7227) AND (ft_dna_bind:*) AND (keyword:""Transcription factor"")","(organism_id:7227) AND (ft_dna_bind:*) AND (keyword:""Transcription factor"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,59,"(taxonomy_id:562) AND (keyword:""Antibiotic resistance"")","(taxonomy_id:562) AND (keyword:""Antibiotic resistance"")",1248.0,1248.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,60,(organism_id:9606) AND (cc_scl_term:secreted) AND (go:0006955),(organism_id:9606) AND (cc_scl_term:secreted) AND (go:0006955),1166.0,1166.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,61,"(organism_id:7955) AND (go:""Wnt signaling pathway"")","(organism_id:7955) AND (go:""Wnt signaling pathway"")",638.0,344.0,True,True,0.5391849529780565,1.0,0.7006109979633401,False,too broad
+google/gemini-3-flash-preview,62,(taxonomy_id:4932) AND (go:0006338),(taxonomy_id:4932) AND (go:0006338),382.0,382.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,63,(organism_id:9606) AND (go:0061630),(organism_id:9606) AND (go:0061630),2143.0,2143.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,64,"(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")","(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,65,(taxonomy_id:2) AND (go:0008610),(taxonomy_id:2) AND (go:0008610),1332217.0,704050.0,True,True,0.5284799698547609,1.0,0.6915104944489107,False,too broad
+google/gemini-3-flash-preview,66,(organism_id:9606) AND (virus_host_id:9606),(organism_id:9606) AND (virus_host_id:9606),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,67,(organism_id:9606) AND (go:0006915),(organism_id:9606) AND (go:0006915),1218.0,1218.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,68,(taxonomy_id:33090) AND (go:0008380),(taxonomy_id:33090) AND (go:0008380),110500.0,110500.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,69,(organism_id:9606) AND (ft_signal:*) AND (go:0006810),(organism_id:9606) AND (ft_signal:*) AND (go:0006810),1344.0,138.0,True,True,0.10267857142857142,1.0,0.1862348178137652,False,too broad
+google/gemini-3-flash-preview,70,(taxonomy_id:4932) AND (go:0008168),(taxonomy_id:4932) AND (go:0008168),173.0,141.0,True,True,0.815028901734104,0.9791666666666666,0.889589905362776,False,partial overlap
+google/gemini-3-flash-preview,71,(taxonomy_id:33090) AND (go:0015979),(taxonomy_id:33090) AND (go:0015979),91852.0,68969.0,True,True,0.7508709663371511,1.0,0.8577113685401783,False,too broad
+google/gemini-3-flash-preview,72,(organism_id:9606) AND (go:0006281),(organism_id:9606) AND (go:0006281),2611.0,2611.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,73,(organism_id:10090) AND (go:0008286),(organism_id:10090) AND (go:0008286),124.0,124.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,74,(organism_id:7227) AND (go:0006936),(organism_id:7227) AND (go:0006936),48.0,48.0,True,True,1.0,0.03470715835140998,0.06708595387840671,False,too narrow
+google/gemini-3-flash-preview,75,(organism_id:9606) AND (ft_mod_res:phosphotyrosine),(organism_id:9606) AND (ft_mod_res:phosphotyrosine),1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,76,(organism_id:9606) AND (reviewed:true) AND (ft_domain:BRCT),(organism_id:9606) AND (reviewed:true) AND (ft_domain:BRCT),28.0,28.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,77,(organism_id:7955) AND (go:0009790),(organism_id:7955) AND (go:0009790),2998.0,2998.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,78,"(organism_id:3702) AND (go:""cell wall biosynthesis"")","(organism_id:3702) AND (go:""cell wall biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,79,(organism_id:9606) AND (go:0016192),(organism_id:9606) AND (go:0016192),4341.0,4341.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,80,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+google/gemini-3-flash-preview,81,(organism_id:7227) AND (go:0051536),(organism_id:7227) AND (go:0051536),96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,82,(organism_id:7955) AND (keyword:ATP-binding),(organism_id:7955) AND (keyword:ATP-binding),7903.0,7903.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,83,(organism_id:10090) AND (go:0006508),(organism_id:10090) AND (go:0006508),1585.0,135.0,True,True,0.08517350157728706,0.08899143045484509,0.08704061895551257,False,partial overlap
+google/gemini-3-flash-preview,84,"(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")","(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,85,(organism_id:9606) AND (go:0007067),(organism_id:9606) AND (go:0007067),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,86,(taxonomy_id:4932) AND (go:0006401),(taxonomy_id:4932) AND (go:0006401),278.0,278.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,87,(organism_id:9606) AND (cc_ptm:acetylation),(organism_id:9606) AND (cc_ptm:acetylation),229.0,221.0,True,True,0.9650655021834061,0.01915908105765063,0.03757225433526012,False,partial overlap
+google/gemini-3-flash-preview,88,(organism_id:3702) AND (go:0009008),(organism_id:3702) AND (go:0009008),16.0,16.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,89,(taxonomy_id:562) AND (protein_name:thioredoxin),(taxonomy_id:562) AND (protein_name:thioredoxin),100.0,100.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,90,(organism_id:7955) AND (go:0003723),(organism_id:7955) AND (go:0003723),2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,91,(organism_id:10090) AND (keyword:KW-0325),(organism_id:10090) AND (keyword:KW-0325),11872.0,11872.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,92,"(taxonomy_id:33090) AND (go:""nucleotide metabolism"")","(taxonomy_id:33090) AND (go:""nucleotide metabolism"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+google/gemini-3-flash-preview,93,(organism_id:9606) AND (database:intact) AND (reviewed:true),(organism_id:9606) AND (database:intact) AND (reviewed:true),18208.0,13135.0,True,True,0.7213862038664324,0.959529549273139,0.8235884252437534,False,partial overlap
+google/gemini-3-flash-preview,94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand"")","(taxonomy_id:4932) AND (ft_domain:""EF-hand"")",36.0,36.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,95,(organism_id:7955) AND (go:0007600),(organism_id:7955) AND (go:0007600),750.0,750.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,96,(organism_id:9606) AND (go:0016787) AND (go:0005764),(organism_id:9606) AND (go:0016787) AND (go:0005764),965.0,608.0,True,True,0.6300518134715026,0.9397217928902627,0.7543424317617866,False,partial overlap
+google/gemini-3-flash-preview,97,(organism_id:9606) AND (go:0006355),(organism_id:9606) AND (go:0006355),12375.0,12375.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,98,"(taxonomy_id:33090) AND (go:""membrane"") AND (go:""cell signaling"")","(taxonomy_id:33090) AND (go:""membrane"") AND (go:""cell signaling"")",146.0,44.0,True,True,0.3013698630136986,0.000429138504452312,0.0008570565949531054,False,partial overlap
+google/gemini-3-flash-preview,99,(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),876.0,792.0,True,True,0.9041095890410958,1.0,0.949640287769784,False,too broad
+google/gemini-3-flash-preview,100,(taxonomy_id:4932) AND (go:0005840),(taxonomy_id:4932) AND (go:0005840),466.0,466.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,101,(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,102,(organism_id:9606) AND (keyword:KW-0418) AND (reviewed:true),(organism_id:9606) AND (keyword:KW-0418) AND (reviewed:true),625.0,484.0,True,True,0.7744,0.88,0.8238297872340425,False,partial overlap
+google/gemini-3-flash-preview,103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) NOT (database:intact),(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) NOT (database:intact),161.0,158.0,True,True,0.9813664596273292,0.08812046848856665,0.1617195496417605,False,partial overlap
+google/gemini-3-flash-preview,104,"(organism_name:""Klebsiella pneumoniae"") AND (keyword:""Antibiotic resistance"") AND (proteome:*)","(organism_name:""Klebsiella pneumoniae"") AND (keyword:""Antibiotic resistance"") AND (proteome:*)",,,False,False,0.0,0.0,0.0,False,not executable
+google/gemini-3-flash-preview,105,"cc_disease:""xeroderma pigmentosum""","cc_disease:""xeroderma pigmentosum""",12.0,12.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,106,"cc_disease:""Cystic fibrosis""","cc_disease:""Cystic fibrosis""",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,107,(organism_id:9606) AND (gene_exact:PSEN1) AND (xref:dbsnp-rs63750001),(organism_id:9606) AND (gene_exact:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,108,(gene_exact:DSG2) AND (reviewed:true),(gene_exact:DSG2) AND (reviewed:true),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,109,(organism_id:9606) AND (go:0004842),(organism_id:9606) AND (go:0004842),2535.0,1004.0,True,True,0.3960552268244576,0.46288612263716,0.42687074829931976,False,partial overlap
+google/gemini-3-flash-preview,110,(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),34.0,34.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,111,(organism_id:6239) AND (cc_function_exp:*),(organism_id:6239) AND (cc_function_exp:*),2555.0,2555.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,112,(organism_id:39947) AND (organelle:chloroplast),(organism_id:39947) AND (organelle:chloroplast),93.0,93.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,113,(organism_id:7227) AND (existence:1),(organism_id:7227) AND (existence:1),8800.0,171.0,True,True,0.019431818181818182,1.0,0.03812284026306989,False,too broad
+google/gemini-3-flash-preview,114,(organism_id:6239) AND (gene_exact:SEP-1),(organism_id:6239) AND (gene_exact:SEP-1),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,115,(organism_id:10116) AND (gene:TCF25),(organism_id:10116) AND (gene:TCF25),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,116,(ft_transit:*) AND (ft_init_met:Removed),(ft_transit:*) AND (ft_init_met:Removed),20.0,20.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (keyword:KW-0812)","(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (keyword:KW-0812)",4791.0,4075.0,True,True,0.8505531204341473,1.0,0.9192420482743063,False,too broad
+google/gemini-3-flash-preview,118,(taxonomy_id:6656) AND (reviewed:true) AND (xref:interpro-IPR002413),(taxonomy_id:6656) AND (reviewed:true) AND (xref:interpro-IPR002413),44.0,44.0,True,True,1.0,1.0,1.0,True,equivalent
+google/gemini-3-flash-preview,119,(organism_id:36329) AND (structure_3d:true),(organism_id:36329) AND (structure_3d:true),129.0,129.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,0,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,1,"(cc_disease:""Alzheimer disease"")","(cc_disease:""Alzheimer disease"")",22.0,22.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,2,(id:P53_HUMAN) AND (reviewed:true),(id:P53_HUMAN) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,3,"(organism_id:9606) AND (protein_name:""hemoglobin"") AND (reviewed:true) AND (database:pdb)","(organism_id:9606) AND (protein_name:""hemoglobin"") AND (reviewed:true) AND (database:pdb)",10.0,10.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,4,(go:0006096),(go:0006096),322333.0,322333.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,5,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,6,(organism_id:9606) AND (structure_3d:true),(organism_id:9606) AND (structure_3d:true),9347.0,9347.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,7,"(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)","(organism_id:9913) AND (protein_name:""serum albumin"") AND (reviewed:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,8,(id:P53_HUMAN) AND (reviewed:true) AND (cc_ptm:*),(id:P53_HUMAN) AND (reviewed:true) AND (cc_ptm:*),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,9,(organism_id:10090) AND (go:0006915),(organism_id:10090) AND (go:0006915),918.0,918.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,10,"(taxonomy_id:4932) AND (go:""ATP binding"")","(taxonomy_id:4932) AND (go:""ATP binding"")",1043.0,630.0,True,True,0.6040268456375839,0.860655737704918,0.7098591549295775,False,partial overlap
+meta-llama/llama-4-maverick,11,"(organism_id:9606) AND (proteomecomponent:""mitochondrion"")","(organism_id:9606) AND (proteomecomponent:""mitochondrion"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,12,"(taxonomy_id:562) AND (go:""DNA replication"")","(taxonomy_id:562) AND (go:""DNA replication"")",880.0,353.0,True,True,0.4011363636363636,1.0,0.5725871857258719,False,too broad
+meta-llama/llama-4-maverick,13,(organism_id:3702) AND (cc_catalytic_activity:*),(organism_id:3702) AND (cc_catalytic_activity:*),8746.0,8746.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,14,(organism_id:9606) AND (interactor:P04637),(organism_id:9606) AND (interactor:P04637),163.0,163.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,15,(accession:Q9H0K1) AND (organism_id:9606),(accession:Q9H0K1) AND (organism_id:9606),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,16,(organism_id:9606) AND (tissue:liver),(organism_id:9606) AND (tissue:liver),6043.0,6043.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,17,(id:P53_HUMAN) AND (reviewed:true),(id:P53_HUMAN) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,18,"(organism_id:7227) AND (cc_scl_term:""membrane"")","(organism_id:7227) AND (cc_scl_term:""membrane"")",8383.0,8362.0,True,True,0.9974949302159132,1.0,0.9987458942968049,False,too broad
+meta-llama/llama-4-maverick,19,"(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")","(organism_id:9606) AND (cc_pathway:""MAP kinase pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,20,(organism_id:9606) AND (ft_zn_fing:*),(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,21,"(organism_id:9606) AND (cc_scl_term:""nucleus"")","(organism_id:9606) AND (cc_scl_term:""nucleus"")",34319.0,34319.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,22,"(organism_id:10090) AND (family:""G protein-coupled receptor"")","(organism_id:10090) AND (family:""G protein-coupled receptor"")",3770.0,3770.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,23,"(taxonomy_id:562) AND (cc_scl_term:""secreted"")","(taxonomy_id:562) AND (cc_scl_term:""secreted"")",493.0,493.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,24,"(ft_repeat:""WD40"") OR (ft_motif:""WD40"") OR (cc_similarity:""WD40"") OR (family:""WD40"")","(ft_repeat:""WD40"") OR (ft_motif:""WD40"") OR (cc_similarity:""WD40"") OR (family:""WD40"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,25,"(taxonomy_id:4932) AND (go:""autophagy"")","(taxonomy_id:4932) AND (go:""autophagy"")",346.0,271.0,True,True,0.7832369942196532,1.0,0.8784440842787682,False,too broad
+meta-llama/llama-4-maverick,26,(gene:TP53) AND (organism_id:9606) AND (cc_ap:true),(gene:TP53) AND (organism_id:9606) AND (cc_ap:true),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,27,"(organism_id:9606) AND (ft_mod_res:""phospho"")","(organism_id:9606) AND (ft_mod_res:""phospho"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,28,"(organism_id:9606) AND (go:""DNA binding"")","(organism_id:9606) AND (go:""DNA binding"")",10937.0,2634.0,True,True,0.24083386669104873,0.9806403574087863,0.38669896498568596,False,partial overlap
+meta-llama/llama-4-maverick,29,"(organism_id:7227) AND (go:""circadian rhythm"")","(organism_id:7227) AND (go:""circadian rhythm"")",320.0,212.0,True,True,0.6625,0.10728744939271255,0.1846689895470383,False,partial overlap
+meta-llama/llama-4-maverick,30,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,31,"(taxonomy_id:33090) AND (go:""lipid metabolic process"")","(taxonomy_id:33090) AND (go:""lipid metabolic process"")",491014.0,486910.0,True,True,0.9916417861812494,1.0,0.995803354861932,False,too broad
+meta-llama/llama-4-maverick,32,(organism_id:9606) AND (ft_disulfid:true),(organism_id:9606) AND (ft_disulfid:true),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,33,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+meta-llama/llama-4-maverick,34,"(taxonomy_id:4932) AND (go:""tricarboxylic acid cycle"")","(taxonomy_id:4932) AND (go:""tricarboxylic acid cycle"")",55.0,52.0,True,True,0.9454545454545454,1.0,0.9719626168224299,False,too broad
+meta-llama/llama-4-maverick,35,"(organism_id:9606) AND (ft_carbohyd:""N-linked"")","(organism_id:9606) AND (ft_carbohyd:""N-linked"")",4652.0,4652.0,True,True,1.0,0.9982832618025751,0.9991408934707904,False,too narrow
+meta-llama/llama-4-maverick,36,(id:P02768) AND (reviewed:true),(id:P02768) AND (reviewed:true),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,37,"(taxonomy_id:33090) AND (go:""photosynthesis"")","(taxonomy_id:33090) AND (go:""photosynthesis"")",95653.0,91852.0,True,True,0.9602626159137716,1.0,0.9797285405722513,False,too broad
+meta-llama/llama-4-maverick,38,(organism_id:9606) AND (keyword:KW-0418),(organism_id:9606) AND (keyword:KW-0418),6969.0,5686.0,True,True,0.8158989812024681,0.8519628408750375,0.8335410100417797,False,partial overlap
+meta-llama/llama-4-maverick,39,"(organism_id:9606) AND (go:""immune response"")","(organism_id:9606) AND (go:""immune response"")",6111.0,4399.0,True,True,0.7198494518082147,1.0,0.8371075166508087,False,too broad
+meta-llama/llama-4-maverick,40,"(organism_id:7227) AND (protein_name:""heat shock protein"")","(organism_id:7227) AND (protein_name:""heat shock protein"")",38.0,38.0,True,True,1.0,0.08425720620842572,0.1554192229038855,False,too narrow
+meta-llama/llama-4-maverick,41,"(cc_disease:""Huntington disease"")","(cc_disease:""Huntington disease"")",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,42,(organism_id:9606) AND (gene_exact:BRCA1) AND (reviewed:true),(organism_id:9606) AND (gene_exact:BRCA1) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,43,"(organism_id:10090) AND (ft_domain:""SH3"")","(organism_id:10090) AND (ft_domain:""SH3"")",931.0,931.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,44,(taxonomy_id:562) AND (ft_transmem:*),(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,45,(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR family:ubiquitin),(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR family:ubiquitin),5865.0,5777.0,True,True,0.9849957374254049,1.0,0.9924411613124893,False,too broad
+meta-llama/llama-4-maverick,46,"(organism_id:9606) AND (go:""cell cycle regulation"")","(organism_id:9606) AND (go:""cell cycle regulation"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,47,"(organism_id:7227) AND (go:""heme binding"")","(organism_id:7227) AND (go:""heme binding"")",317.0,223.0,True,True,0.7034700315457413,0.06670655100209393,0.12185792349726776,False,partial overlap
+meta-llama/llama-4-maverick,48,"(organism_id:9606) AND (go:""calcium ion binding"")","(organism_id:9606) AND (go:""calcium ion binding"")",4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,49,"(taxonomy_id:4932) AND (go:""GTPase activity"")","(taxonomy_id:4932) AND (go:""GTPase activity"")",217.0,214.0,True,True,0.9861751152073732,1.0,0.9930394431554525,False,too broad
+meta-llama/llama-4-maverick,50,(organism_id:7955) AND (structure_3d:true),(organism_id:7955) AND (structure_3d:true),234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,51,"(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)","(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)",6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,52,"(organism_id:9606) AND (go:""signal transduction"")","(organism_id:9606) AND (go:""signal transduction"")",19704.0,15962.0,True,True,0.8100893219650832,1.0,0.8950821510682443,False,too broad
+meta-llama/llama-4-maverick,53,(cc_similarity:P53_HUMAN) AND (organism_id:10090 OR organism_id:7955),(cc_similarity:P53_HUMAN) AND (organism_id:10090 OR organism_id:7955),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,54,"(organism_id:3702) AND (go:""response to oxidative stress"")","(organism_id:3702) AND (go:""response to oxidative stress"")",627.0,622.0,True,True,0.9920255183413078,1.0,0.9959967974379503,False,too broad
+meta-llama/llama-4-maverick,55,"(taxonomy_id:33090) AND (go:""iron transport"")","(taxonomy_id:33090) AND (go:""iron transport"")",1.0,1.0,True,True,1.0,5.772005772005772e-05,0.0001154334526145677,False,too narrow
+meta-llama/llama-4-maverick,56,"(organism_id:9606) AND (go:""serine/threonine kinase activity"")","(organism_id:9606) AND (go:""serine/threonine kinase activity"")",3955.0,3568.0,True,True,0.902149178255373,0.9751298168898607,0.9372209088521145,False,partial overlap
+meta-llama/llama-4-maverick,57,"(organism_id:10090) AND (go:""neurotransmitter secretion"")","(organism_id:10090) AND (go:""neurotransmitter secretion"")",248.0,138.0,True,True,0.5564516129032258,1.0,0.7150259067357513,False,too broad
+meta-llama/llama-4-maverick,58,"(organism_id:7227) AND (go:""DNA-binding transcription factor activity"")","(organism_id:7227) AND (go:""DNA-binding transcription factor activity"")",1163.0,338.0,True,True,0.29062768701633707,0.6487523992322457,0.4014251781472684,False,partial overlap
+meta-llama/llama-4-maverick,59,"(taxonomy_id:562) AND (cc_function:""antibiotic resistance"" OR go:""antibiotic resistance"")","(taxonomy_id:562) AND (cc_function:""antibiotic resistance"" OR go:""antibiotic resistance"")",58.0,20.0,True,True,0.3448275862068966,0.016025641025641024,0.030627871362940276,False,partial overlap
+meta-llama/llama-4-maverick,60,"(organism_id:9606) AND (go:""immune response"") AND (cc_scl_term:secreted)","(organism_id:9606) AND (go:""immune response"") AND (cc_scl_term:secreted)",1287.0,1166.0,True,True,0.905982905982906,1.0,0.9506726457399104,False,too broad
+meta-llama/llama-4-maverick,61,"(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")","(organism_id:7955) AND (cc_pathway:""Wnt signaling pathway"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,62,"(taxonomy_id:4932) AND (go:""chromatin remodeling"")","(taxonomy_id:4932) AND (go:""chromatin remodeling"")",382.0,382.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,63,"(organism_id:9606) AND (go:""ubiquitin ligase activity"")","(organism_id:9606) AND (go:""ubiquitin ligase activity"")",63.0,63.0,True,True,1.0,0.029398040130657957,0.057116953762466005,False,too narrow
+meta-llama/llama-4-maverick,64,"(organism_id:10090) AND (go:""ATPase activity"") AND (cc_scl_term:""plasma membrane"")","(organism_id:10090) AND (go:""ATPase activity"") AND (cc_scl_term:""plasma membrane"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,65,"(taxonomy_id:2) AND (go:""lipid biosynthetic process"")","(taxonomy_id:2) AND (go:""lipid biosynthetic process"")",1354997.0,704050.0,True,True,0.5195952463363388,1.0,0.6838600575897491,False,too broad
+meta-llama/llama-4-maverick,66,(organism_id:9606) AND (interactor:virus),(organism_id:9606) AND (interactor:virus),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,67,"(organism_id:9606) AND (go:""apoptosis"")","(organism_id:9606) AND (go:""apoptosis"")",110.0,89.0,True,True,0.8090909090909091,0.07307060755336617,0.13403614457831325,False,partial overlap
+meta-llama/llama-4-maverick,68,"(taxonomy_id:33090) AND (go:""rna splicing"")","(taxonomy_id:33090) AND (go:""rna splicing"")",119323.0,110500.0,True,True,0.926057842997578,1.0,0.9616095865078778,False,too broad
+meta-llama/llama-4-maverick,69,"(organism_id:9606) AND (go:""protein transport"") AND (ft_signal:true)","(organism_id:9606) AND (go:""protein transport"") AND (ft_signal:true)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,70,"(taxonomy_id:4932) AND (go:""methyltransferase activity"")","(taxonomy_id:4932) AND (go:""methyltransferase activity"")",173.0,141.0,True,True,0.815028901734104,0.9791666666666666,0.889589905362776,False,partial overlap
+meta-llama/llama-4-maverick,71,"(taxonomy_id:33090) AND (go:""photosynthesis"") AND (cc_scl_term:*)","(taxonomy_id:33090) AND (go:""photosynthesis"") AND (cc_scl_term:*)",70795.0,68969.0,True,True,0.9742072180238718,1.0,0.9869351192009388,False,too broad
+meta-llama/llama-4-maverick,72,"(organism_id:9606) AND (go:""DNA repair"")","(organism_id:9606) AND (go:""DNA repair"")",2965.0,2611.0,True,True,0.8806070826306914,1.0,0.9365136298421808,False,too broad
+meta-llama/llama-4-maverick,73,"(organism_id:10090) AND (go:""insulin signaling"")","(organism_id:10090) AND (go:""insulin signaling"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,74,"(organism_id:7227) AND (go:""muscle contraction"")","(organism_id:7227) AND (go:""muscle contraction"")",71.0,48.0,True,True,0.676056338028169,0.03470715835140998,0.06602475928473177,False,partial overlap
+meta-llama/llama-4-maverick,75,"(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"")","(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"")",1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,76,"(organism_id:9606) AND (reviewed:true) AND (ft_domain:""BRCT"")","(organism_id:9606) AND (reviewed:true) AND (ft_domain:""BRCT"")",28.0,28.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,77,"(organism_id:7955) AND (go:""embryonic development"")","(organism_id:7955) AND (go:""embryonic development"")",1459.0,1411.0,True,True,0.9671007539410555,0.4706470980653769,0.6331613192730536,False,partial overlap
+meta-llama/llama-4-maverick,78,"(organism_id:3702) AND (go:""cell wall biogenesis"")","(organism_id:3702) AND (go:""cell wall biogenesis"")",329.0,295.0,True,True,0.8966565349544073,1.0,0.9455128205128205,False,too broad
+meta-llama/llama-4-maverick,79,"(organism_id:9606) AND (go:""vesicle-mediated transport"")","(organism_id:9606) AND (go:""vesicle-mediated transport"")",4714.0,4341.0,True,True,0.9208739923631736,1.0,0.9588072887907233,False,too broad
+meta-llama/llama-4-maverick,80,(taxonomy_id:2) AND (go:0016491),(taxonomy_id:2) AND (go:0016491),5716004.0,2329845.0,True,True,0.40760030958690724,0.9377996227621123,0.5682286840923675,False,partial overlap
+meta-llama/llama-4-maverick,81,"(organism_id:7227) AND (go:""iron-sulfur cluster binding"")","(organism_id:7227) AND (go:""iron-sulfur cluster binding"")",96.0,96.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,82,"(organism_id:7955) AND (go:""ATP binding"")","(organism_id:7955) AND (go:""ATP binding"")",7423.0,6907.0,True,True,0.930486326283174,0.873971909401493,0.9013441211013963,False,partial overlap
+meta-llama/llama-4-maverick,83,"(organism_id:10090) AND (go:""protein catabolic process"")","(organism_id:10090) AND (go:""protein catabolic process"")",1986.0,1517.0,True,True,0.7638469284994964,1.0,0.8661147587781901,False,too broad
+meta-llama/llama-4-maverick,84,"(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")","(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,85,"(organism_id:9606) AND (go:""mitosis"")","(organism_id:9606) AND (go:""mitosis"")",338.0,139.0,True,True,0.41124260355029585,0.07970183486238532,0.1335254562920269,False,partial overlap
+meta-llama/llama-4-maverick,86,"(taxonomy_id:4932) AND (go:""RNA catabolic process"")","(taxonomy_id:4932) AND (go:""RNA catabolic process"")",293.0,278.0,True,True,0.9488054607508533,1.0,0.9737302977232926,False,too broad
+meta-llama/llama-4-maverick,87,"(organism_id:9606) AND (cc_ptm:""acetylation"")","(organism_id:9606) AND (cc_ptm:""acetylation"")",229.0,221.0,True,True,0.9650655021834061,0.01915908105765063,0.03757225433526012,False,partial overlap
+meta-llama/llama-4-maverick,88,"(organism_id:3702) AND (go:""DNA methyltransferase activity"")","(organism_id:3702) AND (go:""DNA methyltransferase activity"")",16.0,16.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,89,(taxonomy_id:562) AND (family:thioredoxin),(taxonomy_id:562) AND (family:thioredoxin),83.0,19.0,True,True,0.2289156626506024,0.19,0.2076502732240437,False,partial overlap
+meta-llama/llama-4-maverick,90,"(organism_id:7955) AND (go:""RNA binding"")","(organism_id:7955) AND (go:""RNA binding"")",2617.0,2617.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,91,(organism_id:10090) AND (ft_carbohyd:*),(organism_id:10090) AND (ft_carbohyd:*),4100.0,4095.0,True,True,0.998780487804878,0.3449292452830189,0.5127723516153269,False,partial overlap
+meta-llama/llama-4-maverick,92,"(taxonomy_id:33090) AND (cc_pathway:""nucleotide metabolism"")","(taxonomy_id:33090) AND (cc_pathway:""nucleotide metabolism"")",531.0,1.0,True,True,0.0018832391713747645,7.078343101446813e-06,1.4103676123181507e-05,False,partial overlap
+meta-llama/llama-4-maverick,93,(organism_id:9606) AND (interactor:*),(organism_id:9606) AND (interactor:*),13689.0,13689.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,94,"(taxonomy_id:4932) AND (ft_motif:""EF-hand"")","(taxonomy_id:4932) AND (ft_motif:""EF-hand"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,95,"(organism_id:7955) AND (go:""sensory perception"")","(organism_id:7955) AND (go:""sensory perception"")",757.0,750.0,True,True,0.9907529722589168,1.0,0.9953550099535501,False,too broad
+meta-llama/llama-4-maverick,96,"(organism_id:9606) AND (go:""hydrolase activity"") AND (cc_scl_term:""lysosome"")","(organism_id:9606) AND (go:""hydrolase activity"") AND (cc_scl_term:""lysosome"")",843.0,626.0,True,True,0.7425860023724793,0.9675425038639877,0.8402684563758388,False,partial overlap
+meta-llama/llama-4-maverick,97,"(organism_id:9606) AND (go:""regulation of transcription"")","(organism_id:9606) AND (go:""regulation of transcription"")",5783.0,5780.0,True,True,0.9994812381117067,0.4670707070707071,0.6366339905275912,False,partial overlap
+meta-llama/llama-4-maverick,98,"(taxonomy_id:33090) AND (go:""cell signaling"") AND (cc_scl_term:membrane)","(taxonomy_id:33090) AND (go:""cell signaling"") AND (cc_scl_term:membrane)",48.0,44.0,True,True,0.9166666666666666,0.000429138504452312,0.0008578753935990797,False,partial overlap
+meta-llama/llama-4-maverick,99,(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),876.0,792.0,True,True,0.9041095890410958,1.0,0.949640287769784,False,too broad
+meta-llama/llama-4-maverick,100,"(taxonomy_id:4932) AND (go:""ribosome"")","(taxonomy_id:4932) AND (go:""ribosome"")",1059.0,466.0,True,True,0.4400377714825307,1.0,0.6111475409836066,False,too broad
+meta-llama/llama-4-maverick,101,"(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)","(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)",6459.0,6459.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,102,(organism_id:9606) AND (keyword:KW-0418) AND (reviewed:true),(organism_id:9606) AND (keyword:KW-0418) AND (reviewed:true),625.0,484.0,True,True,0.7744,0.88,0.8238297872340425,False,partial overlap
+meta-llama/llama-4-maverick,103,"(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (cc_subunit:""INTERACTION"")","(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (cc_subunit:""INTERACTION"")",6859.0,1436.0,True,True,0.2093599650094766,0.8008923591745678,0.3319463707813223,False,partial overlap
+meta-llama/llama-4-maverick,104,"(proteomecomponent:reference) AND (organism_name:""Klebsiella pneumoniae"") AND (go:""multidrug resistance"") AND (keyword:KW-0456)","(proteomecomponent:reference) AND (organism_name:""Klebsiella pneumoniae"") AND (go:""multidrug resistance"") AND (keyword:KW-0456)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,105,"(cc_disease:""xeroderma pigmentosum"")","(cc_disease:""xeroderma pigmentosum"")",12.0,12.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,106,"(cc_disease:""Cystic Fibrosis"")","(cc_disease:""Cystic Fibrosis"")",5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,107,(xref:dbsnp-rs63750001) AND (organism_id:9606) AND (gene:PSEN1),(xref:dbsnp-rs63750001) AND (organism_id:9606) AND (gene:PSEN1),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,108,(gene:DSG2) AND (reviewed:true),(gene:DSG2) AND (reviewed:true),3.0,3.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,109,"(organism_id:9606) AND (go:""ligase activity"")","(organism_id:9606) AND (go:""ligase activity"")",4444.0,1081.0,True,True,0.24324932493249324,0.4983863531581374,0.3269318009980342,False,partial overlap
+meta-llama/llama-4-maverick,110,(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),34.0,34.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,111,(organism_id:6239) AND (cc_function_exp:true),(organism_id:6239) AND (cc_function_exp:true),1.0,1.0,True,True,1.0,0.0003913894324853229,0.0007824726134585289,False,too narrow
+meta-llama/llama-4-maverick,112,"(organism_name:""Oryza sativa Japonica Group"") AND (organelle:chloroplast)","(organism_name:""Oryza sativa Japonica Group"") AND (organelle:chloroplast)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,113,"(organism_id:7227) AND (cc_mass_spectrometry:""Edman sequencing"") OR (cc_mass_spectrometry:""protein sequencing"")","(organism_id:7227) AND (cc_mass_spectrometry:""Edman sequencing"") OR (cc_mass_spectrometry:""protein sequencing"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,114,(organism_id:6239) AND (gene:sep-1),(organism_id:6239) AND (gene:sep-1),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,115,(organism_id:10116) AND (gene:TCF25),(organism_id:10116) AND (gene:TCF25),5.0,5.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,116,(ft_transit:*) AND (ft_init_met:Removed),(ft_transit:*) AND (ft_init_met:Removed),20.0,20.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,117,(proteome:UP000001811) AND (length:[200 TO 500]) AND (ft_transmem:helix),(proteome:UP000001811) AND (length:[200 TO 500]) AND (ft_transmem:helix),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+meta-llama/llama-4-maverick,118,(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),44.0,44.0,True,True,1.0,1.0,1.0,True,equivalent
+meta-llama/llama-4-maverick,119,(organism_id:36329) AND (database:pdb),(organism_id:36329) AND (database:pdb),129.0,129.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,40,"(organism_id:7227) AND (protein_name:""heat shock protein"")","(organism_id:7227) AND (protein_name:""heat shock protein"")",38.0,38.0,True,True,1.0,0.08425720620842572,0.1554192229038855,False,too narrow
+openai/gpt-5-mini,41,"(cc_disease:""Huntington disease"")","(cc_disease:""Huntington disease"")",9.0,9.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,42,(organism_id:9606) AND (gene:BRCA1) AND (reviewed:true),(organism_id:9606) AND (gene:BRCA1) AND (reviewed:true),1.0,1.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,43,"(organism_id:10090) AND (ft_domain:""SH3 domain"")","(organism_id:10090) AND (ft_domain:""SH3 domain"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,44,(taxonomy_id:562) AND (ft_transmem:*),(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,45,(organism_id:9606) AND (keyword:ubiquitin),(organism_id:9606) AND (keyword:ubiquitin),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,46,(organism_id:9606) AND (go:0051726),(organism_id:9606) AND (go:0051726),2446.0,2446.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,47,(organism_id:7227) AND (go:0020037),(organism_id:7227) AND (go:0020037),317.0,223.0,True,True,0.7034700315457413,0.06670655100209393,0.12185792349726776,False,partial overlap
+openai/gpt-5-mini,48,(organism_id:9606) AND (go:0005509),(organism_id:9606) AND (go:0005509),4526.0,4526.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,49,(taxonomy_id:4932) AND (go:0003924),(taxonomy_id:4932) AND (go:0003924),214.0,214.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,50,(organism_id:7955) AND (structure_3d:true),(organism_id:7955) AND (structure_3d:true),234.0,234.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,51,(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),6647.0,5514.0,True,True,0.8295471641341958,0.8536925220622388,0.8414466656493208,False,partial overlap
+openai/gpt-5-mini,52,(organism_id:9606) AND (go:0007165),(organism_id:9606) AND (go:0007165),15962.0,15962.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,53,"((organism_id:10090) AND (protein_name:""p53"")) OR ((organism_id:7955) AND (protein_name:""p53""))","((organism_id:10090) AND (protein_name:""p53"")) OR ((organism_id:7955) AND (protein_name:""p53""))",195.0,23.0,True,True,0.11794871794871795,0.7931034482758621,0.20535714285714285,False,partial overlap
+openai/gpt-5-mini,54,(organism_id:3702) AND (go:0006979),(organism_id:3702) AND (go:0006979),622.0,622.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,55,(taxonomy_id:33090) AND (go:0006826),(taxonomy_id:33090) AND (go:0006826),17325.0,17325.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,56,(organism_id:9606) AND (go:0004674),(organism_id:9606) AND (go:0004674),3865.0,3568.0,True,True,0.9231565329883571,0.9751298168898607,0.9484316852737906,False,partial overlap
+openai/gpt-5-mini,57,"(organism_id:10090) AND (go:""neurotransmitter release"")","(organism_id:10090) AND (go:""neurotransmitter release"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,58,"(organism_id:7227) AND (keyword:""transcription factor"") AND (ft_dna_bind:*)","(organism_id:7227) AND (keyword:""transcription factor"") AND (ft_dna_bind:*)",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,59,"(taxonomy_id:562) AND (keyword:""Antibiotic resistance"")","(taxonomy_id:562) AND (keyword:""Antibiotic resistance"")",1248.0,1248.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,60,(organism_id:9606) AND (cc_scl_term:secreted) AND (go:0006955),(organism_id:9606) AND (cc_scl_term:secreted) AND (go:0006955),1166.0,1166.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,61,"(organism_id:7955) AND (go:""Wnt signaling pathway"")","(organism_id:7955) AND (go:""Wnt signaling pathway"")",638.0,344.0,True,True,0.5391849529780565,1.0,0.7006109979633401,False,too broad
+openai/gpt-5-mini,62,(taxonomy_id:4932) AND (go:0006338),(taxonomy_id:4932) AND (go:0006338),382.0,382.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,63,"(organism_id:9606) AND (go:""ubiquitin-protein ligase activity"")","(organism_id:9606) AND (go:""ubiquitin-protein ligase activity"")",2160.0,2143.0,True,True,0.9921296296296296,1.0,0.9960492679525912,False,too broad
+openai/gpt-5-mini,64,"(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")","(organism_id:10090) AND (go:0016887) AND (cc_scl_term:""plasma membrane"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,65,(taxonomy_id:2) AND (go:0008610) AND (keyword:enzyme),(taxonomy_id:2) AND (go:0008610) AND (keyword:enzyme),68602.0,44050.0,True,True,0.6421095594880616,0.06256657907819047,0.11402287187504852,False,partial overlap
+openai/gpt-5-mini,66,(organism_id:9606) AND (interactor:virus),(organism_id:9606) AND (interactor:virus),0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,67,(organism_id:9606) AND (go:0006915),(organism_id:9606) AND (go:0006915),1218.0,1218.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,68,(taxonomy_id:33090) AND (go:0008380),(taxonomy_id:33090) AND (go:0008380),110500.0,110500.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,69,(organism_id:9606) AND (go:0015031) AND (ft_signal:*),(organism_id:9606) AND (go:0015031) AND (ft_signal:*),138.0,138.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,70,"(taxonomy_id:4932) AND (go:""methyltransferase activity"")","(taxonomy_id:4932) AND (go:""methyltransferase activity"")",173.0,141.0,True,True,0.815028901734104,0.9791666666666666,0.889589905362776,False,partial overlap
+openai/gpt-5-mini,71,(taxonomy_id:33090) AND (go:0015979) AND (cc_scl_term:*),(taxonomy_id:33090) AND (go:0015979) AND (cc_scl_term:*),68969.0,68969.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,72,(organism_id:9606) AND (go:0006281),(organism_id:9606) AND (go:0006281),2611.0,2611.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,73,"(organism_id:10090) AND (go:""insulin signaling"")","(organism_id:10090) AND (go:""insulin signaling"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,74,(organism_id:7227) AND (go:0006936),(organism_id:7227) AND (go:0006936),48.0,48.0,True,True,1.0,0.03470715835140998,0.06708595387840671,False,too narrow
+openai/gpt-5-mini,75,"(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"")","(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"")",1350.0,1350.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,76,(organism_id:9606) AND (reviewed:true) AND (ft_domain:BRCT),(organism_id:9606) AND (reviewed:true) AND (ft_domain:BRCT),28.0,28.0,True,True,1.0,1.0,1.0,True,equivalent
+openai/gpt-5-mini,77,"(organism_id:7955) AND (go:""embryonic development"")","(organism_id:7955) AND (go:""embryonic development"")",1459.0,1411.0,True,True,0.9671007539410555,0.4706470980653769,0.6331613192730536,False,partial overlap
+openai/gpt-5-mini,78,"(organism_id:3702) AND (go:""cell wall biosynthesis"")","(organism_id:3702) AND (go:""cell wall biosynthesis"")",0.0,0.0,True,False,0.0,0.0,0.0,False,empty result
+openai/gpt-5-mini,79,(organism_id:9606) AND (go:0016192),(organism_id:9606) AND (go:0016192),4341.0,4341.0,True,True,1.0,1.0,1.0,True,equivalent

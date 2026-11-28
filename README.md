@@ -141,6 +141,11 @@ python testRAG.py
 
 ---
 
+### ProteinSearch evaluation
+
+The strict ProteinSearch evaluation of the revised manuscript (audited 120-question benchmark, six LLMs, revised
+prompt, comparison with base LLMs) is in `test/proteinsearch_evaluation/`; see the README there.
+
 ## Assets & Data
 
 The project data is available on Figshare: https://doi.org/10.6084/m9.figshare.32885441

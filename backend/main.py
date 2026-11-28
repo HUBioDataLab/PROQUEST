@@ -18,6 +18,7 @@ from langchain_mistralai.chat_models import ChatMistralAI
 from langchain_groq import ChatGroq
 
 from src.prompt import query_uniprot, generate_solr_query
+from src.prompt_v2 import generate_solr_query_v2
 from src.promptForRag import answerWithProteins
 from src.relevantGOIdFinder import findRelatedGoIds
 from src.relevantProteinFinder import searchSpecificEmbedding
@@ -28,6 +29,10 @@ from src.proteinRetriverFromBM25 import bm25_initialize
 from configModels import get_provider_for_model_name
 
 load_dotenv()
+
+# ProteinSearch prompt version: "v2" (default; revised prompt, src/prompt_v2.py) or "v1" (original prompt,
+# src/prompt.py). Set PROTEINSEARCH_PROMPT_VERSION=v1 in the environment to restore the original behaviour.
+PROTEINSEARCH_PROMPT_VERSION = os.getenv("PROTEINSEARCH_PROMPT_VERSION", "v2").lower()
 
 app = FastAPI()
 app.add_middleware(
@@ -262,9 +267,12 @@ def llm_query(req: LLMRequest, request: Request):
         try:
             if req.verbose:
                 logger.info(f"Attempt {attempt}: generating Solr query")
-            solr_query = generate_solr_query(
-                req.question, llm, searchfields, queryfields, resultfields
-            )
+            if PROTEINSEARCH_PROMPT_VERSION == "v1":
+                solr_query = generate_solr_query(
+                    req.question, llm, searchfields, queryfields, resultfields
+                )
+            else:
+                solr_query = generate_solr_query_v2(req.question, llm, asset_dir="asset")
             results = query_uniprot(solr_query, req.limit)
             last_error = None
             if results.get("results"):
