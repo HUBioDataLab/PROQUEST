@@ -1,3 +1,5 @@
+# SUPERSEDED (2026 revision): use config/buildDenseIndex.py. This original script wrote the chunk
+# metadata key "file_id" whereas the retriever reads "protein_id", and re-inserted rows into protein_index2.db.
 import os
 import re
 import sqlite3
