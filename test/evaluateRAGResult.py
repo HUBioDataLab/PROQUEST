@@ -16,7 +16,7 @@ TEMPERATURE = 0.0
 SLEEP_BETWEEN_CALLS = 1.2
 
 load_dotenv()
-GOOGLE_API_KEY = 'AIzaSyCbDeef1M6BtOszTdxx-mabk0EMirQ5LAA'
+GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
 
 if not GOOGLE_API_KEY:
     raise RuntimeError("GOOGLE_API_KEY not found (set it in environment or .env)")
