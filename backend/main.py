@@ -387,34 +387,22 @@ def safe_answer_with_proteins(llm, query, sequence, top_k, chat_history=None, ma
         print(f"Initial top_k={top_k} failed: {e}")
         last_error = e
 
-    # if top_k failed, perform binary search for the largest valid k
-    low = 1
-    high = top_k - 1
-    best_answer = None
-    best_ids = []
-    best_followups = []
-
+    # if top_k failed (e.g. context too long), halve top_k until a call succeeds and keep that answer.
+    # Each successful LLM call is billed in full, so we do not search upwards again for the largest k
+    # that would fit (the earlier binary search made several full-cost calls per question).
+    k = top_k
     for _ in range(max_attempts):
-        if low > high:
+        k = k // 2
+        if k < 1:
             break
-
-        mid = (low + high) // 2
-        print(f"Trying fallback top_k = {mid}")
+        print(f"Trying fallback top_k = {k}")
         try:
-            answer, protein_ids, suggested_followups = answerWithProteins(llm, query, sequence, mid, chat_history)
-            best_answer = answer
-            best_ids = protein_ids
-            best_followups = suggested_followups
-            low = mid + 1
+            return answerWithProteins(llm, query, sequence, k, chat_history)
         except Exception as e:
-            print(f"Error at top_k = {mid}: {e}")
+            print(f"Error at top_k = {k}: {e}")
             last_error = e
-            high = mid - 1
 
-    if best_answer is None:
-        raise RuntimeError(f"Token limit error even at low top_k. Last error: {last_error}")
-
-    return best_answer, best_ids, best_followups
+    raise RuntimeError(f"Token limit error even at low top_k. Last error: {last_error}")
 
 @app.post("/rag_order", response_model=RAGResponse)
 def rag_order(req: RAGRequest, request: Request):
