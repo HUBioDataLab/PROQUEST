@@ -8,6 +8,7 @@ Requires the parasail-python package.
 import parasail
 
 N_CANDIDATES = 200
+LOW_IDENTITY = 0.30   # below this global identity of the closest hit, results are flagged as distant similarity only
 GAP_OPEN, GAP_EXTEND = 11, 1
 SEQ_FASTA = "asset/uniprot_sprot.fasta"
 _MATRIX = parasail.blosum62
@@ -54,3 +55,14 @@ def rerank(query_seq, accessions, db_path=None, fasta_path=SEQ_FASTA):
     seqs = fetch_sequences(accessions, fasta_path)
     scored = [(a, *global_alignment(query_seq, seqs[a])) for a in dict.fromkeys(accessions) if a in seqs]
     return sorted(scored, key=lambda x: -x[1])
+
+
+def low_similarity_note(best_identity):
+    """Return the user-facing note when the closest hit shares < LOW_IDENTITY global identity with the query, else None.
+    Used by the SeqSim endpoint and by ProteinChat sequence questions, so both modules show the same text."""
+    if best_identity is None or best_identity != best_identity or best_identity >= LOW_IDENTITY:
+        return None
+    return (f"The closest Swiss-Prot protein found shares only {100 * best_identity:.0f}% global sequence identity with "
+            f"the query (below {100 * LOW_IDENTITY:.0f}%). At this level the retrieved proteins may share only individual "
+            "domains or a distant relationship, so functional inferences are tentative; a dedicated homology search "
+            "(e.g., BLAST, MMseqs2, HMMER) or a structure-based search is recommended.")

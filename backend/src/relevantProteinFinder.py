@@ -69,8 +69,10 @@ def searchSpecificEmbedding(embedding, threshold=0.8, query_seq=None):
     if query_seq and len(results):
         ranked = globalRerank.rerank(query_seq, list(results['Protein ID']), dbPath)
         score = {a: (sc, ident) for a, sc, ident in ranked}
-        results['Global score'] = [score.get(a, (None, None))[0] for a in results['Protein ID']]
-        results['Global identity'] = [score.get(a, (None, None))[1] for a in results['Protein ID']]
-        results = results.sort_values('Global score', ascending=False, na_position='last').reset_index(drop=True)
+        results['_score'] = [score.get(a, (None, None))[0] for a in results['Protein ID']]
+        ident = [score.get(a, (None, None))[1] for a in results['Protein ID']]
+        results['Global identity (%)'] = [round(100 * i, 1) if i is not None else None for i in ident]
+        results = (results.sort_values('_score', ascending=False, na_position='last')
+                   .drop(columns=['_score']).reset_index(drop=True))
 
     return results

@@ -22,6 +22,7 @@ from src.prompt_v2 import generate_solr_query_v2
 from src.promptForRag import answerWithProteins
 from src.relevantGOIdFinder import findRelatedGoIds
 from src.relevantProteinFinder import searchSpecificEmbedding
+from src import globalRerank
 from src.prott5Embedder import load_t5, getEmbeddings
 from src.proteinRetriverFromFlatFiles import load_vectorstore
 from src.proteinRetriverFromBM25 import bm25_initialize
@@ -310,6 +311,7 @@ class VectorResponse(BaseModel):
     search_time: float
     found_embeddings: list[dict]
     go_enrichment: list[dict]
+    similarity_note: str | None = None
 
 
 @app.post("/vector_search", response_model=VectorResponse)
@@ -349,11 +351,16 @@ def vector_search(req: VectorRequest):
     go_df = findRelatedGoIds(proteins, dbPath=sqliteDb)
     go_records = go_df.to_dict(orient="records")
 
+    # flag distant-similarity-only results (closest hit below globalRerank.LOW_IDENTITY global identity)
+    best = df["Global identity (%)"].max() / 100 if "Global identity (%)" in df.columns and len(df) else None
+    note = globalRerank.low_similarity_note(best)
+
     return VectorResponse(
         embedding_time=embedding_time,
         search_time=search_time,
         found_embeddings=found,
-        go_enrichment=go_records
+        go_enrichment=go_records,
+        similarity_note=note
     )
 
 

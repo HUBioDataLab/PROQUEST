@@ -99,6 +99,10 @@ def retrieveRelatedProteinsFromSequences(sequence, topK, db_path="asset/protein_
     order = {p: r for r, p in enumerate(proteins)}
     content_df = content_df.assign(_rank=content_df["protein_id"].map(order)).sort_values("_rank", kind="stable")
 
+    # carry each document's global identity to the query (from the re-ranking) into the RAG context
+    ident = dict(zip(sim_df["Protein ID"], sim_df["Global identity"]))
+    content_df = content_df.assign(**{"Global identity": content_df["protein_id"].map(ident)})
+
     return (
         content_df.drop(columns=["_rank"])
         .rename(columns={"protein_id": "Protein ID", "content": "Content"})
