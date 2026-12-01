@@ -2,79 +2,50 @@ import pandas as pd
 import sqlite3
 from annoy import AnnoyIndex
 from src.prott5Embedder import getEmbeddings
+from src import globalRerank
 
-def searchSpecificEmbedding(embedding, topK, annoydb="asset/protein_embeddings_2.ann", db_path="asset/protein_index2.db", embeddingDimension=1024):
+def searchSpecificEmbedding(embedding, topK, annoydb="asset/protein_embeddings_2.ann", db_path="asset/protein_index2.db", embeddingDimension=1024, query_seq=None):
     """
-    Given a query embedding, return a DataFrame of the topK nearest
-    proteins (by angular distance) from the Annoy index plus info
-    from SQLite.
+    Return a DataFrame of the topK proteins most similar to the query.
+    Embedding search (Annoy, angular distance) proposes candidates; when the query sequence is given, the
+    globalRerank.N_CANDIDATES nearest candidates are re-ordered by global alignment score with the query
+    (Section 3.2 of the revised manuscript). Without query_seq the embedding order is kept.
     """
-    # load Annoy index
     annoyIndex = AnnoyIndex(embeddingDimension, 'angular')
     annoyIndex.load(annoydb)
-
-    # get the topK nearest neighbor index IDs and their distances
-    neighbor_ids, distances = annoyIndex.get_nns_by_vector(embedding, topK, include_distances=True)
+    n = max(topK, globalRerank.N_CANDIDATES) if query_seq else topK
+    neighbor_ids, distances = annoyIndex.get_nns_by_vector(embedding, n, include_distances=True)
 
     columns = [
         'Protein ID', 'Short Name', 'Protein Name',
-        'Organism', 'Taxon ID', 'Gene Name', 'pe', 'sv', 'Distance'
+        'Organism', 'Taxon ID', 'Gene Name', 'pe', 'sv', 'Distance', 'Global score', 'Global identity'
     ]
-    records = []
-
-    # look up each hit in the SQLite tables
-    for idx, dist in zip(neighbor_ids, distances):
-        conn = sqlite3.connect(db_path)
-
-        # map Annoy index -> protein_id
-        pid_df = pd.read_sql_query(
-            f"SELECT protein_id FROM id_map WHERE index_id = {idx}", conn
-        )
-        if pid_df.empty:
-            conn.close()
-            continue
-        pid = pid_df.iloc[0]['protein_id']
-
-        # fetch metadata
-        info_df = pd.read_sql_query(
-            f"""
-            SELECT protein_name, type, os, ox, gn, pe, sv
-            FROM protein_info
-            WHERE protein_id = '{pid}'
-            """,
-            conn
-        )
+    conn = sqlite3.connect(db_path)
+    try:
+        ph = ",".join("?" * len(neighbor_ids))
+        idmap = dict(conn.execute(f"SELECT index_id, protein_id FROM id_map WHERE index_id IN ({ph})", neighbor_ids))
+        accs = [idmap[i] for i in neighbor_ids if i in idmap]
+        dist = {idmap[i]: d for i, d in zip(neighbor_ids, distances) if i in idmap}
+        ph = ",".join("?" * len(accs))
+        info = {r[0]: r[1:] for r in conn.execute(
+            f"SELECT protein_id, protein_name, type, os, ox, gn, pe, sv FROM protein_info WHERE protein_id IN ({ph})", accs)}
+    finally:
         conn.close()
 
-        # build row
-        if not info_df.empty:
-            info = info_df.iloc[0]
-            row = {
-                'Protein ID': pid,
-                'Short Name': info['protein_name'],
-                'Protein Name': info['type'],
-                'Organism': info['os'],
-                'Taxon ID': info['ox'],
-                'Gene Name': info['gn'],
-                'pe': info['pe'],
-                'sv': info['sv'],
-                'Distance': dist
-            }
-        else:
-            row = dict.fromkeys(columns, "")
-            row['Protein ID'] = pid
-            row['Distance'] = dist
+    if query_seq:
+        ranked = globalRerank.rerank(query_seq, accs, db_path)[:topK]
+    else:
+        ranked = [(a, None, None) for a in accs[:topK]]
 
+    records = []
+    for acc, score, ident in ranked:
+        meta = info.get(acc)
+        row = dict.fromkeys(columns, "")
+        row.update({'Protein ID': acc, 'Distance': dist[acc], 'Global score': score, 'Global identity': ident})
+        if meta:
+            row.update(dict(zip(['Short Name', 'Protein Name', 'Organism', 'Taxon ID', 'Gene Name', 'pe', 'sv'], meta)))
         records.append(row)
-
-    result_df = pd.DataFrame(records, columns=columns)
-    result_df = (
-        result_df
-        .sort_values(by="Distance", ascending=True)
-        .head(topK)
-        .reset_index(drop=True)
-    )
-    return result_df
+    return pd.DataFrame(records, columns=columns).reset_index(drop=True)
 
 
 def retrieveRelatedProteinsFromSequences(sequence, topK, db_path="asset/protein_index2.db"):
@@ -102,7 +73,7 @@ def retrieveRelatedProteinsFromSequences(sequence, topK, db_path="asset/protein_
     query_emb = embDict["query_protein"]
 
     # retrieve topK similar proteins (metadata + similarity)
-    sim_df = searchSpecificEmbedding(query_emb, topK=topK)
+    sim_df = searchSpecificEmbedding(query_emb, topK=topK, query_seq=seq)
 
     # extract just the IDs
     proteins = sim_df["Protein ID"].tolist()
@@ -111,19 +82,25 @@ def retrieveRelatedProteinsFromSequences(sequence, topK, db_path="asset/protein_
         return pd.DataFrame(columns=["Protein ID", "Content"])
 
     # query the content table for these proteins
+    # two-step lookup: accession -> file_id in the small mapping table, then content by primary key
+    # (a JOIN filtered on the unindexed protein_id column scanned the whole flat_files table, ~30 s per query)
     conn = sqlite3.connect(db_path)
     ph = ",".join("?" for _ in proteins)
-    sql = f"""
-        SELECT m.protein_id, f.content
-        FROM flat_files f
-        JOIN flat_files_mapping m ON f.file_id = m.file_id
-        WHERE m.protein_id IN ({ph})
-    """
-    content_df = pd.read_sql_query(sql, conn, params=proteins)
+    # flat_files_mapping.file_id is INTEGER, flat_files.file_id is TEXT
+    fmap = {pid: str(fid) for pid, fid in conn.execute(f"SELECT protein_id, file_id FROM flat_files_mapping WHERE protein_id IN ({ph})", proteins)}
+    fids = list(dict.fromkeys(fmap.values()))
+    ph = ",".join("?" for _ in fids)
+    content = dict(conn.execute(f"SELECT file_id, content FROM flat_files WHERE file_id IN ({ph})", fids)) if fids else {}
     conn.close()
+    content_df = pd.DataFrame([(pid, content[fmap[pid]]) for pid in proteins if pid in fmap and fmap[pid] in content],
+                              columns=["protein_id", "content"])
+
+    # SQL "IN" does not preserve order: keep the retrieval (re-ranked) order
+    order = {p: r for r, p in enumerate(proteins)}
+    content_df = content_df.assign(_rank=content_df["protein_id"].map(order)).sort_values("_rank", kind="stable")
 
     return (
-        content_df
+        content_df.drop(columns=["_rank"])
         .rename(columns={"protein_id": "Protein ID", "content": "Content"})
         .reset_index(drop=True)
     )

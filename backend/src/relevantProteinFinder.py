@@ -2,19 +2,22 @@ import sqlite3
 import pandas as pd
 from annoy import AnnoyIndex
 import numpy as np
+from src import globalRerank
 
 def cosineSimilarity(vec1, vec2):
     vec1 = np.array(vec1)
     vec2 = np.array(vec2)
     return np.dot(vec1, vec2) / (np.linalg.norm(vec1) * np.linalg.norm(vec2))
 
-def searchSpecificEmbedding(embedding, threshold=0.8):
+def searchSpecificEmbedding(embedding, threshold=0.8, query_seq=None):
+    """Embedding search (cosine similarity >= threshold among the nearest candidates); when the query sequence is
+    given, the hits are re-ordered by global alignment score with the query (Section 3.2 of the revised manuscript)."""
     annoydb = 'asset/protein_embeddings_2.ann'
     embeddingDimension = 1024
 
     annoyIndex = AnnoyIndex(embeddingDimension, 'angular')
     annoyIndex.load(annoydb)
-    neighbors = annoyIndex.get_nns_by_vector(embedding, 250, include_distances=False)
+    neighbors = annoyIndex.get_nns_by_vector(embedding, globalRerank.N_CANDIDATES, include_distances=False)
     
     columns = ['Protein ID', 'Similarity', 'Short Name', 'Protein Name', 'Organism', 'Taxon ID', 'Gene Name', 'pe', 'sv']
     results = pd.DataFrame(columns=columns)
@@ -62,5 +65,12 @@ def searchSpecificEmbedding(embedding, threshold=0.8):
             row['Similarity'] = similarity
 
         results.loc[len(results)] = row
+
+    if query_seq and len(results):
+        ranked = globalRerank.rerank(query_seq, list(results['Protein ID']), dbPath)
+        score = {a: (sc, ident) for a, sc, ident in ranked}
+        results['Global score'] = [score.get(a, (None, None))[0] for a in results['Protein ID']]
+        results['Global identity'] = [score.get(a, (None, None))[1] for a in results['Protein ID']]
+        results = results.sort_values('Global score', ascending=False, na_position='last').reset_index(drop=True)
 
     return results

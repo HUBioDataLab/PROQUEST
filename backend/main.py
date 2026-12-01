@@ -339,7 +339,7 @@ def vector_search(req: VectorRequest):
 
     # nearest neighbour search
     t1 = datetime.now()
-    df = searchSpecificEmbedding(query_embedding, threshold=req.similarity_threshold)
+    df = searchSpecificEmbedding(query_embedding, threshold=req.similarity_threshold, query_seq=seq)
     search_time = (datetime.now() - t1).total_seconds()
 
     df_final = df[df["Similarity"] >= 0.90]
