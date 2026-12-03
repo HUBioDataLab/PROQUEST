@@ -13,7 +13,8 @@ restarts the server, and a failed reload leaves it down.
 
 ## Automatic restart and monitoring
 `deploy/proquest_watchdog.sh` checks the three components and restarts any that does not respond
-(the backend after two failed checks 20 s apart). Restarts are logged in `logs/watchdog.log`; component output goes
+(the backend after two failed checks 20 s apart; after a restart, a backend that is still loading its models is left
+alone for `STARTUP_GRACE` seconds, default 900). Restarts are logged in `logs/watchdog.log`; component output goes
 to `logs/backend.log`, `logs/frontend.log` and `logs/ngrok.log`. Paths are set at the top of the script and can be
 overridden with environment variables (`PROQUEST_DIR`, `PYTHON_ENV_BIN`, `NODE_BIN`, `NGROK`, `NGROK_DOMAIN`,
 `ALERT_EMAIL`).

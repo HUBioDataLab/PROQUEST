@@ -19,13 +19,20 @@ ts() { date '+%Y-%m-%d %H:%M:%S'; }
 note() { echo "$(ts) $*" >> "$LOG_DIR/watchdog.log"; [ -n "$ALERT_EMAIL" ] && command -v mail >/dev/null && echo "$*" | mail -s "ProQuest watchdog" "$ALERT_EMAIL"; }
 ok() { curl -s -o /dev/null -m 10 -w '%{http_code}' "$1" | grep -q '^2'; }
 
-# Backend: two failed checks 20 s apart before restarting (avoids restarting during a long request)
-if ! ok http://127.0.0.1:8000/health; then
+# Backend: two failed checks 20 s apart before restarting (avoids restarting during a long request).
+# After a restart, the backend needs several minutes to load its models and indices; during this grace period
+# (STARTUP_GRACE seconds, default 900) a running but not yet responding backend is left alone.
+STARTUP_GRACE="${STARTUP_GRACE:-900}"
+last=$(cat "$LOG_DIR/.backend_started" 2>/dev/null || echo 0)
+starting=0
+if pgrep -u "$(id -u)" -f "uvicorn main:app" >/dev/null && [ $(( $(date +%s) - last )) -lt "$STARTUP_GRACE" ]; then starting=1; fi
+if [ "$starting" = 0 ] && ! ok http://127.0.0.1:8000/health; then
   sleep 20
   if ! ok http://127.0.0.1:8000/health; then
     pkill -u "$(id -u)" -f "uvicorn main:app" ; sleep 3
     (cd "$PROQUEST_DIR/backend" && nohup "$PYTHON_ENV_BIN/uvicorn" main:app --host 127.0.0.1 --port 8000 \
         >> "$LOG_DIR/backend.log" 2>&1 &)
+    date +%s > "$LOG_DIR/.backend_started"
     note "backend was down; restarted"
   fi
 fi
