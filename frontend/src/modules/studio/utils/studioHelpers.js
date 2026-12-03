@@ -35,7 +35,24 @@ export function buildSuggestedFollowUps({ question, answer, proteinInfo = [], se
   return [...new Set(suggestions)].slice(0, 4);
 }
 
+const SERVER_UNAVAILABLE_MESSAGE =
+  'The ProQuest server is temporarily unavailable (it may be restarting). Please try again in a few minutes.';
+
 export function formatApiError(error) {
+  // No response at all, or a gateway error from the tunnel/proxy: the backend service is not reachable.
+  const status = error?.response?.status;
+  if (!error?.response || status === 502 || status === 503 || status === 504) {
+    return SERVER_UNAVAILABLE_MESSAGE;
+  }
+  // The development-server proxy answers with a plain-text "Proxy error" when the backend is down.
+  if (typeof error?.response?.data === 'string' && /proxy error|ECONNREFUSED/i.test(error.response.data)) {
+    return SERVER_UNAVAILABLE_MESSAGE;
+  }
+  // Errors of the external LLM provider (invalid or exhausted key, rate limit, provider outage).
+  const detail = error?.response?.data?.detail;
+  if (typeof detail === 'string' && /rate limit|quota|api key|api_key|authentication|unauthorized|overloaded|unavailable|timeout/i.test(detail)) {
+    return `The external language-model service did not respond as expected (${detail}). Please try again later or choose another model.`;
+  }
   if (typeof error?.response?.data === 'string') {
     return error.response.data;
   }

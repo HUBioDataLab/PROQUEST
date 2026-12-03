@@ -72,6 +72,16 @@ python ../config/implementVectorDatabase.py
 # (Optional) python ../config/implementVectorDatabaseFromFlatFiles.py
 ```
 
+#### API keys
+Copy `config/env.example` to `backend/.env` and enter the keys of the LLM providers you want to use. Keys are
+optional per provider; `backend/.env` must never be committed.
+
+#### Prebuilt assets
+Building the databases and indices takes several hours on a GPU. The prebuilt assets of the UniProtKB/Swiss-Prot
+release used in the publication (SQLite database, Annoy index of ProtT5 embeddings, dense index, BM25 model and
+sequences) can instead be downloaded from Zenodo (see Data availability) and unpacked into `backend/asset/`.
+Additional Python dependency of the revised SeqSim: `pip install parasail`.
+
 ### 2. Frontend Setup
 
 ```bash
@@ -90,11 +100,15 @@ npm install
 
 ```bash
 cd backend
-uvicorn main:app --reload --port 8000
+uvicorn main:app --port 8000   # add --reload only for development
 ```
 Endpoints:
 - POST /llm_query
 - POST /vector_search
+- POST /rag_order
+- GET /health
+
+For running the public demo with automatic restart, see `deploy/DEPLOYMENT.md`.
 
 ### 2. Start Frontend (React)
 

@@ -189,6 +189,12 @@ def build_llm(model_name: str, api_key: str | None, temperature: float | None, c
 
 
 
+@app.get("/health")
+def health():
+    """Liveness check for monitoring and the restart watchdog (deploy/proquest_watchdog.sh)."""
+    return {"status": "ok"}
+
+
 @app.get("/available_api_keys")
 def get_available_api_keys(model: str | None = None):
     keys = {}
