@@ -1,3 +1,4 @@
+import { formatApiError } from '../services/formatApiError';
 import React, { useState } from 'react';
 import { queryLLM } from '../services/LLMService';
 import {
@@ -183,7 +184,7 @@ export default function LLMQuery() {
             setResults(results);
             setLogs(logs);
     } catch (e) {
-      setError(e.response?.data || e.message);
+      setError(formatApiError(e));
     } finally {
       setLoading(false);
     }

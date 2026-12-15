@@ -62,14 +62,19 @@ export const FOOTER_LINKS = [
 ];
 
 export const FOOTER_MEDIA = [
-  { key: 'poster', label: 'Poster', type: 'pdf', icon: ScienceRoundedIcon },
-  { key: 'demo', label: 'Demo', type: 'video', icon: TravelExploreRoundedIcon },
   { key: 'intro', label: 'Introduction', type: 'video', icon: ForumRoundedIcon },
+  { key: 'demo', label: 'About ProQuest', type: 'video', icon: TravelExploreRoundedIcon },
+  { key: 'poster', label: 'ProQuest Poster', type: 'pdf', icon: ScienceRoundedIcon },
 ];
 
 export const FOOTER_TEAM = [
-  { name: 'Sezin Yavuz', role: 'Student' },
-  { name: 'Rauf Yanmaz', role: 'Student' },
-  { name: 'Melike Akkaya', role: 'Student' },
-  { name: 'Tunca Dogan', role: 'Supervisor', url: 'https://yunus.hacettepe.edu.tr/~tuncadogan/' },
+  { name: 'Melike Akkaya', affiliation: 'Hacettepe University' },
+  { name: 'Rauf Yanmaz', affiliation: 'Hacettepe University' },
+  { name: 'Sezin Yavuz', affiliation: 'Hacettepe University' },
+  { name: 'Maria J. Martin', affiliation: 'EMBL-EBI' },
+  {
+    name: 'Tunca Dogan',
+    affiliation: 'Hacettepe University',
+    url: 'https://yunus.hacettepe.edu.tr/~tuncadogan/',
+  },
 ];

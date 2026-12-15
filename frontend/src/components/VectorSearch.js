@@ -1,3 +1,4 @@
+import { formatApiError } from '../services/formatApiError';
 import React, { useState } from 'react';
 import { vectorSearch } from '../services/VectorSearchService';
 import {
@@ -71,7 +72,7 @@ export default function VectorSearch() {
             setGoEnrichment(go_enrichment);
             setHits(found_embeddings);
     } catch (e) {
-      setError(e.response?.data || e.message);
+      setError(formatApiError(e));
     } finally {
       setLoading(false);
     }

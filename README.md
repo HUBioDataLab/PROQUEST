@@ -222,3 +222,27 @@ For troubleshooting, check logs and monitoring outputs in the respective folders
 
 ---
   
+
+### Backend recovery for the demo
+
+On the demo host, install the user service after stopping the existing manually
+started Uvicorn process. The unit uses the demo checkout at
+`~/melike2/PROQUEST/backend` and the Conda environment at
+`~/anaconda3/envs/env`. Adjust those paths and `PROQUEST_PROTT5_GPU` in the unit for other hosts.
+
+```sh
+mkdir -p ~/.config/systemd/user
+install -m 0644 deploy/proquest-backend.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now proquest-backend.service
+curl --fail http://127.0.0.1:8000/health
+journalctl --user -u proquest-backend.service -f
+```
+
+The demo unit loads the model weights from the local Hugging Face cache.
+The backend restarts ten seconds after an unexpected exit. The health endpoint
+responds after model and index initialization. A user service can also start
+at machine boot without an interactive login when the host administrator
+enables lingering for the service account. The frontend keeps its existing
+backend proxy to port 8000. See [deployment notes](deploy/DEPLOYMENT.md)
+for the frontend and tunnel watchdog.

@@ -284,7 +284,7 @@ export const INITIAL_RAG_MESSAGE = {
     'Ask a protein question, optionally attach a sequence, and continue with follow-up turns in the same thread.',
   suggestions: [
     'What is the function of human albumin?',
-    'Which pathways is human TP53 involved in?',
+    'Which pathways is human P53 involved in?',
     "Which proteins are related to Alzheimer's disease?",
   ],
 };

@@ -19,6 +19,11 @@ to `logs/backend.log`, `logs/frontend.log` and `logs/ngrok.log`. Paths are set a
 overridden with environment variables (`PROQUEST_DIR`, `PYTHON_ENV_BIN`, `NODE_BIN`, `NGROK`, `NGROK_DOMAIN`,
 `ALERT_EMAIL`).
 
+On Anzu the backend uses the user systemd unit described in the README. The
+watchdog skips backend recovery while that unit is enabled or active. It can
+still check the frontend and tunnel. On systems without that unit the watchdog
+manages all three components.
+
 Install it for the account that runs the demo (`crontab -e`):
 ```
 */5 * * * * /home/g1-bbm-project/melike2/PROQUEST/deploy/proquest_watchdog.sh

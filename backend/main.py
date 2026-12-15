@@ -189,12 +189,6 @@ def build_llm(model_name: str, api_key: str | None, temperature: float | None, c
 
 
 
-@app.get("/health")
-def health():
-    """Liveness check for monitoring and the restart watchdog (deploy/proquest_watchdog.sh)."""
-    return {"status": "ok"}
-
-
 @app.get("/available_api_keys")
 def get_available_api_keys(model: str | None = None):
     keys = {}
@@ -208,6 +202,11 @@ def get_available_api_keys(model: str | None = None):
     if not keys:
         return JSONResponse(content={"detail": "No keys found."}, status_code=404)
     return keys
+
+
+@app.get("/health", include_in_schema=False)
+async def health():
+    return {"status": "ok"}
 
 
 @app.on_event("startup")
