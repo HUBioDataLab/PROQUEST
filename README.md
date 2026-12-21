@@ -30,6 +30,7 @@ Comprehensive platform for protein search, retrieval, and analysis using semanti
 7. [Testing](#testing)
 8. [Assets & Data](#assets--data)
 9. [Directory Reference](#directory-reference)
+10. [License](#license)
 
 ---
 
@@ -248,3 +249,13 @@ at machine boot without an interactive login when the host administrator
 enables lingering for the service account. The frontend keeps its existing
 backend proxy to port 8000. See [deployment notes](deploy/DEPLOYMENT.md)
 for the frontend and tunnel watchdog.
+
+---
+
+## License
+
+ProQuest is free software, released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). You may use, study, modify and redistribute it under the terms of that license; distributed modified versions must be released under the same license, together with their source code. ProQuest is provided without any warranty; see the [LICENSE](LICENSE) file for the full terms.
+
+Copyright (C) 2024-2026 HUBioDataLab, Hacettepe University.
+
+UniProtKB data used by ProQuest are provided by the UniProt Consortium under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. The benchmark data and evaluation results on Zenodo (https://doi.org/10.5281/zenodo.25497596) are also released under CC BY 4.0.
