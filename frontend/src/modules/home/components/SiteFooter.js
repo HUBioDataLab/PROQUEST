@@ -244,7 +244,7 @@ export default function SiteFooter() {
                   color: alpha(tokens.accent, 0.86),
                 }}
               >
-                Team
+                Authors
               </Typography>
               <Typography
                 sx={{
@@ -254,7 +254,7 @@ export default function SiteFooter() {
                   color: tokens.muted,
                 }}
               >
-                HUBioDataLab
+                ProQuest publication
               </Typography>
             </Box>
 
@@ -271,10 +271,12 @@ export default function SiteFooter() {
                     key={member.name}
                     sx={{
                       display: 'flex',
-                      alignItems: 'baseline',
+                      alignItems: { xs: 'flex-start', sm: 'baseline' },
                       justifyContent: 'space-between',
-                      gap: 1.5,
-                      py: 0.55,
+                      flexDirection: { xs: 'column', sm: 'row' },
+                      columnGap: 1.5,
+                      rowGap: 0.2,
+                      py: 0.7,
                       borderBottom: `1px solid ${alpha(tokens.border, 0.72)}`,
                     }}
                   >
@@ -294,7 +296,7 @@ export default function SiteFooter() {
                         color: tokens.muted,
                       }}
                     >
-                      {member.role}
+                      {member.affiliation}
                     </Typography>
                   </Box>
                 ))}

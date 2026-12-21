@@ -31,3 +31,6 @@ bm25_model.pkl
 docs_sp.joblib
 flat_files_content.pkl
 .env
+melik/
+/backend/asset/chroma_uniprot_nomic.backup.*/
+__MACOSX/

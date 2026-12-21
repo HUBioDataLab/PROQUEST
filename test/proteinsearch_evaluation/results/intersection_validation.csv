@@ -1,0 +1,347 @@
+row,query,G_count,G_list,R_count,R_list,GR_count,GR_list,match
+90,(organism_id:7955) AND (go:0003723),2617.0,2617,2617,2617,2617.0,2617,True
+91,(organism_id:10090) AND (keyword:KW-0325 OR ft_carbohyd:*),11877.0,11877,11872,11872,11872.0,11872,True
+93,(organism_id:9606) AND interactor:*,13689.0,13689,13689,13689,13689.0,13689,True
+94,"(taxonomy_id:4932) AND (ft_domain:""EF-hand"")",36.0,36,36,36,36.0,36,True
+95,"(organism_id:7955) AND (go:""sensory perception"")",757.0,757,750,750,750.0,750,True
+96,"(organism_id:9606) AND (go:0016787) AND (cc_scl_term:""lysosome"")",838.0,838,647,647,626.0,626,True
+97,(organism_id:9606) AND (go:0006355),12375.0,12375,12375,12375,12375.0,12375,True
+99,(organism_id:7227) AND (ft_domain:kinase) AND (cc_catalytic_activity:*),876.0,876,792,792,792.0,792,True
+100,(taxonomy_id:4932) AND (go:0005840),466.0,466,466,466,466.0,466,True
+101,"(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:""Mitochondrion"")",6459.0,6459,6459,6459,6459.0,6459,True
+102,(organism_id:9606) AND (reviewed:true) AND (keyword:KW-0727),108.0,108,550,550,28.0,28,True
+103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-interactor:*),1793.0,1793,1793,1793,1793.0,1793,True
+104,"(organism_name:""Klebsiella pneumoniae"") AND (keyword:""KW-0157"" OR keyword:""KW-0646"")",13.0,13,21,21,0.0,0,True
+105,"(cc_disease:""xeroderma pigmentosum"")",12.0,12,12,12,12.0,12,True
+106,"(cc_disease:""Cystic Fibrosis"")",5.0,5,5,5,5.0,5,True
+107,(organism_id:9606) AND (gene:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1,1,1,1.0,1,True
+108,(gene:DSG2) AND (reviewed:true),3.0,3,3,3,3.0,3,True
+109,(organism_id:9606) AND (go:0016874),2258.0,2258,2169,2169,127.0,127,True
+110,(gene:ATG7) AND (ft_act_site:*) AND (reviewed:true),34.0,34,34,34,34.0,34,True
+111,(organism_id:6239) AND (cc_function_exp:*),2555.0,2555,2555,2555,2555.0,2555,True
+112,(organism_id:39947) AND (organelle:Chloroplast),93.0,93,93,93,93.0,93,True
+113,(organism_id:7227) AND (existence:1),8800.0,8800,171,171,171.0,171,True
+114,"(gene:(""SEP-1"" OR ""sep-1"") AND organism_id:6239)",1.0,1,1,1,1.0,1,True
+115,(organism_id:10116) AND (gene:TCF25),5.0,5,5,5,5.0,5,True
+116,ft_transit:* AND ft_init_met:Removed,20.0,20,20,20,20.0,20,True
+117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:*)",4241.0,4241,4075,4075,4075.0,4075,True
+118,"(reviewed:true) AND (taxonomy_name:""Arthropoda"") AND (xref:interpro-IPR002413)",44.0,44,44,44,44.0,44,True
+119,(organism_id:36329) AND (xref:pdb-*),129.0,129,129,129,129.0,129,True
+30,"(organism_id:9606) AND (protein_name:""Insulin"") AND (gene:""INS"") AND (reviewed:true)",2.0,2,1,1,1.0,1,True
+32,(organism_id:9606) AND (ft_disulfid:*),9688.0,9688,9688,9688,9688.0,9688,True
+34,(taxonomy_id:4932) AND (go:0006099),52.0,52,52,52,52.0,52,True
+35,"(organism_id:9606) AND (ft_carbohyd:""N-linked"")",4652.0,4652,4660,4660,4652.0,4652,True
+38,(organism_id:9606) AND (go:0016301),6837.0,6837,6674,6674,5664.0,5664,True
+39,(organism_id:9606) AND (go:0006955),4399.0,4399,4399,4399,4399.0,4399,True
+40,(organism_id:7227) AND (keyword:KW-0378),3633.0,3633,451,451,1.0,1,True
+41,"(cc_disease:""Huntington disease"")",9.0,9,9,9,9.0,9,True
+42,"(organism_id:9606) AND (gene:""BRCA1"") AND (reviewed:true)",1.0,1,1,1,1.0,1,True
+43,(organism_id:10090) AND (ft_domain:SH3),931.0,931,931,931,931.0,931,True
+44,(taxonomy_id:562) AND (ft_transmem:*),11494.0,11494,11494,11494,11494.0,11494,True
+45,(organism_id:9606) AND (keyword:KW-0805),13261.0,13261,5777,5777,147.0,147,True
+46,(organism_id:9606) AND (go:0051726),2446.0,2446,2446,2446,2446.0,2446,True
+47,"(organism_id:7227) AND (go:""heme binding"")",317.0,317,3343,3343,223.0,223,True
+48,(organism_id:9606) AND (go:0005509),4526.0,4526,4526,4526,4526.0,4526,True
+49,(taxonomy_id:4932) AND (go:0003924),214.0,214,214,214,214.0,214,True
+50,(organism_id:7955) AND (structure_3d:true),234.0,234,234,234,234.0,234,True
+51,(organism_id:9606) AND (cc_catalytic_activity:*) AND (go:0005739),6933.0,6933,6459,6459,6360.0,6360,True
+52,(organism_id:9606) AND (go:0007165),15962.0,15962,15962,15962,15962.0,15962,True
+53,"(organism_id:9606 AND gene:""TP53"") OR (organism_id:10090 AND gene:""Trp53"") OR (organism_id:7955 AND gene:""tp53"")",143.0,143,29,29,29.0,29,True
+54,(organism_id:3702) AND (go:0006979),622.0,622,622,622,622.0,622,True
+55,(taxonomy_id:33090) AND (go:0006826),17325.0,17325,17325,17325,17325.0,17325,True
+56,(organism_id:9606) AND (go:0004674),3865.0,3865,3659,3659,3568.0,3568,True
+57,(organism_id:10090) AND (go:0007269),138.0,138,138,138,138.0,138,True
+58,(organism_id:7227) AND (go:0003700) AND (ft_dna_bind:*),546.0,546,521,521,338.0,338,True
+59,"(taxonomy_id:562) AND (keyword:""Antibiotic resistance"")",1248.0,1248,1248,1248,1248.0,1248,True
+0,"(cc_disease:""Alzheimer's disease"")",22.0,22,22,22,22.0,22,True
+1,"(cc_disease:""Alzheimer disease"")",22.0,22,22,22,22.0,22,True
+2,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),53.0,53,1,1,1.0,1,True
+3,(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (structure_3d:true) AND (database:pdb),10.0,10,10,10,10.0,10,True
+5,"(organism_id:9606) AND (protein_name:""insulin"") AND (reviewed:true)",60.0,60,1,1,1.0,1,True
+6,(organism_id:9606) AND (structure_3d:true),9347.0,9347,9347,9347,9347.0,9347,True
+8,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),37.0,37,1,1,1.0,1,True
+9,(organism_id:10090) AND (go:0006915),918.0,918,918,918,918.0,918,True
+10,(taxonomy_id:4932) AND (ft_binding:ATP),732.0,732,732,732,732.0,732,True
+11,(organism_id:9606) AND (organelle:Mitochondrion),3013.0,3013,11187,11187,2941.0,2941,True
+13,(organism_id:3702) AND (cc_catalytic_activity:*),8746.0,8746,8746,8746,8746.0,8746,True
+15,(accession:Q9H0K1) AND (organism_id:9606),1.0,1,1,1,1.0,1,True
+16,(organism_id:9606) AND (tissue:liver),6043.0,6043,6043,6043,6043.0,6043,True
+17,(organism_id:9606) AND (protein_name:p53) AND (reviewed:true),53.0,53,1,1,1.0,1,True
+18,(organism_id:7227) AND (cc_scl_term:membrane),8383.0,8383,8362,8362,8362.0,8362,True
+20,(organism_id:9606) AND (ft_zn_fing:*),2860.0,2860,2860,2860,2860.0,2860,True
+22,(organism_id:10090) AND (keyword:KW-0899),1.0,1,3770,3770,0.0,0,True
+23,(taxonomy_id:562) AND (cc_scl_term:secreted),493.0,493,493,493,493.0,493,True
+25,(taxonomy_id:4932) AND (go:0006915),30.0,30,271,271,2.0,2,True
+26,(organism_id:9606) AND (gene_exact:TP53) AND (is_isoform:true),8.0,8,8,8,8.0,8,True
+27,(organism_id:9606) AND (ft_mod_res:phospho*),8658.0,8658,8658,8658,8658.0,8658,True
+28,(organism_id:9606) AND (ft_dna_bind:*),2686.0,2686,2686,2686,2686.0,2686,True
+29,"(organism_id:7227) AND (go:""circadian rhythm"")",320.0,320,1976,1976,212.0,212,True
+30,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true) AND (length:[* TO *]),60.0,60,1,1,1.0,1,True
+34,(taxonomy_id:4932) AND (go:0006091),354.0,354,52,52,52.0,52,True
+38,(organism_id:9606) AND (go:0004672),5181.0,5181,6674,6674,4531.0,4531,True
+40,(organism_id:7227) AND (keyword:KW-0472),10327.0,10327,451,451,4.0,4,True
+41,"(cc_disease:""Huntington's disease"")",9.0,9,9,9,9.0,9,True
+42,(gene_exact:BRCA1) AND (organism_id:9606) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+45,(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR cc_function:ubiquitin OR cc_similarity:ubiquitin OR ft_domain:ubiquitin OR keyword:KW-0398),7835.0,7835,5777,5777,5777.0,5777,True
+46,(organism_id:9606) AND (go:0007049),2316.0,2316,2446,2446,665.0,665,True
+51,(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),6459.0,6459,6459,6459,6459.0,6459,True
+55,"(taxonomy_id:33090) AND (go:""iron ion transport"")",17800.0,17800,17325,17325,17325.0,17325,True
+58,(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003700),546.0,546,521,521,338.0,338,True
+59,(taxonomy_id:562) AND (go:0006281),1191.0,1191,1248,1248,0.0,0,True
+60,(organism_id:9606) AND (go:0006955) AND (cc_scl_term:secreted),1166.0,1166,1166,1166,1166.0,1166,True
+62,"(organism_id:559292) AND (go:""chromatin remodeling"")",288.0,288,382,382,288.0,288,True
+63,(organism_id:9606) AND (go:0006511),2052.0,2052,2143,2143,525.0,525,True
+67,(organism_id:9606) AND (go:0006915),1218.0,1218,1218,1218,1218.0,1218,True
+69,(organism_id:9606) AND (ft_signal:*) AND (go:0006886),68.0,68,138,138,68.0,68,True
+70,(taxonomy_id:4932) AND (go:0004693),13.0,13,144,144,0.0,0,True
+72,(organism_id:9606) AND (go:0006281),2611.0,2611,2611,2611,2611.0,2611,True
+74,"(organism_id:7227) AND (go:""muscle contraction"")",71.0,71,1383,1383,48.0,48,True
+75,(organism_id:9606) AND (ft_mod_res:phosphotyrosine),1350.0,1350,1350,1350,1350.0,1350,True
+76,(organism_id:9606) AND (reviewed:true) AND (ft_domain:BRCT),28.0,28,28,28,28.0,28,True
+77,"(organism_id:7955) AND (go:""embryonic development"")",1459.0,1459,2998,2998,1411.0,1411,True
+79,(organism_id:9606) AND (go:0006906),133.0,133,4341,4341,133.0,133,True
+81,"(organism_id:7227) AND (go:""iron-sulfur cluster binding"")",96.0,96,96,96,96.0,96,True
+82,(organism_id:7955) AND (go:0005524),7423.0,7423,7903,7903,6907.0,6907,True
+83,(organism_id:10090) AND (go:0006511),1019.0,1019,1517,1517,1019.0,1019,True
+84,"(organism_id:9606) AND (cc_scl_term:""endoplasmic reticulum membrane"")",5803.0,5803,5803,5803,5803.0,5803,True
+86,(taxonomy_id:4932) AND (go:0006397),299.0,299,278,278,25.0,25,True
+87,(organism_id:9606) AND (cc_ptm:acetylation),229.0,229,11535,11535,221.0,221,True
+88,(organism_id:3702) AND (go:0006313),17.0,17,16,16,0.0,0,True
+89,(taxonomy_id:562) AND (protein_name:thioredoxin),100.0,100,100,100,100.0,100,True
+91,(organism_id:10090) AND (ft_carbohyd:*),4100.0,4100,11872,11872,4095.0,4095,True
+95,(organism_id:7955) AND (go:0007601),280.0,280,750,750,280.0,280,True
+96,(organism_id:9606) AND (go:0004553) AND (cc_scl_term:lysosome),232.0,232,647,647,199.0,199,True
+100,(taxonomy_id:4932) AND (go:0003735),421.0,421,466,466,406.0,406,True
+101,(organism_id:9606) AND (cc_catalytic_activity:* AND cc_scl_term:mitochondrion),6459.0,6459,6459,6459,6459.0,6459,True
+102,(organism_id:9606) AND (reviewed:true) AND (go:0004672),550.0,550,550,550,550.0,550,True
+103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND (-cc_interaction:*),1793.0,1793,1793,1793,1793.0,1793,True
+108,(gene_exact:DSG2) AND (reviewed:true),3.0,3,3,3,3.0,3,True
+114,(organism_id:6239) AND (gene:SEP-1),1.0,1,1,1,1.0,1,True
+116,(ft_transit:*) AND (ft_init_met:Removed),20.0,20,20,20,20.0,20,True
+117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (ft_transmem:helical)",4238.0,4238,4075,4075,4072.0,4072,True
+118,(taxonomy_id:6656) AND (xref:interpro-IPR002413) AND (reviewed:true),44.0,44,44,44,44.0,44,True
+119,(organism_id:36329) AND (structure_3d:true),129.0,129,129,129,129.0,129,True
+60,(organism_id:9606) AND cc_scl_term:secreted AND go:0006955,1166.0,1166,1166,1166,1166.0,1166,True
+61,(organism_id:7955) AND (go:0016055),344.0,344,344,344,344.0,344,True
+62,(taxonomy_id:4932) AND (go:0006338),382.0,382,382,382,382.0,382,True
+63,(organism_id:9606) AND (go:0004842),2535.0,2535,2143,2143,2143.0,2143,True
+64,(organism_id:10090) AND (go:0016887) AND (go:0005886),237.0,237,165,165,164.0,164,True
+66,(organism_id:9606) AND (interactor:*),13689.0,13689,942,942,651.0,651,True
+69,(organism_id:9606) AND (go:0015031) AND (ft_signal:*),138.0,138,138,138,138.0,138,True
+70,(taxonomy_id:4932) AND (go:0008168),173.0,173,144,144,141.0,141,True
+73,"(organism_id:10090) AND (cc_function:""insulin signaling"" OR go:""insulin signaling"" OR cc_pathway:""insulin signaling"" OR cc_miscellaneous:""insulin signaling"")",54.0,54,124,124,11.0,11,True
+74,(organism_id:7227) AND (go:0006936),48.0,48,1383,1383,48.0,48,True
+76,(reviewed:true) AND (organism_id:9606) AND (ft_domain:BRCT),28.0,28,28,28,28.0,28,True
+78,"(organism_id:3702) AND (go:""cell wall biogenesis"" OR cc_pathway:""cell wall biosynthesis"" OR cc_function:""cell wall biosynthesis"")",346.0,346,295,295,295.0,295,True
+79,(organism_id:9606) AND (go:0016192),4341.0,4341,4341,4341,4341.0,4341,True
+83,"(organism_id:10090) AND (go:""protein catabolic process"")",1986.0,1986,1517,1517,1517.0,1517,True
+85,"(organism_id:9606) AND (go:""mitosis"")",338.0,338,1744,1744,139.0,139,True
+86,(taxonomy_id:4932) AND (go:0006401),278.0,278,278,278,278.0,278,True
+87,(organism_id:9606) AND (ft_mod_res:*acetyl* OR cc_ptm:*acetyl*),3636.0,3636,11535,11535,3564.0,3564,True
+88,(organism_id:3702) AND (go:0009008),16.0,16,16,16,16.0,16,True
+89,(family:thioredoxin) AND (taxonomy_id:562),83.0,83,100,100,19.0,19,True
+0,"(cc_disease:""Alzheimer disease"")",22.0,22,22,22,22.0,22,True
+2,(organism_id:9606) AND (gene:TP53) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+3,(reviewed:true) AND (organism_id:9606) AND (protein_name:hemoglobin) AND (structure_3d:true),10.0,10,10,10,10.0,10,True
+5,"(organism_id:9606) AND (protein_name:""Insulin"") AND (reviewed:true)",60.0,60,1,1,1.0,1,True
+8,(organism_id:9606) AND (gene:TP53) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+10,(taxonomy_id:4932) AND (go:0005524),1043.0,1043,732,732,630.0,630,True
+11,(organism_id:9606 AND go:0005739),12850.0,12850,11187,11187,11034.0,11034,True
+12,(taxonomy_id:562) AND (ec:*) AND (go:0006260),353.0,353,353,353,353.0,353,True
+13,(organism_id:3702) AND (ec:* OR cc_catalytic_activity:*),10863.0,10863,8746,8746,8746.0,8746,True
+14,(organism_id:9606) AND (interactor:P04637),163.0,163,163,163,163.0,163,True
+16,(organism_id:9606) AND (cc_tissue_specificity:liver OR tissue:liver),7521.0,7521,6043,6043,6043.0,6043,True
+17,"(organism_id:9606) AND (gene:""TP53"") AND (reviewed:true)",1.0,1,1,1,1.0,1,True
+18,(organism_id:7227) AND (keyword:KW-0472 OR cc_scl_term:membrane OR go:0016020 OR go:0016021),11731.0,11731,8362,8362,8362.0,8362,True
+19,(organism_id:9606) AND (go:0000165),629.0,629,629,629,629.0,629,True
+22,(organism_id:10090) AND (keyword:KW-0297),3916.0,3916,3770,3770,3742.0,3742,True
+23,"(taxonomy_id:562) AND (cc_scl_term:""Secreted"")",493.0,493,493,493,493.0,493,True
+24,(ft_repeat:WD40* OR keyword:KW-1186),194.0,194,2649,2649,15.0,15,True
+25,(taxonomy_id:4932) AND (go:0006914),271.0,271,271,271,271.0,271,True
+26,"(organism_id:9606) AND (gene:""TP53"")",114.0,114,8,8,0.0,0,True
+27,(organism_id:9606) AND (ft_mod_res:*phospho*),8658.0,8658,8658,8658,8658.0,8658,True
+29,(organism_id:7227) AND (go:0007623),212.0,212,1976,1976,212.0,212,True
+0,"(organism_id:9606) AND (cc_disease:""Alzheimer disease"")",22.0,22,22,22,22.0,22,True
+2,(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+3,"(reviewed:true) AND (organism_id:9606) AND (protein_name:""hemoglobin"") AND (xref:pdb-*)",10.0,10,10,10,10.0,10,True
+6,(structure_3d:true) AND (organism_id:9606),9347.0,9347,9347,9347,9347.0,9347,True
+8,(organism_id:9606) AND (gene:TP53) AND (reviewed:true) AND (cc_ptm:* OR ft_mod_res:* OR ft_lipid:* OR ft_carbohyd:* OR ft_disulfid:* OR ft_crosslnk:*),1.0,1,1,1,1.0,1,True
+10,"(taxonomy_id:4932) AND (go:""ATP binding"")",1043.0,1043,732,732,630.0,630,True
+11,(organism_id:9606) AND (keyword:KW-0546),163.0,163,11187,11187,13.0,13,True
+12,(organism_id:562) AND (go:0006260),133.0,133,353,353,17.0,17,True
+15,(gene) AND (accession:Q9H0K1) AND (organism_id:9606),1.0,1,1,1,1.0,1,True
+16,"(tissue:""liver"" AND organism_id:9606)",6043.0,6043,6043,6043,6043.0,6043,True
+17,"(mass:[* TO *]) AND (protein_name:""p53"") AND (organism_id:9606) AND (reviewed:true)",53.0,53,1,1,1.0,1,True
+18,"(organism_id:7227) AND (cc_scl_term:""membrane"")",8383.0,8383,8362,8362,8362.0,8362,True
+20,"(organism_id:9606) AND (ft_zn_fing:* OR family:""zinc finger"")",4421.0,4421,2860,2860,2860.0,2860,True
+22,"(family:""G protein-coupled receptor"") AND (organism_id:10090)",3770.0,3770,3770,3770,3770.0,3770,True
+23,"(organism_id:562) AND (cc_scl_term:""secreted"")",288.0,288,493,493,288.0,288,True
+26,(organism_id:9606) AND (gene_exact:TP53),114.0,114,8,8,0.0,0,True
+27,"(organism_id:9606) AND (ft_mod_res:""phosphoserine"" OR ft_mod_res:""phosphothreonine"" OR ft_mod_res:""phosphotyrosine"")",8601.0,8601,8658,8658,8601.0,8601,True
+30,"(length:[* TO *]) AND (protein_name:""insulin"") AND (organism_id:9606) AND (reviewed:true)",60.0,60,1,1,1.0,1,True
+38,"(family:""kinase"") AND (organism_id:9606)",5629.0,5629,6674,6674,4830.0,4830,True
+39,"(organism_id:9606) AND (go:""immune response"")",6111.0,6111,4399,4399,4399.0,4399,True
+40,"(family:""heat shock protein"") AND (organism_id:7227)",67.0,67,451,451,28.0,28,True
+42,(gene:BRCA1) AND (organism_id:9606) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+43,"ft_domain:""SH3"" AND organism_id:10090",931.0,931,931,931,931.0,931,True
+44,(taxonomy_id:562) AND (ft_transmem:* OR ft_intramem:*),11494.0,11494,11494,11494,11494.0,11494,True
+45,(keyword:KW-0540) AND (organism_id:9606),1004.0,1004,5777,5777,22.0,22,True
+50,structure_3d:true AND organism_id:7955,234.0,234,234,234,234.0,234,True
+51,"(organism_id:9606) AND (cc_catalytic_activity) AND (cc_scl_term:""mitochondrion"")",9.0,9,6459,6459,6.0,6,True
+52,"(organism_id:9606) AND (cc_pathway:""signal transduction"")",28.0,28,15962,15962,3.0,3,True
+53,"(organism_id:10090) AND (gene:""P53"") AND (reviewed:true) OR (organism_id:7955) AND (gene:""P53"") AND (reviewed:true)",1.0,1,29,29,1.0,1,True
+54,"(organism_id:3702) AND (go:""response to oxidative stress"")",627.0,627,622,622,622.0,622,True
+55,"(taxonomy_id:33090) AND (go:""iron transport"")",1.0,1,17325,17325,1.0,1,True
+56,"(organism_id:9606) AND (go:""serine/threonine kinase activity"")",3955.0,3955,3659,3659,3568.0,3568,True
+58,(organism_id:7227) AND (ft_dna_bind:*) AND (go:0003677),818.0,818,521,521,512.0,512,True
+59,"(taxonomy_id:562) AND (cc_biotechnology:""antibiotic resistance"")",1.0,1,1248,1248,0.0,0,True
+60,"(organism_id:9606) AND (cc_subcellular_location:""secreted"") AND (go:""immune response"")",1289.0,1289,1166,1166,1165.0,1165,True
+62,"(taxonomy_id:4932) AND (go:""chromatin remodeling"")",382.0,382,382,382,382.0,382,True
+63,(organism_id:9606) AND (go:0016567),2037.0,2037,2143,2143,1157.0,1157,True
+67,"(organism_id:9606) AND (go:""apoptosis"")",110.0,110,1218,1218,89.0,89,True
+70,"(family:""methyltransferase"" AND taxonomy_id:4932)",138.0,138,144,144,117.0,117,True
+72,"(organism_id:9606) AND (go:""DNA repair"")",2965.0,2965,2611,2611,2611.0,2611,True
+75,"(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"" OR ft_mod_res:""phosphotyrosine"" OR ft_mod_res_exp:""phosphotyrosine"")",1350.0,1350,1350,1350,1350.0,1350,True
+76,"(reviewed:true) AND (organism_id:9606) AND (ft_domain:""BRCT"")",28.0,28,28,28,28.0,28,True
+78,"(organism_id:3702) AND (go:""cell wall biogenesis"" OR go:""cell wall biosynthesis"")",329.0,329,295,295,295.0,295,True
+82,"(organism_id:7955) AND (go:""ATP binding"")",7423.0,7423,7903,7903,6907.0,6907,True
+88,(organism_id:3702) AND (go:0003886),15.0,15,16,16,15.0,15,True
+89,"(family:""thioredoxin"") AND (taxonomy_id:562)",83.0,83,100,100,19.0,19,True
+90,"(organism_id:7955) AND (go:""RNA binding"")",2617.0,2617,2617,2617,2617.0,2617,True
+91,(organism_id:10090) AND (ft_carbohyd_exp:* OR ft_carbohyd:*),4100.0,4100,11872,11872,4095.0,4095,True
+95,(organism_id:7955) AND (go:0007600),750.0,750,750,750,750.0,750,True
+97,"(organism_id:9606) AND (go:""regulation of transcription"")",5783.0,5783,12375,12375,5780.0,5780,True
+99,"(organism_id:7227) AND (ft_domain:""kinase"") AND (cc_catalytic_activity:""*"")",1288.0,1288,792,792,792.0,792,True
+101,(organism_id:9606) AND (go:0005739) AND (cc_catalytic_activity),10.0,10,6459,6459,6.0,6,True
+102,"(family:""protein kinase"") AND (reviewed:true) AND (organism_id:9606)",502.0,502,550,550,479.0,479,True
+104,(proteome:UP000000586) AND (keyword:KW-0813),229.0,229,21,21,0.0,0,True
+107,"(organism_id:9606) AND (gene:""PSEN1"") AND (xref:dbsnp-rs63750001)",1.0,1,1,1,1.0,1,True
+108,(reviewed:true) AND (gene:DSG2),3.0,3,3,3,3.0,3,True
+110,"(protein_name:""ATG7"") AND (ft_act_site:*) AND (reviewed:true)",34.0,34,34,34,34.0,34,True
+111,(organism_id:6239) AND (cc_function_exp:true),1.0,1,2555,2555,1.0,1,True
+112,"(organism_name:""Oryza sativa subsp. japonica"") AND (organelle:""Chloroplast"")",3.0,3,93,93,0.0,0,True
+114,(gene:SEP-1) AND (organism_id:6239),1.0,1,1,1,1.0,1,True
+115,(gene:TCF25) AND (organism_id:10116),5.0,5,5,5,5.0,5,True
+119,(structure_3d:true) AND (organism_id:36329),129.0,129,129,129,129.0,129,True
+2,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+3,(organism_id:9606) AND (reviewed:true) AND (database:PDB),8969.0,8969,10,10,10.0,10,True
+5,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),60.0,60,1,1,1.0,1,True
+11,(organism_id:9606) AND (cc_scl_term:mitochondrion),11187.0,11187,11187,11187,11187.0,11187,True
+12,(taxonomy_id:562) AND (go:0006260) AND (ec:*),353.0,353,353,353,353.0,353,True
+13,(organism_id:3702) AND (go:0003824),16501.0,16501,8746,8746,8574.0,8574,True
+17,(organism_id:9606) AND (id:P53_HUMAN) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+22,(organism_id:10090) AND (go:0004930),4049.0,4049,3770,3770,3725.0,3725,True
+26,(organism_id:9606) AND (gene:TP53) AND (is_isoform:true),8.0,8,8,8,8.0,8,True
+27,(organism_id:9606) AND (ft_mod_res:phosphoserine OR ft_mod_res:phosphothreonine OR ft_mod_res:phosphotyrosine),8601.0,8601,8658,8658,8601.0,8601,True
+28,(organism_id:9606) AND (go:0003677),9881.0,9881,2686,2686,2620.0,2620,True
+30,(organism_id:9606) AND (protein_name:insulin) AND (reviewed:true),60.0,60,1,1,1.0,1,True
+38,(organism_id:9606) AND (keyword:kinase),7018.0,7018,6674,6674,5686.0,5686,True
+81,(organism_id:7227) AND (go:0051536),96.0,96,96,96,96.0,96,True
+83,(organism_id:10090) AND (go:0030163),1517.0,1517,1517,1517,1517.0,1517,True
+84,(organism_id:9606) AND (go:0005789),7613.0,7613,5803,5803,5721.0,5721,True
+87,"(organism_id:9606) AND (cc_ptm:""acetylation"")",229.0,229,11535,11535,221.0,221,True
+88,"(organism_id:3702) AND (go:""DNA methyltransferase activity"")",16.0,16,16,16,16.0,16,True
+89,(taxonomy_id:562) AND ((protein_name:thioredoxin) OR (family:thioredoxin)),164.0,164,100,100,100.0,100,True
+93,(organism_id:9606) AND (interactor:*) AND (reviewed:true),13138.0,13138,13689,13689,13138.0,13138,True
+96,(organism_id:9606) AND (go:0016787) AND (go:0005764),965.0,965,647,647,608.0,608,True
+99,(organism_id:7227) AND (ft_domain:kinase) AND (go:0003824),1087.0,1087,792,792,792.0,792,True
+101,(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),6647.0,6647,6459,6459,5514.0,5514,True
+102,"(organism_id:9606) AND (keyword:""protein kinase"") AND (reviewed:true)",15.0,15,550,550,0.0,0,True
+103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (interactor:*),1793.0,1793,1793,1793,1793.0,1793,True
+104,"(organism_name:""Klebsiella pneumoniae"") AND ((keyword:""antibiotic resistance"") OR (keyword:multidrug) OR (protein_name:""multidrug"") OR (cc_function:""multidrug""))",1094.0,1094,21,21,21.0,21,True
+106,"(cc_disease:""Cystic fibrosis"")",5.0,5,5,5,5.0,5,True
+114,(organism_id:6239) AND (gene_exact:SEP-1),1.0,1,1,1,1.0,1,True
+119,(organism_id:36329) AND (database:PDB) AND (structure_3d:true),129.0,129,129,129,129.0,129,True
+1,"cc_disease:""Alzheimer disease""",22.0,22,22,22,22.0,22,True
+2,(gene:p53) AND (organism_id:9606) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+3,(organism_id:9606) AND (protein_name:hemoglobin) AND (reviewed:true) AND (database:pdb) AND (structure_3d:true),10.0,10,10,10,10.0,10,True
+5,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+7,(organism_id:9913) AND (gene_exact:ALB) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+8,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+11,(organism_id:9606) AND (organelle:Mitochondrion) AND (reviewed:true),23.0,23,11187,11187,18.0,18,True
+12,(taxonomy_id:562) AND (go:0006260),864.0,864,353,353,353.0,353,True
+17,(organism_id:9606) AND (gene_exact:TP53) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+18,(organism_id:7227) AND (keyword:membrane),10348.0,10348,8362,8362,8250.0,8250,True
+23,(taxonomy_id:562) AND (keyword:KW-0964),494.0,494,493,493,491.0,491,True
+26,(organism_id:9606) AND (gene_exact:TP53) AND (cc_ap:*),1.0,1,8,8,0.0,0,True
+30,(organism_id:9606) AND (gene_exact:INS) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+36,(gene_exact:ALB) AND (organism_id:9606) AND (reviewed:true),2.0,2,1,1,1.0,1,True
+38,(organism_id:9606) AND (keyword:KW-0418),6969.0,6969,6674,6674,5686.0,5686,True
+40,"(organism_id:7227) AND (family:""heat shock protein"")",67.0,67,451,451,28.0,28,True
+41,"cc_disease:""Huntington disease""",9.0,9,9,9,9.0,9,True
+42,(organism_id:9606) AND (gene_exact:BRCA1) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+45,(organism_id:9606) AND (protein_name:ubiquitin),5777.0,5777,5777,5777,5777.0,5777,True
+47,(organism_id:7227) AND (go:0019825),13.0,13,3343,3343,2.0,2,True
+51,(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),6459.0,6459,6459,6459,6459.0,6459,True
+53,(gene_exact:TP53) AND (organism_id:10090 OR organism_id:7955),9.0,9,29,29,9.0,9,True
+58,(organism_id:7227) AND (ft_dna_bind:*) AND (keyword:KW-0804),521.0,521,521,521,521.0,521,True
+60,(organism_id:9606) AND (cc_scl_term:secreted) AND (go:0006955),1166.0,1166,1166,1166,1166.0,1166,True
+61,"(organism_id:7955) AND (go:""Wnt signaling pathway"")",638.0,638,344,344,344.0,344,True
+63,(organism_id:9606) AND (go:0061630),2143.0,2143,2143,2143,2143.0,2143,True
+69,(organism_id:9606) AND (ft_signal:*) AND (go:0006810),1344.0,1344,138,138,138.0,138,True
+73,(organism_id:10090) AND (go:0008286),124.0,124,124,124,124.0,124,True
+77,(organism_id:7955) AND (go:0009790),2998.0,2998,2998,2998,2998.0,2998,True
+82,(organism_id:7955) AND (keyword:ATP-binding),7903.0,7903,7903,7903,7903.0,7903,True
+83,(organism_id:10090) AND (go:0006508),1585.0,1585,1517,1517,135.0,135,True
+91,(organism_id:10090) AND (keyword:KW-0325),11872.0,11872,11872,11872,11872.0,11872,True
+93,(organism_id:9606) AND (database:intact) AND (reviewed:true),18208.0,18208,13689,13689,13135.0,13135,True
+101,(organism_id:9606) AND (cc_catalytic_activity:*) AND (cc_scl_term:mitochondrion),6459.0,6459,6459,6459,6459.0,6459,True
+102,(organism_id:9606) AND (keyword:KW-0418) AND (reviewed:true),625.0,625,550,550,484.0,484,True
+103,(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) NOT (database:intact),161.0,161,1793,1793,158.0,158,True
+104,"(organism_name:""Klebsiella pneumoniae"") AND (keyword:""Antibiotic resistance"") AND (database:proteomes)",83.0,83,21,21,21.0,21,True
+105,"cc_disease:""xeroderma pigmentosum""",12.0,12,12,12,12.0,12,True
+106,"cc_disease:""Cystic fibrosis""",5.0,5,5,5,5.0,5,True
+107,(organism_id:9606) AND (gene_exact:PSEN1) AND (xref:dbsnp-rs63750001),1.0,1,1,1,1.0,1,True
+109,(organism_id:9606) AND (go:0004842),2535.0,2535,2169,2169,1004.0,1004,True
+112,(organism_id:39947) AND (organelle:chloroplast),93.0,93,93,93,93.0,93,True
+117,"(organism_name:""Oryctolagus cuniculus"") AND (length:[200 TO 500]) AND (keyword:KW-0812)",4791.0,4791,4075,4075,4075.0,4075,True
+118,(taxonomy_id:6656) AND (reviewed:true) AND (xref:interpro-IPR002413),44.0,44,44,44,44.0,44,True
+2,(id:P53_HUMAN) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+3,"(organism_id:9606) AND (protein_name:""hemoglobin"") AND (reviewed:true) AND (database:pdb)",10.0,10,10,10,10.0,10,True
+8,(id:P53_HUMAN) AND (reviewed:true) AND (cc_ptm:*),1.0,1,1,1,1.0,1,True
+12,"(taxonomy_id:562) AND (go:""DNA replication"")",880.0,880,353,353,353.0,353,True
+17,(id:P53_HUMAN) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+22,"(organism_id:10090) AND (family:""G protein-coupled receptor"")",3770.0,3770,3770,3770,3770.0,3770,True
+23,"(taxonomy_id:562) AND (cc_scl_term:""secreted"")",493.0,493,493,493,493.0,493,True
+25,"(taxonomy_id:4932) AND (go:""autophagy"")",346.0,346,271,271,271.0,271,True
+26,(gene:TP53) AND (organism_id:9606) AND (cc_ap:*),1.0,1,8,8,0.0,0,True
+28,"(organism_id:9606) AND (go:""DNA binding"")",10937.0,10937,2686,2686,2634.0,2634,True
+34,"(taxonomy_id:4932) AND (go:""tricarboxylic acid cycle"")",55.0,55,52,52,52.0,52,True
+40,"(organism_id:7227) AND (protein_name:""heat shock protein"")",38.0,38,451,451,38.0,38,True
+43,"(organism_id:10090) AND (ft_domain:""SH3"")",931.0,931,931,931,931.0,931,True
+45,(organism_id:9606) AND (protein_name:ubiquitin OR gene:ubiquitin OR family:ubiquitin),5865.0,5865,5777,5777,5777.0,5777,True
+48,"(organism_id:9606) AND (go:""calcium ion binding"")",4526.0,4526,4526,4526,4526.0,4526,True
+49,"(taxonomy_id:4932) AND (go:""GTPase activity"")",217.0,217,214,214,214.0,214,True
+51,"(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)",6459.0,6459,6459,6459,6459.0,6459,True
+52,"(organism_id:9606) AND (go:""signal transduction"")",19704.0,19704,15962,15962,15962.0,15962,True
+53,"(cc_subunit:""P53"") AND (organism_id:10090 OR organism_id:7955)",138.0,138,29,29,1.0,1,True
+57,"(organism_id:10090) AND (go:""neurotransmitter secretion"")",248.0,248,138,138,138.0,138,True
+58,"(organism_id:7227) AND (go:""DNA-binding transcription factor activity"")",1163.0,1163,521,521,338.0,338,True
+59,"(taxonomy_id:562) AND (cc_function:""antibiotic resistance"" OR go:""antibiotic resistance"")",58.0,58,1248,1248,20.0,20,True
+60,"(organism_id:9606) AND (go:""immune response"") AND (cc_scl_term:secreted)",1287.0,1287,1166,1166,1166.0,1166,True
+63,"(organism_id:9606) AND (go:""ubiquitin ligase activity"")",63.0,63,2143,2143,63.0,63,True
+69,"(organism_id:9606) AND (ft_signal:*) AND (go:""protein transport"")",228.0,228,138,138,138.0,138,True
+70,"(taxonomy_id:4932) AND (go:""methyltransferase activity"")",173.0,173,144,144,141.0,141,True
+75,"(organism_id:9606) AND (ft_mod_res:""phosphotyrosine"")",1350.0,1350,1350,1350,1350.0,1350,True
+76,"(organism_id:9606) AND (reviewed:true) AND (ft_domain:""BRCT"")",28.0,28,28,28,28.0,28,True
+78,"(organism_id:3702) AND (go:""cell wall biogenesis"")",329.0,329,295,295,295.0,295,True
+79,"(organism_id:9606) AND (go:""vesicle-mediated transport"")",4714.0,4714,4341,4341,4341.0,4341,True
+86,"(taxonomy_id:4932) AND (go:""RNA catabolic process"")",293.0,293,278,278,278.0,278,True
+89,(taxonomy_id:562) AND (family:thioredoxin),83.0,83,100,100,19.0,19,True
+93,(organism_id:9606) AND (interactor:*),13689.0,13689,13689,13689,13689.0,13689,True
+96,"(organism_id:9606) AND (go:""hydrolase activity"") AND (cc_scl_term:""lysosome"")",843.0,843,647,647,626.0,626,True
+100,"(taxonomy_id:4932) AND (go:""ribosome"")",1059.0,1059,466,466,466.0,466,True
+101,"(organism_id:9606) AND (cc_scl_term:""mitochondrion"") AND (cc_catalytic_activity:*)",6459.0,6459,6459,6459,6459.0,6459,True
+103,"(organism_id:9606) AND (reviewed:true) AND (cc_subunit_exp:*) AND NOT (cc_subunit:""INTERACTION"")",6859.0,6859,1793,1793,1436.0,1436,True
+107,(xref:dbsnp-rs63750001) AND (organism_id:9606) AND (gene:PSEN1),1.0,1,1,1,1.0,1,True
+109,"(organism_id:9606) AND (go:""ligase activity"")",4444.0,4444,2169,2169,1081.0,1081,True
+113,(organism_id:7227) AND (cc_mass_spectrometry:*),30.0,30,171,171,25.0,25,True
+114,(organism_id:6239) AND (gene:sep-1),1.0,1,1,1,1.0,1,True
+119,(organism_id:36329) AND (database:pdb),129.0,129,129,129,129.0,129,True
+42,(organism_id:9606) AND (gene:BRCA1) AND (reviewed:true),1.0,1,1,1,1.0,1,True
+45,"(organism_id:9606) AND (protein_name:ubiquitin OR protein_name:""ubiquitin-conjugating"" OR protein_name:""ubiquitin-protein ligase"" OR protein_name:""ubiquitin ligase"" OR protein_name:deubiquitinating OR keyword:ubiquitin)",5793.0,5793,5777,5777,5777.0,5777,True
+47,(organism_id:7227) AND (go:0020037),317.0,317,3343,3343,223.0,223,True
+51,(organism_id:9606) AND (go:0003824) AND (cc_scl_term:mitochondrion),6647.0,6647,6459,6459,5514.0,5514,True
+53,"((organism_id:10090) AND (protein_name:""p53"")) OR ((organism_id:7955) AND (protein_name:""p53""))",195.0,195,29,29,23.0,23,True
+63,"(organism_id:9606) AND (go:""ubiquitin-protein ligase activity"")",2160.0,2160,2143,2143,2143.0,2143,True
+73,"(organism_id:10090) AND (go:""insulin receptor signaling pathway"")",227.0,227,124,124,124.0,124,True

@@ -1,0 +1,16 @@
+[Unit]
+Description=ProQuest API
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/melike2/PROQUEST/backend
+Environment=HF_HUB_OFFLINE=1
+Environment=PROQUEST_PROTT5_GPU=3
+ExecStart=%h/anaconda3/envs/env/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=10s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=default.target

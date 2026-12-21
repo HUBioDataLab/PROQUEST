@@ -1,100 +1,67 @@
 import sqlite3
-import pandas as pd
 import re
-from collections import defaultdict
-import spacy
+import pandas as pd
 
-# python -m spacy download en_core_web_sm)
-nlp = spacy.load("en_core_web_sm")
+# Full-text retrieval over the SQLite FTS5 index (flat_files_fts).
+# Revision (2026): (1) identifiers in the question (UniProt accessions, EC numbers,
+# gene symbols) are looked up as exact phrases first; (2) the remaining keywords are
+# combined in ONE OR query ranked by FTS5 bm25 relevance (ORDER BY rank). The earlier
+# version required all words of each sub-query to match and took the first LIMIT
+# matches without relevance ordering, so many questions returned no entries.
 
-SYNONYM_MAP = {
-    "cofactor": ["coenzyme", "co-factor", "co enzyme"],
-    "pathway": ["biopathway", "biosynthesis", "route"],
-    "activity": ["function", "activity", "action"],
-    "catalytic": ["enzymatic", "enzyme-driven"],
-    "protein": ["polypeptide", "gene product"]
-}
+STOP = {'what','which','who','whom','whose','are','is','the','of','in','on','to','there','those','this','these','and','information','a','an',
+ 'do','does','did','can','could','should','would','please','just','only','also','even','still','yet','already','however','how','when','where',
+ 'why','at','by','for','from','with','about','as','into','like','through','over','before','after','above','below','between','but','or','nor',
+ 'so','if','than','because','he','she','it','its','they','we','you','him','her','them','us','your','my','our','was','were','be','been','being',
+ 'has','have','had','will','shall','may','might','must','let','not','no','any','all','each','other','such','their','that','its','one','two',
+ 'protein','proteins','role','roles','function','functions','functional','describe','described','annotated','annotation','annotations','type',
+ 'types','based','specific','known','associated','involved','play','plays','played','result','results','resulting','its','entry','uniprot',
+ 'kind','form','forms','particular','given','according','listed','list','identify','identified','name','named','called','mean','means',
+ 'significance','important','key','main','primary','major','affect','affects','effect','effects','change','changes','what'}
+ACC = re.compile(r'\b([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b')
+EC = re.compile(r'\bEC\s?(\d+\.\d+\.\d+\.[\d-]+)')
+GENE = re.compile(r'\b([A-Z][A-Za-z0-9\-]{1,11})\b')
+COMMON = {'DNA','RNA','ATP','GTP','ADP','NADH','NADPH','NAD','FAD','EGF','RNAP','II','III','IV','CoA','UniProt','GO','EC','PTM','I','A'}
 
-def expand_synonyms(text):
-    expanded = [text]
-    for key, synonyms in SYNONYM_MAP.items():
-        if key in text:
-            expanded.extend(synonyms)
-    return list(set(expanded))
+def identifiers(q):
+    ids = set(ACC.findall(q)) | {"EC " + e for e in EC.findall(q)}
+    for m in re.findall(r'\(([A-Za-z][A-Za-z0-9\-]{1,11})\)', q):
+        if m not in COMMON and (re.search(r'\d', m) or m.isupper()): ids.add(m)
+    for t in GENE.findall(q):
+        if t not in COMMON and re.search(r'\d', t) and re.search(r'[A-Z]', t) and not re.fullmatch(r'[A-Z]?\d+', t): ids.add(t)
+    return sorted(ids)
 
-def sanitize_fts_term(term: str) -> str:
-    # Replace problematic special characters with spaces
-    sanitized = term.replace("-", " ").replace("_", " ")
-    return sanitized
-
-def retrieveRelatedProteinsFTS(query, top_k=10, db_path="asset/protein_index2.db"):
-    stopwords = {'what', 'which', 'who', 'are', 'is', 'the', 'of', 'in', 'on', 'to', 'there', 'those', 'this', 'these',
-                 'and', 'information', 'a', 'an', 'do', 'does', 'can', 'could', 'should', 'would', 'please', 'just',
-                 'only', 'also', 'even', 'still', 'yet', 'already', 'however', 'how', 'when', 'where', 'why', 'at', 
-                 'by', 'for', 'from', 'with', 'about', 'as', 'into', 'like', 'through', 'over', 'before', 'after', 
-                 'above', 'below', 'between', 'but', 'or', 'nor', 'so', 'if', 'than', 'because', 'he', 'she', 'it', 
-                 'they', 'we', 'you', 'him', 'her', 'them', 'us', 'your', 'my', 'our', 'was', 'were', 'be', 'been', 
-                 'being', 'has', 'have', 'had', 'will', 'shall', 'may', 'might', 'must', 'let'
-                 }
-
-    query = query.lower()
-    query = re.sub(r'[.,;!?()\[\]]', ' and ', query)
-    parts = re.split(r'\band\b', query)
-
-    subqueries = []
-    for part in parts:
-        words = re.findall(r'\w+', part)
-        keywords = [w for w in words if w not in stopwords]
-        if keywords:
-            base = ' '.join(keywords)
-            expanded = expand_synonyms(base)
-            subqueries.append((base, expanded))
-
-    if not subqueries:
-        print("No valid search terms found.")
-        return pd.DataFrame(columns=["Protein ID", "Content"])
-
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-
-    score_map = defaultdict(lambda: {"content": "", "score": 0})
-
+def _fts(cursor, match, k):
     try:
-        for base_query, expansions in subqueries:
-            # more specific (longer query) = higher weight
-            weight = 1 + 1 / max(1, len(base_query.split()))
-
-            for fts_query in expansions:
-                safe_query = sanitize_fts_term(fts_query)
-                cursor.execute("""
-                    SELECT content
-                    FROM flat_files_fts
-                    WHERE flat_files_fts MATCH ?
-                    LIMIT ?;
-                """, (safe_query, top_k))
-
-                for row in cursor.fetchall():
-                    content = row[0]
-                    match = re.search(r'^AC\s+(\w+);', content, re.MULTILINE)
-                    if match:
-                        protein_id = match.group(1)
-                        # accumulate score
-                        score_map[protein_id]["content"] = content
-                        score_map[protein_id]["score"] += weight
-
-        if not score_map:
-            return pd.DataFrame(columns=["Protein ID", "Content"])
-
-        sorted_items = sorted(score_map.items(), key=lambda x: x[1]["score"], reverse=True)
-
-        results = [(pid, val["content"]) for pid, val in sorted_items[:top_k]]
-
-        df = pd.DataFrame(results, columns=["Protein ID", "Content"])
-        return df.reset_index(drop=True)
-
+        return [r[0] for r in cursor.execute(
+            "SELECT content FROM flat_files_fts WHERE flat_files_fts MATCH ? ORDER BY rank LIMIT ?;",
+            (match, k)).fetchall()]
     except sqlite3.Error as e:
         print(f"SQLite ERROR: {e}")
-        return pd.DataFrame(columns=["Protein ID", "Content"])
+        return []
 
+def _accession(content):
+    m = re.search(r'^AC\s+(\w+);', content, re.MULTILINE)
+    return m.group(1) if m else None
+
+def retrieveRelatedProteinsFTS(query, top_k=10, db_path="asset/protein_index2.db"):
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    hits = {}
+    try:
+        for ident in identifiers(query):                       # exact identifier phrases first
+            for c in _fts(cursor, '"' + ident.replace('"', '') + '"', top_k):
+                a = _accession(c)
+                if a and a not in hits:
+                    hits[a] = c
+        words = [w for w in re.findall(r'[a-z0-9]+', query.lower()) if w not in STOP and len(w) > 1]
+        words = list(dict.fromkeys(words))
+        if words:
+            for c in _fts(cursor, " OR ".join(words), top_k):  # relevance-ranked keyword query
+                a = _accession(c)
+                if a and a not in hits:
+                    hits[a] = c
     finally:
         conn.close()
+    results = list(hits.items())[:top_k]
+    return pd.DataFrame(results, columns=["Protein ID", "Content"]).reset_index(drop=True)

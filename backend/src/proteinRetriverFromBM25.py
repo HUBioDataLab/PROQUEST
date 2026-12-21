@@ -70,6 +70,7 @@ def retrieveRelatedProteinsFromBM25(query_text, top_k):
     placeholders = ",".join("?" for _ in file_ids)
     sql = f"""
         SELECT
+            ff.file_id       AS file_id,
             ffm.protein_id   AS protein_id,
             ff.content       AS content
         FROM flat_files AS ff
@@ -82,8 +83,12 @@ def retrieveRelatedProteinsFromBM25(query_text, top_k):
     df   = pd.read_sql_query(sql, conn, params=file_ids)
     conn.close()
 
+    # SQL "IN" does not preserve order: restore the BM25 score order before fusion
+    order = {str(f): r for r, f in enumerate(file_ids)}
+    df = df.assign(_rank=df["file_id"].astype(str).map(order)).sort_values("_rank", kind="stable")
+
     return (
-        df
+        df.drop(columns=["file_id", "_rank"])
         .rename(columns={"protein_id": "Protein ID", "content": "Content"})
         .reset_index(drop=True)
     )

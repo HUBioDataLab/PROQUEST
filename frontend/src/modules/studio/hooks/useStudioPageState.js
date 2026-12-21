@@ -515,6 +515,7 @@ export default function useStudioPageState() {
         searchTime: response.search_time,
         goEnrichment: response.go_enrichment || [],
         hits: response.found_embeddings || [],
+        similarityNote: response.similarity_note || '',
       });
     } catch (error) {
       setVectorError(formatApiError(error));

@@ -1,3 +1,4 @@
+import { formatApiError } from '../services/formatApiError';
 import React, { useState, useEffect } from 'react';
 import TypewriterEffect from './TypewriterEffect';
 import { queryRAG, fetchRAGProteinInfo } from '../services/RAGService';
@@ -220,7 +221,7 @@ export default function LLMQuery() {
       const detailed = await fetchRAGProteinInfo(proteinIds);
       setProteinInfo(detailed);
     } catch (e) {
-      setError(e.response?.data || e.message || 'Unknown error');
+      setError(formatApiError(e));
     } finally {
       setLoading(false);
     }

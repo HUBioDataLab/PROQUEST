@@ -18,9 +18,11 @@ from langchain_mistralai.chat_models import ChatMistralAI
 from langchain_groq import ChatGroq
 
 from src.prompt import query_uniprot, generate_solr_query
+from src.prompt_v2 import generate_solr_query_v2
 from src.promptForRag import answerWithProteins
 from src.relevantGOIdFinder import findRelatedGoIds
 from src.relevantProteinFinder import searchSpecificEmbedding
+from src import globalRerank
 from src.prott5Embedder import load_t5, getEmbeddings
 from src.proteinRetriverFromFlatFiles import load_vectorstore
 from src.proteinRetriverFromBM25 import bm25_initialize
@@ -28,6 +30,10 @@ from src.proteinRetriverFromBM25 import bm25_initialize
 from configModels import get_provider_for_model_name
 
 load_dotenv()
+
+# ProteinSearch prompt version: "v2" (default; revised prompt, src/prompt_v2.py) or "v1" (original prompt,
+# src/prompt.py). Set PROTEINSEARCH_PROMPT_VERSION=v1 in the environment to restore the original behaviour.
+PROTEINSEARCH_PROMPT_VERSION = os.getenv("PROTEINSEARCH_PROMPT_VERSION", "v2").lower()
 
 app = FastAPI()
 app.add_middleware(
@@ -198,6 +204,11 @@ def get_available_api_keys(model: str | None = None):
     return keys
 
 
+@app.get("/health", include_in_schema=False)
+async def health():
+    return {"status": "ok"}
+
+
 @app.on_event("startup")
 def on_startup():
     # this will download/cache & move to GPU/CPU exactly once
@@ -262,9 +273,12 @@ def llm_query(req: LLMRequest, request: Request):
         try:
             if req.verbose:
                 logger.info(f"Attempt {attempt}: generating Solr query")
-            solr_query = generate_solr_query(
-                req.question, llm, searchfields, queryfields, resultfields
-            )
+            if PROTEINSEARCH_PROMPT_VERSION == "v1":
+                solr_query = generate_solr_query(
+                    req.question, llm, searchfields, queryfields, resultfields
+                )
+            else:
+                solr_query = generate_solr_query_v2(req.question, llm, asset_dir="asset")
             results = query_uniprot(solr_query, req.limit)
             last_error = None
             if results.get("results"):
@@ -302,6 +316,7 @@ class VectorResponse(BaseModel):
     search_time: float
     found_embeddings: list[dict]
     go_enrichment: list[dict]
+    similarity_note: str | None = None
 
 
 @app.post("/vector_search", response_model=VectorResponse)
@@ -331,7 +346,7 @@ def vector_search(req: VectorRequest):
 
     # nearest neighbour search
     t1 = datetime.now()
-    df = searchSpecificEmbedding(query_embedding, threshold=req.similarity_threshold)
+    df = searchSpecificEmbedding(query_embedding, threshold=req.similarity_threshold, query_seq=seq)
     search_time = (datetime.now() - t1).total_seconds()
 
     df_final = df[df["Similarity"] >= 0.90]
@@ -341,11 +356,16 @@ def vector_search(req: VectorRequest):
     go_df = findRelatedGoIds(proteins, dbPath=sqliteDb)
     go_records = go_df.to_dict(orient="records")
 
+    # flag distant-similarity-only results (closest hit below globalRerank.LOW_IDENTITY global identity)
+    best = df["Global identity (%)"].max() / 100 if "Global identity (%)" in df.columns and len(df) else None
+    note = globalRerank.low_similarity_note(best)
+
     return VectorResponse(
         embedding_time=embedding_time,
         search_time=search_time,
         found_embeddings=found,
-        go_enrichment=go_records
+        go_enrichment=go_records,
+        similarity_note=note
     )
 
 
@@ -379,34 +399,22 @@ def safe_answer_with_proteins(llm, query, sequence, top_k, chat_history=None, ma
         print(f"Initial top_k={top_k} failed: {e}")
         last_error = e
 
-    # if top_k failed, perform binary search for the largest valid k
-    low = 1
-    high = top_k - 1
-    best_answer = None
-    best_ids = []
-    best_followups = []
-
+    # if top_k failed (e.g. context too long), halve top_k until a call succeeds and keep that answer.
+    # Each successful LLM call is billed in full, so we do not search upwards again for the largest k
+    # that would fit (the earlier binary search made several full-cost calls per question).
+    k = top_k
     for _ in range(max_attempts):
-        if low > high:
+        k = k // 2
+        if k < 1:
             break
-
-        mid = (low + high) // 2
-        print(f"Trying fallback top_k = {mid}")
+        print(f"Trying fallback top_k = {k}")
         try:
-            answer, protein_ids, suggested_followups = answerWithProteins(llm, query, sequence, mid, chat_history)
-            best_answer = answer
-            best_ids = protein_ids
-            best_followups = suggested_followups
-            low = mid + 1
+            return answerWithProteins(llm, query, sequence, k, chat_history)
         except Exception as e:
-            print(f"Error at top_k = {mid}: {e}")
+            print(f"Error at top_k = {k}: {e}")
             last_error = e
-            high = mid - 1
 
-    if best_answer is None:
-        raise RuntimeError(f"Token limit error even at low top_k. Last error: {last_error}")
-
-    return best_answer, best_ids, best_followups
+    raise RuntimeError(f"Token limit error even at low top_k. Last error: {last_error}")
 
 @app.post("/rag_order", response_model=RAGResponse)
 def rag_order(req: RAGRequest, request: Request):

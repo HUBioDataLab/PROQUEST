@@ -35,17 +35,7 @@ export function buildSuggestedFollowUps({ question, answer, proteinInfo = [], se
   return [...new Set(suggestions)].slice(0, 4);
 }
 
-export function formatApiError(error) {
-  if (typeof error?.response?.data === 'string') {
-    return error.response.data;
-  }
-
-  if (typeof error?.response?.data?.detail === 'string') {
-    return error.response.data.detail;
-  }
-
-  return error?.message || 'Unexpected error';
-}
+export { formatApiError } from '../../../services/formatApiError';
 
 export function normalizeSequenceInput(sequence) {
   return sequence
