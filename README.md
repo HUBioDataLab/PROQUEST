@@ -79,7 +79,7 @@ optional per provider; `backend/.env` must never be committed.
 #### Prebuilt assets
 Building the databases and indices takes several hours on a GPU. The prebuilt assets of the UniProtKB/Swiss-Prot
 release used in the publication (SQLite database, Annoy index of ProtT5 embeddings, dense index, BM25 model and
-sequences) can instead be downloaded from Zenodo (see Data availability) and unpacked into `backend/asset/`.
+sequences) can instead be downloaded from Zenodo (see [Assets & Data](#assets--data)) and unpacked into `backend/asset/`.
 Additional Python dependency of the revised SeqSim: `pip install parasail`.
 
 ### 2. Frontend Setup
@@ -162,7 +162,9 @@ prompt, comparison with base LLMs) is in `test/proteinsearch_evaluation/`; see t
 
 ## Assets & Data
 
-The project data is available on Figshare: https://doi.org/10.6084/m9.figshare.32885441
+- **Benchmark data, model outputs, judge scores, retrieval and SeqSim evaluation data and analysis scripts** of the revised manuscript: Zenodo, https://doi.org/10.5281/zenodo.25497596
+- **Prebuilt search indices** (UniProtKB/Swiss-Prot 2025_02): separate Zenodo record (DOI to be added)
+- Data of the original submission: Figshare, https://doi.org/10.6084/m9.figshare.32885441
 
 Instructions for running the application using the provided data files or rebuilding the required assets from scratch are available in [`DATA_AND_REPRODUCIBILITY_MANIFEST.md`](./DATA_AND_REPRODUCIBILITY_MANIFEST.md).
 
