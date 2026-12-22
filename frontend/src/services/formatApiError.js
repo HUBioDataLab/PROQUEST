@@ -4,6 +4,12 @@ const SERVICE_UNAVAILABLE =
 export function formatApiError(error) {
   const { status, data } = error?.response || {};
 
+  // Older deployments wrap provider errors in a generic gateway response.
+  if (typeof data?.detail === 'string' &&
+      /model_not_found|model_decommissioned|model.{0,120}(deprecated|retired|does not exist)/i.test(data.detail)) {
+    return 'This model is no longer available or your key cannot access it. Refresh the page and choose another model.';
+  }
+
   if (error?.code === 'ECONNABORTED' || error?.code === 'ETIMEDOUT') {
     return 'The request took too long. Please try again in a moment.';
   }

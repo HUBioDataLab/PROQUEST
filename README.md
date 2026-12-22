@@ -75,7 +75,14 @@ python ../config/implementVectorDatabase.py
 
 #### API keys
 Copy `config/env.example` to `backend/.env` and enter the keys of the LLM providers you want to use. Keys are
-optional per provider; `backend/.env` must never be committed.
+optional per provider. Never commit `backend/.env`. To offer a stored OpenAI key, also set
+`PROQUEST_OPENAI_MODEL` to one model that your project can access. Otherwise users supply their own OpenAI key.
+
+Both services read [the model catalog](frontend/src/modelCatalog.json). Keep this file in backend deployments.
+The first active provider and its first active model are the defaults for new sessions. When a provider announces
+a shutdown, add the model ID and the first unavailable UTC date (YYYY-MM-DD) to `retireOn`. Check availability
+with the deployment key before promoting a replacement. Restart the backend and rebuild or reload the frontend
+after catalog edits. The application never retries a failed request with another provider.
 
 #### Prebuilt assets
 Building the databases and indices takes several hours on a GPU. The prebuilt assets of the UniProtKB/Swiss-Prot

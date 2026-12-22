@@ -28,6 +28,7 @@ from src.proteinRetriverFromFlatFiles import load_vectorstore
 from src.proteinRetriverFromBM25 import bm25_initialize
 
 from configModels import get_provider_for_model_name
+from model_errors import check_model_error, MODEL_MESSAGE
 
 load_dotenv()
 
@@ -52,20 +53,6 @@ logging.basicConfig(
 logger = logging.getLogger("backend")
 
 
-# Models that don't support temperature parameter (OpenAI reasoning-style)
-NO_TEMP_MODELS = {
-    "gpt-5.1",
-    "gpt-5",
-    "gpt-5-nano",
-    "gpt-5-mini",
-    "gpt-4.1",
-    "gpt-4.1-nano",
-    "o4-mini",
-    "o3",
-    "o3-mini",
-    "o1",
-}
-
 PROVIDER_ENV_VARS = {
     "OpenAI": "OPENAI_API_KEY",
     "Google": "GOOGLE_API_KEY",
@@ -78,8 +65,8 @@ PROVIDER_ENV_VARS = {
 
 STORED_KEY_SENTINEL = "__SERVER_STORED_API_KEY__"
 
-# Embedded OpenAI key is gated to a single model and rate-limited per client IP.
-OPENAI_EMBEDDED_MODEL = "gpt-5-mini"
+# Opt in only after granting the server key access to the chosen model.
+OPENAI_EMBEDDED_MODEL = os.getenv("PROQUEST_OPENAI_MODEL")
 EMBEDDED_OPENAI_LIMITS = ((60, 2), (3600, 20), (86400, 50))  # (window_seconds, max_requests)
 _embedded_openai_usage: dict[str, list[float]] = {}
 _embedded_openai_lock = threading.Lock()
@@ -118,12 +105,14 @@ def _enforce_embedded_openai_rate(client_id: str):
 def build_llm(model_name: str, api_key: str | None, temperature: float | None, chat_mode: bool = False, client_id: str | None = None):
     provider = get_provider_for_model_name(model_name)
     if not provider:
-        raise ValueError(f"Unsupported model {model_name}: no provider found")
+        raise HTTPException(400, MODEL_MESSAGE)
 
     use_stored_key = api_key == STORED_KEY_SENTINEL
 
     if use_stored_key:
         if provider == "OpenAI":
+            if not OPENAI_EMBEDDED_MODEL:
+                raise HTTPException(400, "Use your own OpenAI key or choose Google.")
             if model_name != OPENAI_EMBEDDED_MODEL:
                 raise ValueError(
                     f"Stored key is only available for model '{OPENAI_EMBEDDED_MODEL}'."
@@ -139,7 +128,7 @@ def build_llm(model_name: str, api_key: str | None, temperature: float | None, c
         raise ValueError(f"No API key available for provider {provider}")
 
     kwargs = {}
-    if temperature is not None and model_name not in NO_TEMP_MODELS:
+    if temperature is not None and provider not in ("OpenAI", "Anthropic"):
         kwargs["temperature"] = temperature
 
     if provider == "OpenAI":
@@ -147,7 +136,7 @@ def build_llm(model_name: str, api_key: str | None, temperature: float | None, c
 
     if provider == "Google":
         google_model = ChatGoogleGenerativeAI if chat_mode else GoogleGenerativeAI
-        return google_model(model=model_name, google_api_key=api_key, **kwargs)
+        return google_model(model=model_name, google_api_key=api_key, transport="rest", **kwargs)
 
     if provider == "Anthropic":
         return ChatAnthropic(
@@ -196,7 +185,10 @@ def get_available_api_keys(model: str | None = None):
         if not os.getenv(env_var):
             continue
         # The embedded OpenAI key is only exposed for the gated model.
-        if provider == "OpenAI" and model != OPENAI_EMBEDDED_MODEL:
+        if provider == "OpenAI" and (
+            not OPENAI_EMBEDDED_MODEL or model != OPENAI_EMBEDDED_MODEL
+            or get_provider_for_model_name(model) != provider
+        ):
             continue
         keys[provider] = STORED_KEY_SENTINEL
     if not keys:
@@ -289,14 +281,15 @@ def llm_query(req: LLMRequest, request: Request):
                 if req.verbose:
                     logger.warning(f"No results on attempt {attempt}")
         except Exception as e:
+            check_model_error(e)
             last_error = e
-            logger.error(f"Error on attempt {attempt}: {e}")
+            logger.error("Search attempt %s failed (%s)", attempt, type(e).__name__)
         time.sleep(3)
 
     if not results.get("results") and last_error is not None:
         raise HTTPException(
             status_code=502,
-            detail=f"LLM query failed after {req.retry_count} attempts: {last_error}",
+            detail="Search failed. Check the selected model and UniProt availability.",
         )
 
     return LLMResponse(
@@ -396,6 +389,7 @@ def safe_answer_with_proteins(llm, query, sequence, top_k, chat_history=None, ma
         answer, protein_ids, suggested_followups = answerWithProteins(llm, query, sequence, top_k, chat_history)
         return answer, protein_ids, suggested_followups
     except Exception as e:
+        check_model_error(e)
         print(f"Initial top_k={top_k} failed: {e}")
         last_error = e
 
@@ -411,6 +405,7 @@ def safe_answer_with_proteins(llm, query, sequence, top_k, chat_history=None, ma
         try:
             return answerWithProteins(llm, query, sequence, k, chat_history)
         except Exception as e:
+            check_model_error(e)
             print(f"Error at top_k = {k}: {e}")
             last_error = e
 
@@ -440,6 +435,8 @@ def rag_order(req: RAGRequest, request: Request):
         )
         if answer is None:
             answer = ""
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"RAG generation failed: {e}")
 

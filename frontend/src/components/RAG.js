@@ -1,3 +1,4 @@
+import { PROVIDER_MODELS } from '../modules/studio/constants';
 import { formatApiError } from '../services/formatApiError';
 import React, { useState, useEffect } from 'react';
 import TypewriterEffect from './TypewriterEffect';
@@ -13,68 +14,6 @@ import TuneIcon from '@mui/icons-material/Tune';
 import DownloadIcon from '@mui/icons-material/Download';
 import axios from 'axios';
 import DoneOutlinedIcon from '@mui/icons-material/DoneOutlined';
-
-const PROVIDER_MODELS = {
-  "OpenAI": [
-      "gpt-5.1",
-      "gpt-5",
-      "gpt-5-nano",
-      "gpt-5-mini",
-      "gpt-4o",
-      "gpt-4.1",
-      "gpt-4o-mini",
-      "o4-mini",
-      "o3",
-      "o3-mini",
-      "o1",
-      "gpt-4.1-nano",
-  ],
-  "Anthropic": [
-      "claude-sonnet-4-5",
-      "claude-haiku-4-5",
-      "claude-opus-4-1",
-  ],
-  "Google": [
-      "gemini-3-flash-preview",
-      "gemini-2.5-pro",
-      "gemini-2.5-flash",
-      "gemini-3.1-pro-preview"
-  ],
-  "Groq": [
-      "openai/gpt-oss-120b",
-      "llama-3.3-70b-versatile",
-      "meta-llama/llama-4-scout-17b-16e-instruct",
-      "moonshotai/kimi-k2-instruct",
-      "moonshotai/kimi-k2-instruct-0905",
-      "llama-3.1-8b-instant",
-      "groq/compound",
-      "groq/compound-mini",
-  ],
-  "OpenRouter": [
-      "deepseek/deepseek-r1-distill-llama-70b",
-      "deepseek/deepseek-r1:free",
-      "deepseek/deepseek-r1",
-      "deepseek/deepseek-chat",        
-      "qwen/qwen3-235b-a22b-2507",
-      "moonshotai/kimi-k2",
-      "x-ai/grok-4",
-      "x-ai/grok-3",        
-      "tencent/hunyuan-a13b-instruct",
-  ],
-  Mistral: [
-    'mistral-small',
-    'codestral-latest'
-  ],
-  Nvidia: [
-    'meta/llama-3.1-405b-instruct',
-    'meta/llama-3.1-70b-instruct',
-    'meta/llama-3.1-8b-instruct',
-    'nv-mistralai/mistral-nemo-12b-instruct',      
-    'mistralai/mixtral-8x22b-instruct-v0.1',
-    'mistralai/mistral-large-2-instruct',
-    'nvidia/nemotron-4-340b-instruct'
-  ],
-}
 
 const EXAMPLE_QUERIES = [
   "What is the catalytic activity, cofactor requirement and pathway context of human CYP2E1?",

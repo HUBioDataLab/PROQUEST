@@ -11,7 +11,7 @@ export default function StoredKeyField({
 }) {
   const theme = useTheme();
   const showRateLimitHint =
-    config.hasStoredKey && !config.customKeyMode && config.provider === 'OpenAI' && config.model === 'gpt-5-mini';
+    config.hasStoredKey && !config.customKeyMode && config.provider === 'OpenAI';
 
   return (
     <Stack spacing={1}>
