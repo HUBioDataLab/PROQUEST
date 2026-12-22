@@ -30,6 +30,7 @@ Comprehensive platform for protein search, retrieval, and analysis using semanti
 7. [Testing](#testing)
 8. [Assets & Data](#assets--data)
 9. [Directory Reference](#directory-reference)
+10. [License](#license)
 
 ---
 
@@ -72,6 +73,16 @@ python ../config/implementVectorDatabase.py
 # (Optional) python ../config/implementVectorDatabaseFromFlatFiles.py
 ```
 
+#### API keys
+Copy `config/env.example` to `backend/.env` and enter the keys of the LLM providers you want to use. Keys are
+optional per provider; `backend/.env` must never be committed.
+
+#### Prebuilt assets
+Building the databases and indices takes several hours on a GPU. The prebuilt assets of the UniProtKB/Swiss-Prot
+release used in the publication (SQLite database, Annoy index of ProtT5 embeddings, dense index, BM25 model and
+sequences) can instead be downloaded from Zenodo (see [Assets & Data](#assets--data)) and unpacked into `backend/asset/`.
+Additional Python dependency of the revised SeqSim: `pip install parasail`.
+
 ### 2. Frontend Setup
 
 ```bash
@@ -90,11 +101,15 @@ npm install
 
 ```bash
 cd backend
-uvicorn main:app --reload --port 8000
+uvicorn main:app --port 8000   # add --reload only for development
 ```
 Endpoints:
 - POST /llm_query
 - POST /vector_search
+- POST /rag_order
+- GET /health
+
+For running the public demo with automatic restart, see `deploy/DEPLOYMENT.md`.
 
 ### 2. Start Frontend (React)
 
@@ -141,9 +156,16 @@ python testRAG.py
 
 ---
 
+### ProteinSearch evaluation
+
+The strict ProteinSearch evaluation of the revised manuscript (audited 120-question benchmark, six LLMs, revised
+prompt, comparison with base LLMs) is in `test/proteinsearch_evaluation/`; see the README there.
+
 ## Assets & Data
 
-The project data is available on Figshare: https://doi.org/10.6084/m9.figshare.32885441
+- **Benchmark data, model outputs, judge scores, retrieval and SeqSim evaluation data and analysis scripts** of the revised manuscript: Zenodo, https://doi.org/10.5281/zenodo.25497596
+- **Prebuilt search indices** (UniProtKB/Swiss-Prot 2025_02): separate Zenodo record (DOI to be added)
+- Data of the original submission: Figshare, https://doi.org/10.6084/m9.figshare.32885441
 
 Instructions for running the application using the provided data files or rebuilding the required assets from scratch are available in [`DATA_AND_REPRODUCIBILITY_MANIFEST.md`](./DATA_AND_REPRODUCIBILITY_MANIFEST.md).
 
@@ -209,7 +231,7 @@ For troubleshooting, check logs and monitoring outputs in the respective folders
 On the demo host, install the user service after stopping the existing manually
 started Uvicorn process. The unit uses the demo checkout at
 `~/melike2/PROQUEST/backend` and the Conda environment at
-`~/anaconda3/envs/env`. Update those two paths in the unit for other hosts.
+`~/anaconda3/envs/env`. Adjust those paths and `PROQUEST_PROTT5_GPU` in the unit for other hosts.
 
 ```sh
 mkdir -p ~/.config/systemd/user
@@ -225,4 +247,15 @@ The backend restarts ten seconds after an unexpected exit. The health endpoint
 responds after model and index initialization. A user service can also start
 at machine boot without an interactive login when the host administrator
 enables lingering for the service account. The frontend keeps its existing
-backend proxy to port 8000.
+backend proxy to port 8000. See [deployment notes](deploy/DEPLOYMENT.md)
+for the frontend and tunnel watchdog.
+
+---
+
+## License
+
+ProQuest is free software, released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). You may use, study, modify and redistribute it under the terms of that license; distributed modified versions must be released under the same license, together with their source code. ProQuest is provided without any warranty; see the [LICENSE](LICENSE) file for the full terms.
+
+Copyright (C) 2024-2026 HUBioDataLab, Hacettepe University.
+
+UniProtKB data used by ProQuest are provided by the UniProt Consortium under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. The benchmark data and evaluation results on Zenodo (https://doi.org/10.5281/zenodo.25497596) are also released under CC BY 4.0.

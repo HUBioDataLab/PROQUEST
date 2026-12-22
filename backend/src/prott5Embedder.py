@@ -4,7 +4,7 @@ import numpy as np
 from transformers import T5EncoderModel, T5Tokenizer
 import math
 
-device = torch.device('cuda:5' if torch.cuda.is_available() else 'cpu')
+device = torch.device(f"cuda:{os.getenv('PROQUEST_PROTT5_GPU', '5')}" if torch.cuda.is_available() else "cpu")
 print(f"[protT5Embedder] Using device: {device}")
 
 # where to cache HF weights

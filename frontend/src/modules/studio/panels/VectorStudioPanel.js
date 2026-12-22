@@ -401,6 +401,12 @@ export default function VectorStudioPanel({ meta, state }) {
               </Paper>
             )}
 
+            {state.result.similarityNote ? (
+              <Alert severity="warning" sx={{ width: '100%' }}>
+                {state.result.similarityNote}
+              </Alert>
+            ) : null}
+
             {state.result.hits.length ? (
               <DataTableCard
                 title="Similar Proteins"

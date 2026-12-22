@@ -7,6 +7,9 @@ from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
 
+QUERY_PREFIX = "search_query: "
+CHUNK_OVERFETCH = 4
+
 _vectordb: Chroma | None = None
 
 
@@ -34,7 +37,9 @@ def retrieveRelatedProteins(query, top_k, db_path="asset/protein_index2.db"):
     if top_k <= 0:
         return pd.DataFrame(columns=["Protein ID", "Content"])
 
-    docs = load_vectorstore().similarity_search(f"search_query: {query}", k=4 * top_k)
+    docs = load_vectorstore().similarity_search(
+        QUERY_PREFIX + query, k=CHUNK_OVERFETCH * top_k
+    )
     file_ids = list(dict.fromkeys(doc.metadata["protein_id"] for doc in docs))[:top_k]
     if not file_ids:
         return pd.DataFrame(columns=["Protein ID", "Content"])

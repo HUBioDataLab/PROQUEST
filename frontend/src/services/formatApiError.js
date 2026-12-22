@@ -11,12 +11,15 @@ export function formatApiError(error) {
   if (
     (error?.request && !error.response) ||
     [502, 503, 504].includes(status) ||
-    (typeof data === 'string' && /^Proxy error:/i.test(data.trim()))
+    (typeof data === 'string' && /^Proxy error:|ECONNREFUSED/i.test(data.trim()))
   ) {
     return SERVICE_UNAVAILABLE;
   }
 
   if (typeof data?.detail === 'string') {
+    if (/rate limit|quota|api key|api_key|authentication|unauthorized|overloaded|unavailable|timeout/i.test(data.detail)) {
+      return 'The external language-model service could not complete the request. Check your API key, try again later, or choose another model.';
+    }
     return data.detail;
   }
 

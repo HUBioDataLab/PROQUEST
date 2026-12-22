@@ -9,6 +9,7 @@ from src.proteinRetriverFromBM25 import retrieveRelatedProteinsFromBM25
 from src.proteinRetriverFromFTS import retrieveRelatedProteinsFTS
 from src.proteinRetriverFromFlatFiles import retrieveRelatedProteins
 from src.proteinRetriverFromSequences import retrieveRelatedProteinsFromSequences
+from src import globalRerank
 
 
 FOLLOW_UPS_MARKER = "SUGGESTED_FOLLOWUPS_JSON:"
@@ -16,10 +17,15 @@ MAX_CONTEXT_TURNS = 3
 
 
 def format_documents(df):
-    return "\n\n".join(
-        f"Protein ID: {row['Protein ID']}\nContent: {row['Content']}"
-        for _, row in df.iterrows()
-    )
+    """Protein ID + content; for sequence questions also the global sequence identity of each document to the query."""
+    has_id = "Global identity" in df.columns
+
+    def one(row):
+        ident = row["Global identity"] if has_id else None
+        line = f"\nGlobal sequence identity to the query: {100 * ident:.1f}%" if ident is not None and ident == ident else ""
+        return f"Protein ID: {row['Protein ID']}{line}\nContent: {row['Content']}"
+
+    return "\n\n".join(one(row) for _, row in df.iterrows())
 
 
 def build_history_messages(chat_history):
@@ -197,7 +203,7 @@ You are a domain-aware assistant with access to a collection of protein-related 
 
 The user has provided a **specific protein sequence**, and the following documents were retrieved based on their similarity to that sequence.
 
-IMPORTANT: The user's protein sequence has already been used to retrieve these documents via sequence-similarity search. You do not need to re-process the sequence: every document here is already relevant. If the question mentions phrases like "given sequence," "below sequence," or "given protein," treat them as references to this pre-processed input and rely solely on the provided documents for your answer.
+IMPORTANT: The user's protein sequence has already been used to retrieve these documents via sequence-similarity search. You do not need to re-process the sequence. Each document also states its global sequence identity to the user's sequence: the higher the identity, the stronger the evidence that the document describes a protein like the user's. If the question mentions phrases like "given sequence," "below sequence," or "given protein," treat them as references to this pre-processed input and rely solely on the provided documents for your answer.
 
 Your task is to:
 0. First decide whether the user's question is unrelated to proteins, genes, sequences, UniProt entries, annotations, pathways, domains, motifs, organisms, or molecular biology / biochemistry concepts relevant to proteins.
@@ -246,6 +252,12 @@ Style:
         }
     )
     answer, suggested_followups = extract_answer_and_followups(raw_output)
+
+    # sequence questions: fixed note when the closest retrieved protein is below the global-identity threshold
+    if sequence != '' and "Global identity" in documents_df.columns and len(documents_df):
+        note = globalRerank.low_similarity_note(documents_df["Global identity"].max())
+        if note:
+            answer = f"**Note:** {note}\n\n{answer}"
 
     protein_ids = documents_df["Protein ID"].tolist()
     return answer, protein_ids, suggested_followups
