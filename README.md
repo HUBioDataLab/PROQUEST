@@ -171,7 +171,7 @@ prompt, comparison with base LLMs) is in `test/proteinsearch_evaluation/`; see t
 ## Assets & Data
 
 - **Benchmark data, model outputs, judge scores, retrieval and SeqSim evaluation data and analysis scripts** of the revised manuscript: Zenodo, https://doi.org/10.5281/zenodo.25497596
-- **Prebuilt search indices** (UniProtKB/Swiss-Prot 2025_02): separate Zenodo record (DOI to be added)
+- **Prebuilt search indices and reference data**: [Zenodo, 10.5281/zenodo.25532746](https://doi.org/10.5281/zenodo.25532746). The Swiss-Prot 2025_02 FASTA contains 572,970 entries. The Annoy index contains 572,607 vectors with a partially different set of accessions.
 - Data of the original submission: Figshare, https://doi.org/10.6084/m9.figshare.32885441
 
 Instructions for running the application using the provided data files or rebuilding the required assets from scratch are available in [`DATA_AND_REPRODUCIBILITY_MANIFEST.md`](./DATA_AND_REPRODUCIBILITY_MANIFEST.md).
