@@ -27,7 +27,7 @@ import {
   persistRagThreads,
 } from '../utils/ragThreadStorage';
 
-function createModelConfig(provider = 'OpenAI') {
+function createModelConfig(provider = Object.keys(PROVIDER_MODELS)[0]) {
   return {
     provider,
     model: PROVIDER_MODELS[provider]?.[0] || '',
@@ -105,11 +105,11 @@ export default function useStudioPageState() {
   const location = useLocation();
   const [ragThreadState, setRagThreadState] = useState(loadPersistedRagThreads);
   const [ragConfig, setRagConfig] = useState(() => ({
-    ...createModelConfig('OpenAI'),
+    ...createModelConfig(),
     topK: 10,
   }));
   const [llmConfig, setLlmConfig] = useState(() => ({
-    ...createModelConfig('OpenAI'),
+    ...createModelConfig(),
     verbose: false,
     limit: 5,
     retryCount: 10,
