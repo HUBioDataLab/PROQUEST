@@ -44,6 +44,26 @@ def _accession(content):
     m = re.search(r'^AC\s+(\w+);', content, re.MULTILINE)
     return m.group(1) if m else None
 
+def primary_accessions(query, top_k, db_path="asset/protein_index2.db"):
+    """Resolve primary accessions in mention order, independent of FTS cross-references."""
+    ids = list(dict.fromkeys(ACC.findall(query.upper())))[:top_k]
+    if not ids:
+        return {}
+    conn = sqlite3.connect(db_path)
+    try:
+        hits = {}
+        for pid in ids:
+            row = conn.execute(
+                "SELECT f.content FROM flat_files_mapping m JOIN flat_files f "
+                "ON f.file_id = CAST(m.file_id AS TEXT) WHERE m.protein_id = ?", (pid,)
+            ).fetchone()
+            if row and _accession(row[0]) == pid:
+                hits[pid] = row[0]
+        return hits
+    finally:
+        conn.close()
+
+
 def retrieveRelatedProteinsFTS(query, top_k=10, db_path="asset/protein_index2.db"):
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()

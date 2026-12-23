@@ -6,7 +6,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 from src.proteinRetriverFromBM25 import retrieveRelatedProteinsFromBM25
-from src.proteinRetriverFromFTS import retrieveRelatedProteinsFTS
+from src.proteinRetriverFromFTS import primary_accessions, retrieveRelatedProteinsFTS
 from src.proteinRetriverFromFlatFiles import retrieveRelatedProteins
 from src.proteinRetriverFromSequences import retrieveRelatedProteinsFromSequences
 from src import globalRerank
@@ -59,6 +59,9 @@ def build_history_messages(chat_history):
 
 
 def hybridRetrieveRelatedProteins(query, top_k):
+    exact = primary_accessions(query, top_k)
+    if len(exact) == top_k:
+        return pd.DataFrame(exact.items(), columns=["Protein ID", "Content"])
     vectordbDocs = retrieveRelatedProteins(query, top_k)
     bm25Docs = retrieveRelatedProteinsFromBM25(query, top_k)
     ftsDocs = retrieveRelatedProteinsFTS(query, top_k)
@@ -112,9 +115,11 @@ def hybridRetrieveRelatedProteins(query, top_k):
             "Score": boostedScore
         }
 
-    df = pd.DataFrame(combinedResults.values())
-    df = df.sort_values(by="Score", ascending=False).drop(columns=["Score"])
-    return df.head(top_k).reset_index(drop=True)
+    # Keep the original fusion scores for all remaining candidates.
+    ranked = sorted(combinedResults.values(), key=lambda r: (-r["Score"], r["Protein ID"]))
+    for row in ranked:
+        exact.setdefault(row["Protein ID"], row["Content"])
+    return pd.DataFrame(list(exact.items())[:top_k], columns=["Protein ID", "Content"])
 
 
 def extract_answer_and_followups(raw_output):
